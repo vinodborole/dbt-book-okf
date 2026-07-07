@@ -1,0 +1,183 @@
+---
+type: Web Page
+title: dbt release notes | dbt Developer Hub
+description: dbt release notes
+resource: https://docs.getdbt.com/docs/dbt-versions/dbt-cloud-release-notes
+timestamp: '2026-07-07T12:26:22.375929+00:00'
+---
+
+# dbt release notes
+
+dbt release notes for recent and historical changes. Release notes fall into one of the following categories:
+
+- **New:**New products and features
+- **Enhancement:**Performance improvements and feature enhancements
+- **Fix:**Bug and security fixes
+- **Behavior change:**A change to existing behavior that doesn't fit into the other categories, such as feature deprecations or changes to default settings
+
+Release notes are grouped by month for both multi-tenant and virtual private cloud (VPC) environments.
+
+For dbt Fusion engine updates, refer to the dbt-fusion changelog.
+
+## June 2026
+
+- **Fix:**If you use the Administrator API to manage SCIM to sync users from your identity provider, the- `/api/v3/accounts/{account_id}/scim/v2/Users`response now returns- `value`and- `display`on each embedded group reference.- `id`and- `displayName`are retained so existing integrations keep working — this is a non-breaking change.
+- **Enhancement**: The Administrative API v3 now supports private endpoint operations —- `list`,- `create`,- `retrieve`,- `update`, and- `delete`. Use these endpoints to manage private connectivity programmatically.
+- **Enhancement**: You can download OpenTelemetry (OTel) logs for individual dbt command steps in Fusion job runs.
+- **Enhancement**: You can now configure dbt State for the Studio IDE directly in the dbt platform UI — either as a team-wide default on your development environment, or as a personal override. For more information, refer to Enabling dbt State in Studio.
+- **New:**Model query history for Redshift and Databricks is now generally available (GA).
+- **Behavior change:**On September 1, 2026, several behavior change flags on the dbt platform- **Latest**release track will reach maturity (enabled by default). Refer to Flags reaching maturity to see which flags may affect your project and how to opt out before then.
+- **Beta:**The dbt Fusion engine now supports the Salesforce Data 360 connection in the dbt platform. For more information, refer to Connect Salesforce Data 360.
+- **Private beta**: The Analyst read permission set is available for Enterprise plans.- *New*: Analyst read is a project-level permission set that provides read-only access to analyze dbt models and project resources. The OAuth integration that lets read-only users connect to analysis features (such as the dbt MCP server) is available to use, while the Analyst read permission set and read-only permission changes are in private beta. To enable them, contact your account manager.
+ 
+- **Beta**: Workspace-level Private Link for Microsoft Fabric is now available in beta. Configure a private connection between the dbt platform and your Fabric workspace so SQL traffic stays on Azure's private network. For more information, refer to Configuring Private Link for Microsoft Fabric.
+- **Beta**: Cost Insights now supports Amazon Redshift Serverless and provisioned clusters. Configure your platform metadata credentials with the- `sys:monitor`role or- `SYSLOG ACCESS UNRESTRICTED`permission to allow dbt to read cross-user query history, then set your pricing in Cost Insights settings. For more information, refer to Set up Cost Insights.
+
+### Snowflake Summit 2026 announcements
+
+The following features are new or enhanced as part of dbt Labs announcements at Snowflake Summit 2026 in San Francisco from June 1–4, 2026:
+
+- 
+**Alpha**: dbt Core v2.0 is now available in alpha!- **New**: dbt Core v2.0 is the open-source Apache 2.0 foundation that the dbt Fusion engine builds on, delivering a faster, Rust-based runtime. It ships as two distributions:- `dbt-core`(OSS, Apache 2.0) and- `dbt`(Fusion distribution, proprietary).
+ 
+- 
+**Beta**:`dbt lint`is now available in beta!- **New**:- `dbt lint`is a high-performance SQL linter built into the dbt platform, available on projects running the dbt Fusion engine. It is SQLFluff-compatible; it reads your existing- `.sqlfluff`config, uses the same rule codes, and respects- `-- noqa`suppression comments. In benchmarks, it runs roughly 50× faster than single-threaded SQLFluff..
+ 
+- 
+**Preview**: dbt Docs v2 is now available in preview!- **New**: dbt Docs v2 is a next-generation open-source catalog experience available with the dbt Fusion engine and dbt Core v2. It uses a compact binary index instead of loading the full- `manifest.json`in the browser, making it significantly faster for large projects.
+- **New**: dbt Docs v2 includes a redesigned UI, Semantic Layer metadata, column-level lineage (Fusion only), and a REST API at- `/api/v1/`so AI agents and MCP servers can query your dbt project metadata without a browser.
+- **New**: Generate and serve dbt Docs v2 with the dbt Fusion engine or dbt Core v2 by running a dbt command with- `--use-index`, then- `dbt docs serve`. Add- `--write-catalog`for richer column type metadata.
+ 
+- 
+**Preview**: dbt State is now available in preview!- **New**: dbt State skips or clones nodes when the logic and data haven't changed, rather than rebuilding everything on every run. Available in dbt Core v1.12+, dbt v2.0, the dbt platform, and the dbt Fusion engine. To get started, refer to Set up dbt State.
+- **New**: dbt State pricing is usage-based at $0.094 per daily unique reuse. New organizations receive a 30-day free trial with no usage limit.
+- **Behavior change**: State-aware orchestration is no longer being enabled for new customers. Refer to Migrate to dbt State for more information.
+ 
+- 
+**New**: dbt Wizard is available in dbt platform as a public preview. Introducing dbt Wizard CLI as a public beta. Purpose-built for agentic governed data development in dbt, dbt Wizard understands your project through a native metadata engine, unlike general-purpose coding agents.- **New**: Support for Anthropic as a BYOK provider for dbt AI.
+- **New**:- `dbt login`is a new CLI command available in dbt Core v2.0 and later. It opens browser-based authentication and shares your login state across the CLI, dbt VS Code extension, dbt State, and dbt Wizard CLI with no separate sign-in flows needed.
+ 
+- 
+**New:**OAuth client registrations now accept custom-scheme redirect URIs (for example,`cursor://`or`vscode://`), so you can build native app OAuth integrations with Cursor and VS Code.
+- 
+**New:**Public REST API endpoints at`/api/ide/v3/{environment_id}/files/`support Studio IDE workspace file operations, including stat, read, write, list, delete, mkdir, and rename. Pass file paths as query parameters.
+- 
+**New:**The`GET /api/ide/v3/{environment_id}/status`endpoint returns the`dbt_version`and`is_fusion`status for a given environment.
+- 
+**New:**The dbt CLI Python client's`create_invocation()`method now supports a`workspace`parameter, so you can run invocations against persisted workspace files on workers.
+
+## May 2026
+
+- **Fix:**The connection test failure message now prompts you to verify your connection details and confirm that your credentials have access to the data warehouse, rather than showing a generic failure message.
+- **Enhancement:**Users granted- `user_credential_write`can access- **Your profile**>- **Credentials**without- `develop_access`(including read-only users). Environment variable overrides and dbt version overrides still require- `develop_access`. Refer to Enterprise permissions for more information.
+- **New:**The Job creator permission set is now available for Enterprise accounts. Assign it to users who need to create, edit, and run jobs within assigned projects and environments without access to edit environments or environment variables.
+- **Enhancement:**The admin API toolset (job management and run operations) is now always available in the dbt and no longer requires a feature flag. You no longer need to contact your account manager to enable these tools.
+- **Fix:**When a job cannot clone its repository because no remote URL is configured, the error message now explains the most likely causes (an invalid Git remote URL, a Git provider outage, or a deprecated HTTPS connection) and directs you to verify the URL, confirm your provider is operational, and ensure the repository uses SSH with deploy keys before retrying.
+- **New:**The- **Notification Manager**permission set is now available for Enterprise accounts. Assign it to users who need to manage Slack, Microsoft Teams, and email job notifications across all projects without requiring full Account Admin access.
+- **Beta**: Cost Insights, available in public beta, shows estimated warehouse compute costs and run times for dbt projects and models in dbt platform, highlighting efficiency gains from state-aware orchestration. Refer to Set up Cost Insights and Explore cost data to learn more.
+- **New:**Fusion release tracks are now being rolled out across across accounts in phases. Refer to Fusion release tracks for more information.
+- **Enhancement:**Commands run by and the now appear in the Studio IDE- **Commands**tab with a icon and- **Run by Copilot**tooltip, so you can tell agent-run commands apart from manually run ones.
+- **Fix:**- `state:modified`now detects changes to UDF properties (such as- `arguments`and- `returns`) defined in- `.yml`files. Previously, only changes to the SQL or Python function body were detected.
+- **New:**Native private packages are now generally available (GA).
+- **Preview**: The Developer agent is now in preview. Use natural language prompts to build or refactor models, and generate SQL, tests, documentation, and semantic models from scratch. For more information, refer to the Developer agent.
+- **Behavior change:**When you set up single sign-on (SSO) in the dbt platform, the SSO slug is now system-generated and read-only. Existing SSO configurations remain valid, but you can’t change the slug. If you delete and recreate your SSO configuration, the new configuration uses a new, system-generated slug. Refer to Single sign-on overview for more information.
+- **Enhancement:**The dbt VS Code extension now supports account creation. If you sign in with an existing dbt user that doesn't have an associated dbt platform account, the registration flow prompts you to create one instead of requiring a separate workflow.
+- **Enhancement:**Delete individual dbt Wizard chat conversations from the conversation list (three dots →- **Delete**). Deleting the open conversation clears the panel.
+- **New:**The Fusion + Snowflake connection experience is now generally available on the dbt platform. See our Fusion upgrade guides for information on enabling the upgrade workflows for your environments today!
+- **Enhancement:**In the Discovery API Tests object schema, you can now filter- `environment.applied.tests`by multiple test result statuses in a single query using the new- `lastKnownResults: [TestStatus]`filter field on- `TestAppliedFilter`. The single-value- `lastKnownResult`filter field is still supported but deprecated. Update your queries to use- `lastKnownResults`going forward.
+- **Enhanced**Fusion eligibility job prompts now use a- **Debug on Fusion**dropdown instead of a standalone- **Run once on Fusion**button. For more information, refer to Update your jobs.
+- **Enhancement:**The input bar now supports arrow key history navigation. Press the up arrow at the start of the input to cycle through previous inputs, and the down arrow at the end to return to more recent ones. dbt stores up to 5 previous inputs per session.
+- **Enhancement:**Tool approval and file edit dialogs in the now support number key shortcuts (1, 2, 3) to select options. The first option is auto-focused when a dialog appears, so you can act immediately without clicking.
+
+## April 2026
+
+- **Enhancement:**When a dbt command run by the times out, the agent now automatically attempts to cancel the stuck invocation on the server and returns a retry-friendly message, letting you decide whether to retry. Previously, timeouts resulted in an unhandled error. This applies to both model invocations and autofix runs.
+- **Enhancement:**In dbt platform run logs,- `dbt ls`and- `dbt list`now display node results as- **No-op**instead of- **Unknown**when using dbt Fusion engine. Refer to dbt ls (list) for more information.
+- **New:**A universal login URL is available at https://login.dbt.com, making it easier for you to view accounts you have access to across instances (regions and tenancies). This is currently available for multi-tenant accounts with an account-specific domain, and support for single-tenant accounts is coming soon. For more information, refer to Log in to dbt platform.
+- **Fix:**Refreshing the same browser tab now restores your active dbt Wizard conversation instead of showing the empty state. Opening a new tab, or returning after closing the tab, still starts in the empty state. The dbt Wizard is currently in beta.
+- **Enhancement:**The dbt VS Code extension's- **Get started**panel has been redesigned and surfaces the exact next setup step you need to install the extension and Fusion. The new panel also supports a new- **agentic migration**option that helps you upgrade your project to Fusion automatically in Copilot or Cursor. For more info, see Getting started.
+- **Beta**: Model query history now also supports Databricks and Redshift. Refer to Credential permissions for more information.
+- **Enhancement:**Slack notifications (account-level) and Microsoft Teams notifications are now generally available, enabling you to send job notifications directly to Slack channels configured at the account level, and to Teams channels.
+- **Enhancement:**When using the dbt autofix tool in the Studio IDE, you can now compile your project directly from the results panel after a successful- `dbt parse`. Click- **Compile**next to the- **Successfully resolved**result to kick off a compile. For more information, refer to Fix deprecation warnings.
+- **Beta**: DuckDB is now supported in the dbt Fusion engine CLI, which lets you run local dbt projects without a warehouse account. For more information, refer to Connect DuckDB.
+- **New**: You can now configure Snowflake PrivateLink endpoints directly in dbt platform without contacting dbt Support, available in private beta. Go to- **Account settings → Integrations → Private endpoints**to request and manage Snowflake PrivateLink endpoints on AWS. This feature is available for Snowflake on AWS only. For more information, refer to AWS PrivateLink for Snowflake.
+- **Enhancement:**You can now use arrays as values for keys in the dbt platform extended attributes YAML editor. For example,- `db_groups: [db_editor, db_viewer]`is now valid. Previously, array values were only supported using the API. For more information, refer to Extended attributes.
+- **Beta**: The Redshift adapter now supports a- `datasharing`profile credential on the dbt platform- **Latest**release track. When set to- `true`, dbt uses Redshift's native- `SHOW`commands (for example,- `SHOW TABLES`,- `SHOW COLUMNS`,- `SHOW SCHEMAS`) for metadata queries instead of PostgreSQL catalog tables, enabling cross-database and cross-cluster access with Redshift Datasharing. For more information, refer to Redshift setup.
+- **Enhancement:**When a connection does not have platform metadata credentials configured yet, the credentials form now renders in edit mode immediately — you no longer need to click- **Add credentials**first. If you cancel, the- **Add credentials**button appears so you can return to the form. Existing connections with configured platform metadata credentials are unaffected. Refer to Configure the warehouse connection for more information.
+- **New**: The dbt Remote dbt MCP server now supports Admin API calls! This allows users to troubleshoot job-related errors in agents like Claude and Cursor.
+- **New**: The Developer agent is now in beta. Use the Developer agent to write or refactor dbt models from natural language, generate documentation, tests, semantic models, and SQL code from scratch, giving you the flexibility to modify or fix generated code. For more information, refer to the Developer agent.
+- **Enhancement:**The Studio IDE now validates dbt YAML using Fusion aligned JSON Schema from dbt-jsonschema across dbt platform release tracks, including for development environments on dbt Core. This improves autocomplete and structural feedback in the editor. Diagnostics can occasionally disagree with what your environment accepts; use dbt runs and previews as the source of truth. For context, review Migrate to the latest YAML spec and dbt YAML validation in Studio. This will be a phased rollout starting the week of April 6th.
+- **Enhancement:**The Studio IDE status bar now offers more control, more detailed information, and quicker access to settings for deferral, dbt version, and project status. For more information, refer to the Studio IDE docs. These updates roll out in phases to existing accounts starting April 6.
+- **Enhancement:**In Snowflake- **Private endpoints**, output validation errors now display inline beneath the text area (instead of as a page-level banner). The- **Submit request**button is also disabled when the output is invalid (for example, empty, malformed JSON, or missing required fields).
+- **Enhancement:**The Studio IDE now supports deep links to a specific console tab using the- `?consoleTab=`query parameter. For example, append- `?consoleTab=problems`to open Studio with the- **Problems**tab pre-selected. The- `problems`tab applies only when it is available for the current session.
+
+## March 2026
+
+- **Enhancement:**The environment Connection profiles page has been updated. The profile name is now a clickable button that opens the view/edit drawer, the Connection column links to the connection details page in a new tab, and in edit mode a- **swap icon**button lets you change the assigned profile. The previous ellipsis menu has been removed. For details, refer to About profiles.
+- **Beta:**Apache Spark is now supported in the dbt Fusion engine CLI, enabling faster compilation and execution for Spark-based dbt projects. Fusion currently supports only Apache Spark 3.0. For more information, refer to Connect Apache Spark to Fusion.
+- **Enhancement:**Cost Insights charts now include an- **Assets**filter (- **Models**/- **Tests**/- **All**) on the- **Cost**,- **Usage**,- **Query run time**, and- **Builds**tabs. Use the dropdown on each chart to filter the data you want to view; your selection is stored per tab. The former- **Model builds**tab is now labeled- **Builds**. For more information, refer to Explore cost data.
+- **Enhancement:**Deferral now supports user-defined functions (UDFs). When you run a dbt command with- `--defer`and- `--state`, dbt resolves- `function()`calls from the state manifest. This lets you run models that depend on UDFs without first building those UDFs in your current target.
+- **Fix**: Status messages that exceed the 1024 character limit are now automatically truncated to prevent validation errors and run timeouts. Previously, long status messages could cause runs to fail with unhandled exceptions or result in lost status information. The system now logs when truncation occurs to help identify and optimize verbose status messages.
+- **Fix:**Resolved an issue where retrying failed runs that were triggered from Git tags would use the wrong commit. Previously, when runs were triggered from Git tags instead of branches, the system would enter a detached HEAD state, causing retries to use the latest commit on HEAD rather than the original tagged commit. The fix now correctly preserves and uses the original Git tag reference when retrying runs, ensuring consistency between the initial run and any retries.
+- **New**: The dbt MCP server now includes product docs tools (- `search_product_docs`and- `get_product_doc_pages`) that let your AI assistant search and fetch pages from docs.getdbt.com in real time. Get responses grounded in the latest official dbt documentation rather than relying on training data or web searches, so you can stay in your development flow and trust the answers. This allows you to stay in your development flow and trust. These tools are enabled by default with no additional configuration. Restart your MCP server if you don't see the product docs tools in your MCP config. For more information, refer to the dbt MCP repo.
+- **Enhancement**: The Model Timing tab displays an informative banner for dbt Fusion engine runs instead of the timing chart. The banner explains "Model timing is not yet available for Fusion runs" and provides context about threading differences. Non-Fusion runs continue to show the timing chart normally.
+- **Behavior change**: Snowflake plans to increase the default column size for string and binary data types in September 2026.- `dbt-snowflake`versions below v1.10.6 may fail to build certain incremental models when this change is deployed. Assess impact and take any required actions.
+- **New**: The new Semantic Layer YAML specification is now available on the dbt platform- **Latest**release track. For an overview of the changes and steps how to migrate to the latest YAML spec, refer to Migrate to the latest YAML spec.
+- **Behavior change:**New projects in trial, starter, or Enterprise accounts now default to- **Fusion Stable**for all new environments with a supported adapter (Redshift, Snowflake, BigQuery, and Databricks). You can revert to another version by changing the dbt version in your environment settings.
+
+## February 2026
+
+- **New**: Advanced CI (dbt compare in orchestration) is now supported in the dbt Fusion engine. For more information, review Advanced CI.
+- **Beta**: The- `dbt-salesforce`adapter available in the dbt Fusion engine CLI is now in beta. For more information, refer to Salesforce Data 360 setup.
+- **Enhancement:**The Analyst permission now has the project-level access to read repositories. Review Project access for project permissions for more information.
+- **Enhancement:**After a user accepts an email invite to access an SSO-protected dbt platform account, the UI now prompts them to log in with SSO to complete the process. This replaces the previous "Joined successfully" message, helping avoid confusion when users accept an invite but do not complete the SSO login flow.
+- **New:**Profiles let you define and manage connections, credentials, and attributes for deployment environments at the project level. dbt automatically creates profiles for existing projects and environments based on the current configurations, so you don't need to take any action. This is being rolled out in phases during the coming weeks.
+- **New**: Python UDFs are now supported and available in dbt Fusion engine when using Snowflake or BigQuery.
+- **Enhancement:**Minor enhancements and UI updates to the Studio IDE, file explorer that replicate the VS Code IDE experience.
+- **Enhancement:**Profile creation now displays specific validation error messages (such as "Profile keys cannot contain spaces or special characters") instead of generic error text, making it easier to identify and fix configuration issues.
+- **Private beta**: Cost Insights shows estimated warehouse compute costs and run times for your dbt projects and models, directly in the dbt platform. It highlights cost reductions and efficiency gains from optimizations like state-aware orchestration across your project dashboard, model pages, and job details. Refer to Set up Cost Insights and Explore cost data to learn more.
+- **New**: The dbt Semantic Layer now supports Omni as a partner integration. For more information, refer to Available integrations.
+- **Enhancement**: We clarified documentation for cumulative log size limits on run endpoints, originally introduced in October 2025. When logs exceed the cumulative size limit, dbt omits them and displays a banner. No functional changes were made in February 2026. For more information, review Run visibility.
+- **New**: The- `immutable_where`configuration is now supported for Snowflake dynamic tables. For more information, refer to Snowflake configurations.
+- **Fix**: The user invite details now show more information in invite status, giving admins visibility into users who accepted an invite to an SSO-protected account but haven't yet logged in via SSO. Previously, these invites were hidden, making it appear as if the user hadn't been invited. The Invites endpoints of the dbt platform Admin v2 API now include these additional statuses:- `4`(PENDINGEMAIL_VERIFICATION)
+- `5`(EMAIL_VERIFIED_SSO).
+ 
+- **Enhancement**: Improved performance on Runs endpoint for Admin V2 API and run details in dbt platform when connecting with GCP.
+
+## January 2026
+
+- 
+**Enhancement:**The`defer-env-id`setting for choosing which deployment environment to defer to is now available in the Studio IDE. Previously, this configuration only worked for the dbt CLI
+- 
+**Beta:**The Analyst agent in dbt Insights is now in beta.- dbt dbt Wizard's AI assistant in Insights now uses a dropdown menu to select between **Agent**and**Generate SQL**, replacing the previous tab interface.
+ 
+- dbt dbt Wizard's AI assistant in Insights now uses a dropdown menu to select between 
+- 
+**Enhancement:**The Studio IDE now includes search and replace functionality and a command palette, enabling you to quickly find and replace text across your project, navigate files, jump to symbols, and run IDE configuration commands. This feature is being rolled out in phases and will become available to all dbt platform accounts by mid-February.
+- 
+**Enhancement:**State-aware orchestration improvements:- When a model fails a data test, state-aware orchestration rebuilds it on subsequent runs instead of reusing it from prior state to ensure dbt reevaluates data quality issues.
+- State-aware orchestration now detects and rebuilds models whose tables are deleted from the warehouse, even when there are no code or data changes. Previously, tables deleted externally were not detected, and therefore not rebuilt, unless code or data had changed. For more information, review Handling deleted tables.
+ State-aware orchestration is in private preview. refer to the prerequisites for using the feature. 
+- 
+**Enhancement:**dbt dbt Wizard correctly detects column names across various`schema.yml`files, adds only missing descriptions, and preserves existing ones.
+- 
+**Enhancement**: The Fusion CLI now automatically reads environment variables from a`.env`file in your current working directory (the folder you`cd`into and run dbt commands from in your terminal), if one exists. This provides a simple way to manage credentials and configuration without hardcoding them in your`profiles.yml`. The dbt VS Code extension also supports`.env`files and LSP-powered features. For more information, refer to Configure environment variables.
+- 
+**New**: The new Semantic Layer YAML specification creates an open standard for defining metrics and dimensions that works across multiple platforms. The new spec is now live in the dbt Fusion engine.Key changes: - Semantic models are now embedded within model YAML entries. This removes the need to manage YAML entries across multiple files.
+- Measures are now simple metrics.
+- Frequently used options are now top-level keys, reducing YAML nesting depth.
+ For an overview of the changes and steps how to migrate to the latest YAML spec, check Migrate to the latest YAML spec. 
+- 
+**Fix:**Debug logs in the**Run summary**tab are now properly truncated to improve performance and user interface responsiveness. Previously, debug logs were not truncated correctly, causing slower page loads. You can access the full debug logs by clicking**Download > Download all debug logs**. For more information, review Run visibility.
+- 
+**New:**The Semantic Layer querying within dbt Insights is now generally available (GA), enabling you to build SQL queries against the Semantic Layer without writing SQL code.
+- 
+**Enhancement**: Eligible dbt platform accounts in the Fusion private preview can now use Exposures.
+
+## Was this page helpful?
+
+This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+
+# Citations
+
+1. Source page: https://docs.getdbt.com/docs/dbt-versions/dbt-cloud-release-notes

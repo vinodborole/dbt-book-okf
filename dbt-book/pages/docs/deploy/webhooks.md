@@ -1,0 +1,509 @@
+---
+type: Web Page
+title: Webhooks for your jobs | dbt Developer Hub
+description: Get real-time notifications about your dbt jobs with webhooks.
+resource: https://docs.getdbt.com/docs/deploy/webhooks
+timestamp: '2026-07-07T12:26:22.375929+00:00'
+---
+
+# Webhooks for your jobs StarterEnterpriseEnterprise +
+
+With dbt, you can create outbound webhooks to send events (notifications) about your dbt jobs to your other systems. Your other systems can listen for (subscribe to) these events to further automate your workflows or to help trigger automation flows you have set up.
+
+A webhook is an HTTP-based callback function that allows event-driven communication between two different web applications. This allows you to get the latest information on your dbt jobs in real time. Without it, you would need to make API calls repeatedly to check if there are any updates that you need to account for (polling). Because of this, webhooks are also called *push APIs* or *reverse APIs* and are often used for infrastructure development.
+
+dbt sends a JSON payload to your application's endpoint URL when your webhook is triggered. You can send a Slack notification, a Microsoft Teams notification, open a PagerDuty incident when a dbt job fails.
+
+You can create webhooks for these events from the dbt web-based UI and by using the dbt API:
+
+- `job.run.started`— Run started.
+- `job.run.completed`— Run completed. This can be a run that has failed or succeeded.
+- `job.run.errored`— Run errored.
+
+dbt retries sending each event five times. dbt keeps a log of each webhook delivery for 7 days. Every webhook has its own **Recent Deliveries** section, which lists whether a delivery was successful or failed at a glance.
+
+A webhook in dbt has a timeout of 10 seconds. This means that if the endpoint doesn't respond within 10 seconds, the webhook processor will time out. This can result in a situation where the client responds successfully after the 10 second timeout and records a success status while the dbt webhooks system will interpret this as a failure.
+
+If you're interested in course learning with videos, check out the Webhooks on-demand course from dbt Labs.
+
+You can also check out the free dbt Fundamentals course.
+
+## Prerequisites
+
+- You have a dbt account that is on the Starter or Enterprise-tier plan.
+- For `write`access to webhooks:- **Enterprise-tier plans**— Permission sets are the same for both API service tokens and the dbt UI. You, or the API service token, must have the Account Admin, Admin, or Developer permission set.
+- **Starter plan accounts**— For the dbt user interface (UI), you need to have a Developer license.
+ 
+- You have a multi-tenant or an AWS single-tenant deployment model in dbt. For more information, refer to Tenancy.
+- Your destination system supports Authorization headers.
+
+## Create a webhook subscription
+
+- 
+Navigate to **Account settings**in dbt (by clicking your account name from the left side panel)
+- 
+Go to the **Webhooks**section and click**Create webhook**.
+- 
+To configure your new webhook: - **Webhook name**— Enter a name for your outbound webhook.
+- **Description**— Enter a description of the webhook.
+- **Events**— Choose the event you want to trigger this webhook. You can subscribe to more than one event.
+- **Jobs**— Specify the job(s) you want the webhook to trigger on. Or, you can leave this field empty for the webhook to trigger on all jobs in your account. By default, dbt configures your webhook at the account level.
+- **Endpoint**— Enter your application's endpoint URL, where dbt can send the event(s) to.
+ 
+- 
+When done, click **Save**.dbt provides a secret token that you can use to check for the authenticity of a webhook. It’s strongly recommended that you perform this check on your server to protect yourself from fake (spoofed) requests. 
+
+## Archived webhooks
+
+dbt automatically archives a webhook after 1,000 consecutive failed deliveries or 7 consecutive days of failed deliveries, whichever comes first.
+
+- On the **Account settings → Webhooks**page in dbt platform, a dismissible warning banner appears when one or more subscriptions are archived.
+- Archived subscriptions show an **Archived**badge in the status column instead of an HTTP status.
+- Hover over the badge for details on why dbt archived it and how to reactivate it.
+
+To reactivate a webhook, use one of the following methods:
+
+- **dbt platform UI**: Update the webhook's endpoint URL. dbt automatically reactivates the webhook when the URL changes.
+- **REST API**: Send a- `PUT`request to Update a webhook and set- `active`to- `true`, or update- `client_url`to a new endpoint URL.
+- **Terraform provider**: Set- `active = true`and update- `client_url`in your webhook resource.
+
+To find the appropriate dbt access URL for your region and plan, refer to Regions & IP addresses.
+
+### Differences between completed and errored webhook events
+
+The `job.run.errored` event is a subset of the `job.run.completed` events. If you subscribe to both, you will receive two notifications when your job encounters an error. However, dbt triggers the two events at different times:
+
+- `job.run.completed`— This event only fires once the job’s metadata and artifacts have been ingested and are available from the dbt Admin and Discovery APIs.
+- `job.run.errored`— This event fires immediately so the job’s metadata and artifacts might not have been ingested. This means that information might not be available for you to use.
+
+If your integration depends on data from the Admin API (such as accessing the logs from the run) or Discovery API (accessing model-by-model statuses), use the `job.run.completed` event and filter on `runStatus` or `runStatusCode`.
+
+If your integration doesn’t depend on additional data or if improved delivery performance is more important for you, use `job.run.errored` and build your integration to handle API calls that might not return data a short period at first.
+
+## Validate a webhook
+
+You can use the secret token provided by dbt to validate that webhooks received by your endpoint were actually sent by dbt. Official webhooks will include the `Authorization` header that contains a SHA256 hash of the request body and uses the secret token as a key.
+
+An example for verifying the authenticity of the webhook in Python:
+
+```
+auth_header = request.headers.get('authorization', None)
+app_secret = os.environ['MY_DBT_CLOUD_AUTH_TOKEN'].encode('utf-8')
+signature = hmac.new(app_secret, request_body, hashlib.sha256).hexdigest()
+return signature == auth_header
+```
+Note that the destination system must support Authorization headers for the webhook to work correctly. You can test your endpoint's support by sending a request with curl and an Authorization header, like this:
+
+```
+curl -H 'Authorization: 123' -X POST https://<your-webhook-endpoint>
+```
+## Inspect HTTP requests
+
+When working with webhooks, it’s good practice to use tools like RequestBin and Requestly. These tools allow you to inspect your HTML requests, response payloads, and response headers so you can debug and test webhooks before incorporating them into your systems.
+
+## Examples of JSON payloads
+
+An example of a webhook payload for a run that's started:
+
+```
+{
+  "accountId": 1,
+  "webhookId": "wsu_12345abcde",
+  "eventId": "wev_2L6Z3l8uPedXKPq9D2nWbPIip7Z",
+  "timestamp": "2023-01-31T19:28:15.742843678Z",
+  "eventType": "job.run.started",
+  "webhookName": "test",
+  "data": {
+    "jobId": "123",
+    "jobName": "Daily Job (dbt build)",
+    "runId": "12345",
+    "environmentId": "1234",
+    "environmentName": "Production",
+    "dbtVersion": "1.0.0",
+    "projectName": "Snowflake Github Demo",
+    "projectId": "167194",
+    "runStatus": "Running",
+    "runStatusCode": 3,
+    "runStatusMessage": "None",
+    "runReason": "Kicked off from the UI by test@test.com",
+    "runStartedAt": "2023-01-31T19:28:07Z"
+  }
+}
+```
+An example of a webhook payload for a completed run:
+
+```
+{
+  "accountId": 1,
+  "webhookId": "wsu_12345abcde",
+  "eventId": "wev_2L6ZDoilyiWzKkSA59Gmc2d7FDD",
+  "timestamp": "2023-01-31T19:29:35.789265936Z",
+  "eventType": "job.run.completed",
+  "webhookName": "test",
+  "data": {
+    "jobId": "123",
+    "jobName": "Daily Job (dbt build)",
+    "runId": "12345",
+    "environmentId": "1234",
+    "environmentName": "Production",
+    "dbtVersion": "1.0.0",
+    "projectName": "Snowflake Github Demo",
+    "projectId": "167194",
+    "runStatus": "Success",
+    "runStatusCode": 10,
+    "runStatusMessage": "None",
+    "runReason": "Kicked off from the UI by test@test.com",
+    "runStartedAt": "2023-01-31T19:28:07Z",
+    "runFinishedAt": "2023-01-31T19:29:32Z"
+  }
+}
+```
+An example of a webhook payload for an errored run:
+
+```
+{
+  "accountId": 1,
+  "webhookId": "wsu_12345abcde",
+  "eventId": "wev_2L6m5BggBw9uPNuSmtg4MUiW4Re",
+  "timestamp": "2023-01-31T21:15:20.419714619Z",
+  "eventType": "job.run.errored",
+  "webhookName": "test",
+  "data": {
+    "jobId": "123",
+    "jobName": "dbt Vault",
+    "runId": "12345",
+    "environmentId": "1234",
+    "environmentName": "dbt Vault Demo",
+    "dbtVersion": "1.0.0",
+    "projectName": "Snowflake Github Demo",
+    "projectId": "167194",
+    "runStatus": "Errored",
+    "runStatusCode": 20,
+    "runStatusMessage": "None",
+    "runReason": "Kicked off from the UI by test@test.com",
+    "runStartedAt": "2023-01-31T21:14:41Z",
+    "runErroredAt": "2023-01-31T21:15:20Z"
+  }
+}
+```
+## API for webhooks
+
+You can use the dbt API to create new webhooks that you want to subscribe to, get detailed information about your webhooks, and to manage the webhooks that are associated with your account. The following sections describe the API endpoints you can use for this.
+
+dbt is hosted in multiple regions in the world and each region has a different access URL. People on Enterprise-tier plans can choose to have their account hosted in any one of these regions. For a complete list of available dbt access URLs, refer to Regions & IP addresses.
+
+### List all webhook subscriptions
+
+List all webhooks that are available from a specific dbt account.
+
+#### Request
+
+```
+GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscriptions
+```
+#### Path parameters
+
+| Loading table... | 
+
+#### Response sample
+
+```
+{
+    "data": [
+        {
+            "id": "wsu_12345abcde",
+            "account_identifier": "act_12345abcde",
+            "name": "Webhook for jobs",
+            "description": "A webhook for when jobs are started",
+            "job_ids": [
+                "123",
+                "321"
+            ],
+            "event_types": [
+                "job.run.started"
+            ],
+            "client_url": "https://test.com",
+            "active": true,
+            "created_at": "1675735768491774",
+            "updated_at": "1675787482826757",
+            "account_id": "123",
+            "http_status_code": "0"
+        },
+        {
+            "id": "wsu_12345abcde",
+            "account_identifier": "act_12345abcde",
+            "name": "Notification Webhook",
+            "description": "Webhook used to trigger notifications in Slack",
+            "job_ids": [],
+            "event_types": [
+                "job.run.completed",
+                "job.run.started",
+                "job.run.errored"
+            ],
+            "client_url": "https://test.com",
+            "active": true,
+            "created_at": "1674645300282836",
+            "updated_at": "1675786085557224",
+            "http_status_code": "410",
+            "dispatched_at": "1675786085548538",
+            "account_id": "123"
+        }
+    ],
+    "status": {
+        "code": 200
+    },
+    "extra": {
+        "pagination": {
+            "total_count": 2,
+            "count": 2
+        },
+        "filters": {
+            "offset": 0,
+            "limit": 10
+        }
+    }
+}
+```
+#### Response schema
+
+| Loading table... | 
+
+### Get details about a webhook
+
+Get detailed information about a specific webhook.
+
+#### Request
+
+```
+GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription/{webhook_id}
+```
+#### Path parameters
+
+| Loading table... | 
+
+#### Response sample
+
+```
+{
+    "data": {
+        "id": "wsu_12345abcde",
+        "account_identifier": "act_12345abcde",
+        "name": "Webhook for jobs",
+        "description": "A webhook for when jobs are started",
+        "event_types": [
+            "job.run.started"
+        ],
+        "client_url": "https://test.com",
+        "active": true,
+        "created_at": "1675789619690830",
+        "updated_at": "1675793192536729",
+        "dispatched_at": "1675793192533160",
+        "account_id": "123",
+        "job_ids": [],
+        "http_status_code": "0"
+    },
+    "status": {
+        "code": 200
+    }
+}
+```
+#### Response schema
+
+| Loading table... | 
+
+### Create a new webhook subscription
+
+Create a new outbound webhook and specify the endpoint URL that will be subscribing (listening) to the webhook's events.
+
+#### Request sample
+
+```
+POST https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscriptions
+```
+```
+{
+	"event_types": [
+			"job.run.started"
+	],
+	"name": "Webhook for jobs",
+	"client_url": "https://test.com",
+	"active": true,
+	"description": "A webhook for when jobs are started",
+	"job_ids": [
+			123,
+			321
+	]
+}
+```
+#### Path parameters
+
+| Loading table... | 
+
+#### Request parameters
+
+| Loading table... | 
+
+#### Response sample
+
+```
+{
+    "data": {
+        "id": "wsu_12345abcde",
+        "account_identifier": "act_12345abcde",
+        "name": "Webhook for jobs",
+        "description": "A webhook for when jobs are started",
+        "job_ids": [
+            "123",
+						"321"
+        ],
+        "event_types": [
+            "job.run.started"
+        ],
+        "client_url": "https://test.com",
+        "hmac_secret": "12345abcde",
+        "active": true,
+        "created_at": "1675795644808877",
+        "updated_at": "1675795644808877",
+        "account_id": "123",
+        "http_status_code": "0"
+    },
+    "status": {
+        "code": 201
+    }
+}
+```
+#### Response schema
+
+| Loading table... | 
+
+### Update a webhook
+
+Update the configuration details for a specific webhook.
+
+#### Request sample
+
+```
+PUT https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription/{webhook_id}
+```
+```
+{
+	"event_types": [
+			"job.run.started"
+	],
+	"name": "Webhook for jobs",
+	"client_url": "https://test.com",
+	"active": true,
+	"description": "A webhook for when jobs are started",
+	"job_ids": [
+			123,
+			321
+	]
+}
+```
+#### Path parameters
+
+| Loading table... | 
+
+#### Request parameters
+
+| Loading table... | 
+
+#### Response sample
+
+```
+{
+    "data": {
+        "id": "wsu_12345abcde",
+        "account_identifier": "act_12345abcde",
+        "name": "Webhook for jobs",
+        "description": "A webhook for when jobs are started",
+        "job_ids": [
+            "123"
+        ],
+        "event_types": [
+            "job.run.started"
+        ],
+        "client_url": "https://test.com",
+        "active": true,
+        "created_at": "1675798888416144",
+        "updated_at": "1675804719037018",
+        "http_status_code": "200",
+        "account_id": "123"
+    },
+    "status": {
+        "code": 200
+    }
+}
+```
+#### Response schema
+
+| Loading table... | 
+
+### Test a webhook
+
+Test a specific webhook.
+
+#### Request
+
+```
+GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription/{webhook_id}/test
+```
+#### Path parameters
+
+| Loading table... | 
+
+#### Response sample
+
+```
+{
+    "data": {
+        "verification_error": null,
+        "verification_status_code": "200"
+    },
+    "status": {
+        "code": 200
+    }
+}
+```
+### Delete a webhook
+
+Delete a specific webhook.
+
+#### Request
+
+```
+DELETE https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription/{webhook_id}
+```
+#### Path parameters
+
+| Loading table... | 
+
+#### Response sample
+
+```
+{
+    "data": {
+        "id": "wsu_12345abcde"
+    },
+    "status": {
+        "code": 200,
+        "is_success": true
+    }
+}
+```
+## Related docs
+
+## Troubleshooting
+
+If your destination system isn't receiving dbt webhooks, ensure it allows Authorization headers. dbt webhooks send an Authorization header, and if your endpoint doesn't support this, it may be incompatible. Services like Azure Logic Apps and Power Automate may not accept Authorization headers, so they won't work with dbt webhooks. You can test your endpoint's support by sending a request with curl and an Authorization header, like this:
+
+```
+curl -H 'Authorization: 123' -X POST https://<your-webhook-endpoint>
+```
+## Was this page helpful?
+
+This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+
+# Citations
+
+1. Source page: https://docs.getdbt.com/docs/deploy/webhooks

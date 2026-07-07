@@ -1,0 +1,131 @@
+---
+type: Web Page
+title: DuckDB setup | dbt Developer Hub
+description: Read this guide to learn about the DuckDB warehouse setup in dbt.
+resource: https://docs.getdbt.com/docs/local/connect-data-platform/duckdb-setup
+timestamp: '2026-07-07T12:26:22.375929+00:00'
+---
+
+## Connecting to DuckDB
+
+DuckDB is an embedded database, similar to SQLite, but designed for OLAP-style analytics instead of OLTP. There are several ways to connect dbt to DuckDB depending on where you want your data to live. Configure your `profiles.yml` using the examples in the following sections:
+
+Refer to the following table for the fields to use in your `profiles.yml`. `type: duckdb` is *always* required. Use `path` for local files or MotherDuck connection strings, and use `:memory:` or omit `path` for an in-memory database.
+
+| Loading table... | 
+
+If you're using Fusion, loading extensions requires you to install the DuckDB driver with `dbc`. Refer to DuckDB driver and extensions for details.
+
+### In-memory
+
+The simplest configuration requires only `type: duckdb` in your profile. This runs an in-memory database — all data is lost after the run completes. This is useful for testing pipelines and for workflows that operate purely on external CSV, Parquet, or JSON files.
+
+```
+default:
+  outputs:
+    dev:
+      type: duckdb
+  target: dev
+```
+### Local file
+
+To persist data between runs, set `path` to a `.duckdb` file on your local filesystem. DuckDB creates the file automatically if it doesn't exist.
+
+```
+your_profile_name:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: './my_project.duckdb'
+      schema: main   # optional; defaults to main
+      threads: 4     # optional
+```
+You can use a relative path (resolved relative to your `profiles.yml` file) or an absolute path. `dbt-duckdb` automatically sets the `database` property to the basename of the file with the suffix removed (for example, `/tmp/a/dbfile.duckdb` sets `database` to `dbfile`).
+
+### MotherDuck
+
+In `dbt-duckdb 1.5.2` and later, you can connect to a DuckDB instance running on MotherDuck by setting `path` to an `md:` connection string:
+
+```
+your_profile_name:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "md:my_db?motherduck_token={{ env_var('MOTHERDUCK_TOKEN') }}"
+      threads: 4
+```
+MotherDuck databases generally work the same way as local DuckDB databases, with a few differences described in MotherDuck's documentation. MotherDuck preloads common DuckDB extensions but does not support loading custom extensions or user-defined functions.
+
+### Attaching additional databases
+
+DuckDB supports attaching additional databases so you can read and write from multiple databases. Configure additional databases using the `attach` argument in your profile:
+
+```
+default:
+  outputs:
+    dev:
+      type: duckdb
+      path: /tmp/dbt.duckdb
+      attach:
+        - path: /tmp/other.duckdb
+        - path: ./yet/another.duckdb
+          alias: yet_another
+        - path: s3://yep/even/this/works.duckdb
+          read_only: true
+        - path: sqlite.db
+          type: sqlite
+        - path: postgresql://username@hostname/dbname
+          type: postgres
+  target: dev
+```
+You can refer to attached databases by the basename of the file (without its suffix) or by an `alias` you specify. The `type` argument supports `duckdb`, `sqlite`, and `postgres`. You can also pass arbitrary options using the `options` dictionary — refer to Arbitrary ATTACH options for details.
+
+For DuckLake, use `ducklake:` for local databases. For MotherDuck-managed DuckLake, use `md:` with `is_ducklake: true`. Refer to the DuckLake configuration section for details.
+
+## Extensions
+
+You can load any supported DuckDB extensions by listing them in the `extensions` field in your profile. You can also set any additional DuckDB configuration options in the `settings` field.
+
+```
+your_profile_name:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: 'file_path/database_name.duckdb'
+      extensions:
+        - httpfs
+        - parquet
+      settings:
+        s3_region: my-aws-region
+        s3_access_key_id: "{{ env_var('S3_ACCESS_KEY_ID') }}"
+        s3_secret_access_key: "{{ env_var('S3_SECRET_ACCESS_KEY') }}"
+```
+You can also configure extensions from outside the core extension repository (such as a community extension) by specifying a `name`/`repo` pair:
+
+```
+extensions:
+  - httpfs
+  - parquet
+  - name: h3
+    repo: community
+  - name: uc_catalog
+    repo: core_nightly
+```
+For configuring cloud storage access using DuckDB's Secrets Manager or fsspec filesystems, refer to the DuckDB configurations page.
+
+## More information
+
+Find DuckDB-specific configuration information in the DuckDB adapter reference guide.
+
+For adapter source code, refer to the `dbt-duckdb` repository. For adapter release notes, refer to the `dbt-duckdb` releases page.
+
+## Was this page helpful?
+
+This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+
+# Citations
+
+1. Source page: https://docs.getdbt.com/docs/local/connect-data-platform/duckdb-setup

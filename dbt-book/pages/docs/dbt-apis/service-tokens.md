@@ -1,0 +1,92 @@
+---
+type: Web Page
+title: Service account tokens | dbt Developer Hub
+description: Service account tokens help you define permissions for securing access
+  to your dbt account and its projects.
+resource: https://docs.getdbt.com/docs/dbt-apis/service-tokens
+timestamp: '2026-07-07T12:26:22.375929+00:00'
+---
+
+# Service account tokens StarterEnterpriseEnterprise +
+
+Service account tokens enable you to securely authenticate with the dbt API by assigning each token a narrow set of permissions that more precisely manages access to the API. While similar to personal access tokens, service account tokens belong to an account rather than a user.
+
+You can use service account tokens for system-level integrations that do not run on behalf of any one user. Assign any permission sets available in dbt to your service account token, which can vary slightly depending on your plan:
+
+- Enterprise and Enterprise+ plans can apply any permission sets available to service tokens.
+- Developer and Starter plans can apply Semantic Layer permissions set to service tokens.
+- Legacy Team plans can apply Account Admin, Member, Job Admin, Read-Only, Metadata, and Semantic Layer permissions set to service tokens.
+
+You can assign as many permission sets as needed to one token. For more on permissions sets, see "Enterprise Permissions."
+
+## Generate service account tokens
+
+You can generate service tokens if you have a Developer license and account admin permissions. To create a service token in dbt, follow these steps:
+
+- From dbt, click on your account name in the left side menu and select **Account settings**.
+- On the left sidebar, click on **Service Tokens**.
+- Click the **+ New Token**button to generate a new token.
+- Once the token is generated, you won't be able to view this token again so make sure to save it somewhere safe.
+
+## Permissions for service account tokens
+
+You can assign service account tokens to any permission set available in dbt. When you assign a permission set to a token, you will also be able to choose whether to grant those permissions to all projects in the account or to specific projects.
+
+### Team plans using service account tokens
+
+The following permissions can be assigned to a service account token on a Team plan. Refer to Enterprise permissions for more information about these roles.
+
+- Account Admin — Account Admin service tokens have full `read + write`access to an account, so please use them with caution. A Team plan refers to this permission set as an "Owner role."
+- Billing Admin
+- Job Admin
+- Metadata Only
+- Member
+- Read-only
+- Semantic Layer Only
+
+### Enterprise plans using service account tokens
+
+Refer to Enterprise permissions for more information about these roles.
+
+- Account Admin — Account Admin service tokens have full `read + write`access to an account, so please use them with caution.
+- Account Viewer
+- Admin
+- Analyst
+- Billing Admin
+- Database Admin
+- Developer
+- Git Admin
+- Job Admin
+- Job Runner
+- Job Viewer
+- Manage marketplace apps
+- Metadata Only
+- Read-only
+- Semantic Layer Only
+- Security Admin
+- Stakeholder
+- Team Admin
+
+## Service token update
+
+On July 18, 2023, dbt Labs changed how tokens are generated and validated to increase performance. These improvements only apply to tokens created after July 18, 2023.
+
+Old tokens remain valid, but if they are used in high-frequency API invocations, we recommend you rotate them for reduced latency.
+
+To rotate your token:
+
+- Navigate to **Account settings**and click**Service tokens**on the left side pane.
+- Verify the **Created**date for the token is*on or before*July 18, 2023.
+- Click **+ New Token**on the top right side of the screen. Ensure the new token has the same permissions as the old one.
+- Copy the new token and replace the old one in your systems. Store it in a safe place, as it will not be available again once the creation screen is closed.
+- Delete the old token in dbt by clicking the **trash can icon**.*Only take this action after the new token is in place to avoid service disruptions*.
+
+## FAQs
+
+## Was this page helpful?
+
+This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+
+# Citations
+
+1. Source page: https://docs.getdbt.com/docs/dbt-apis/service-tokens

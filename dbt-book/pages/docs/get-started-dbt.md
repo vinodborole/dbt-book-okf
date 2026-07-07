@@ -1,0 +1,54 @@
+---
+type: Web Page
+title: dbt Quickstarts | dbt Developer Hub
+description: 'Begin your dbt journey by choosing how you want to develop:'
+resource: https://docs.getdbt.com/docs/get-started-dbt
+timestamp: '2026-07-07T12:26:22.375929+00:00'
+---
+
+# dbt Quickstarts
+
+Begin your dbt journey by choosing how you want to develop:
+
+- **dbt platform**— Develop in your browser (Studio IDE or Canvas) or use local tools (VS Code extension, dbt CLI) that connect to your platform account. The platform provides hosted CI/CD, documentation, and more. Supports both the dbt Fusion engine and dbt Core engines.
+- **Local only**— Use local tools (VS Code extension, Fusion CLI, or dbt Core) to develop and run dbt on your own infrastructure. You can use local tools with or without a dbt platform account.
+- **Local + dbt platform**— Use the VS Code extension or dbt CLI with a dbt platform account to develop locally while leveraging platform features like CI/CD, documentation hosting, Insights, Canvas, and more.
+- **dbt Wizard**— The AI agent for analytics engineering, available in the dbt platform and from your terminal. Grounded in your project's lineage, model health, and semantic definitions.
+
+## The dbt platform
+
+dbt provides a fully managed environment to develop, run, and deploy dbt projects—with CI/CD, documentation hosting, and more. Learn more about dbt features and start your free trial today.
+
+The dbt Fusion engine adds managed execution and a unified development experience so you can focus on building rather than infrastructure.
+
+Choose your warehouse to get started with a quickstart:
+
+## dbt local installations
+
+When you install dbt locally, you get command-line tools and the VS Code extension that enable you to transform data using analytics engineering best practices.
+
+You can use local tools with or without a dbt platform account. With an account, the VS Code extension and dbt CLI sync with your platform project for CI/CD, documentation, and more. Without an account, you run dbt entirely on your own infrastructure.
+
+Develop locally using the dbt Fusion engine or dbt Core engine.
+
+## dbt Wizard
+
+dbt Wizard is an AI agent purpose-built for analytics engineering. It uses dbt's native metadata engine — a structured index of your project's lineage, model health, tests, and semantic definitions — to build, refactor, validate, and document your project grounded in full project context.
+
+## Related docs
+
+Expand your dbt knowledge and expertise with these additional resources:
+
+- Join the monthly demos to see dbt in action and ask questions.
+- dbt AWS marketplace contains information on how to deploy dbt on AWS, user reviews, and more.
+- Best practices contains information on how dbt Labs approaches building projects through our current viewpoints on structure, style, and setup.
+- dbt Learn offers free online courses that cover dbt fundamentals, advanced topics, and more.
+- Join the dbt Community to learn how other data practitioners globally are using dbt, share your own experiences, and get help with your dbt projects.
+
+## Was this page helpful?
+
+This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+
+# Citations
+
+1. Source page: https://docs.getdbt.com/docs/get-started-dbt
