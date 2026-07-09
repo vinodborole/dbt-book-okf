@@ -4,43 +4,42 @@ title: About the Studio IDE | dbt Developer Hub
 description: Develop, test, run, and build in the Studio IDE. You can compile dbt
   code into SQL and run it against your database directly
 resource: https://docs.getdbt.com/docs/platform/studio-ide/develop-in-studio
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # About the Studio IDE
 
 The dbt integrated development environment (Studio IDE) is a single web-based interface for building, testing, running, and version-controlling dbt projects. It compiles dbt code into SQL and executes it directly on your database.
 
-The Studio IDE offers several keyboard shortcuts and editing features for faster and efficient development and governance:
+The Studio IDE offers several [keyboard shortcuts](/docs/platform/studio-ide/keyboard-shortcuts) and [editing features](/docs/platform/studio-ide/ide-user-interface#editing-features) for faster and efficient development and governance:
 
-- Agentic development: dbt Wizard is the new and recommended AI agent for governed data development in dbt. It uses your project context to help you develop governed dbt changes faster.
-- dbt Copilot is separate from dbt Wizard and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in Studio IDE, Canvas, and Insights.
+- Agentic development: [dbt Wizard](/docs/dbt-ai/wizard-ide)is the new and recommended AI agent for governed data development in dbt. It uses your project context to help you develop governed dbt changes faster.- [dbt Copilot](/docs/platform/studio-ide/develop-studio-ai#dbt-copilot-in-studio-ide)is separate from dbt Wizard and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in Studio IDE, Canvas, and Insights.
  
 - Auto-completion: Suggests tables, arguments, and columns as you type.
-- Code formatting and linting: Standardizes and fixes SQL code.
+- Code [formatting and linting](/docs/platform/studio-ide/lint-format): Standardizes and fixes SQL code.
 - Navigation tools: Jump to lines, find and replace text, and navigate project files.
 - Version control: Manage code versions with a few clicks.
-- Project documentation: Generate and view project documentation in real time.
+- Project documentation: Generate and view [project documentation](#build-and-document-your-projects)in real time.
 - Build, test, and run button: Build, test, and run your project from a button or the Studio IDE command bar.
 - Syntax highlighting for SQL: Improves readability and helps reduce syntax errors.
 
-These features create a powerful editing environment for efficient SQL coding, suitable for both experienced and beginner developers.
+These [features](#studio-ide-features) create a powerful editing environment for efficient SQL coding, suitable for both experienced and beginner developers.
 
 To improve your experience using dbt, we suggest that you turn off ad blockers. This is because some project file names, such as `google_adwords.sql`, might resemble ad traffic and trigger ad blockers.
 
 ## Prerequisites
 
-- A dbt account and Developer seat license
-- A git repository set up and git provider must have `write`access enabled. See Connecting your GitHub Account or Importing a project by git URL for detailed setup instructions
-- A dbt project connected to a data platform
-- A development environment and user credentials set up
+- A [dbt account](https://www.getdbt.com/signup)and[Developer seat license](/docs/platform/manage-access/seats-and-users)
+- A git repository set up and git provider must have `write`access enabled. See[Connecting your GitHub Account](/docs/platform/git/connect-github)or[Importing a project by git URL](/docs/platform/git/import-a-project-by-git-url)for detailed setup instructions
+- A dbt project connected to a [data platform](/docs/platform/connect-data-platform/about-connections)
+- A [development environment and user credentials](#get-started-with-the-studio-ide)set up
 - The environment must be on dbt version 1.0 or higher
 
 ## Studio IDE features
 
 The Studio IDE comes with features that make it easier for you to develop, build, compile, run, and test data models.
 
-To understand how to navigate the Studio IDE and its user interface elements, refer to the Studio IDE user interface page.
+To understand how to navigate the Studio IDE and its user interface elements, refer to the [Studio IDE user interface](/docs/platform/studio-ide/ide-user-interface) page.
 
 | Loading table... | 
 
@@ -50,13 +49,13 @@ The Studio IDE comes with **CodeGenCodeLens**, a powerful feature that simplifie
 
 ### dbt YAML validation
 
-The Studio IDE uses JSON Schema from the open source dbt-jsonschema project to power YAML completion, structure checks, and inline diagnostics. These schemas are aligned with the dbt Fusion engine specification and apply across dbt platform release tracks, even when your development environment is running dbt Core.
+The Studio IDE uses JSON Schema from the open source [dbt-jsonschema](https://github.com/dbt-labs/dbt-jsonschema) project to power YAML completion, structure checks, and inline diagnostics. These schemas are aligned with the dbt Fusion engine specification and apply across [dbt platform release tracks](/docs/dbt-versions/dbt-release-tracks), even when your development environment is running dbt Core.
 
-If a warning looks wrong but dbt commands succeed, trust your project commands and report the discrepancy so the schema can be improved. For background on the latest Semantic Layer YAML shape, see Migrate to the latest YAML spec.
+If a warning looks wrong but dbt commands succeed, trust your project commands and report the discrepancy so the schema can be improved. For background on the latest Semantic Layer YAML shape, see [Migrate to the latest YAML spec](/docs/build/latest-metrics-spec).
 
 ### dbt Wizard
 
-dbt Wizard helps you develop trusted dbt projects faster in the Studio IDE. It understands more than the file you’re editing. It uses dbt's native metadata engine to understand your project’s lineage, model health, test coverage, and semantic definitions, so it can provide answers and suggestions based on your *full* project context.
+[dbt Wizard](/docs/dbt-ai/wizard-ide) helps you develop trusted dbt projects faster in the Studio IDE. It understands more than the file you’re editing. It uses dbt's native metadata engine to understand your project’s lineage, model health, test coverage, and semantic definitions, so it can provide answers and suggestions based on your *full* project context.
 
 With dbt Wizard, you can:
 
@@ -67,30 +66,30 @@ With dbt Wizard, you can:
 
 For data practitioners, this means less time context-switching between files, less manual YAML writing, and faster iteration on complex modeling work — all inside the environment where you already work
 
-To get started, refer to dbt Wizard in the Studio IDE.
+To get started, refer to [dbt Wizard in the Studio IDE](/docs/dbt-ai/wizard-ide).
 
 dbt Wizard is the new and recommended AI agent for governed data development in dbt. It handles the full development lifecycle — investigation, building, validation, and shipping — grounded in your dbt project's lineage, tests, contracts, and metric definitions.
 
 dbt Copilot is separate from dbt Wizard and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in Studio IDE, Canvas, and Insights.
 
-Refer to dbt AI FAQs, Billing, and dbt's Terms of Use for more information.
+Refer to [dbt AI FAQs](/docs/dbt-ai/dbt-ai-faqs#is-dbt-wizard-the-same-as-dbt-copilot), [Billing](/docs/platform/billing), and [dbt's Terms of Use](https://www.getdbt.com/terms-of-use) for more information.
 
 ## Get started with the Studio IDE
 
-In order to start experiencing the great features of the Studio IDE, you need to first set up a dbt development environment. In the following steps, we outline how to set up user credentials and access the Studio IDE. If you're creating a new project, you will automatically configure this during the project setup.
+In order to start experiencing the great features of the Studio IDE, you need to first set up a [dbt development environment](/docs/dbt-platform-environments). In the following steps, we outline how to set up user credentials and access the Studio IDE. If you're creating a new project, you will automatically configure this during the project setup.
 
 The Studio IDE uses user credentials to connect to your data platform. These user credentials should be specific to your user and they should *not* be super user credentials or the same credentials that you use for your production deployment of dbt.
 
 Set up your user credentials:
 
-- Navigate to your **Credentials**under**Your Profile**settings, which you can access at`https://YOUR_ACCESS_URL/settings/profile#credentials`, replacing`YOUR_ACCESS_URL`with the appropriate Access URL for your region and plan.
+- Navigate to your **Credentials**under**Your Profile**settings, which you can access at`https://YOUR_ACCESS_URL/settings/profile#credentials`, replacing`YOUR_ACCESS_URL`with the[appropriate Access URL](/docs/platform/about-platform/access-regions-ip-addresses)for your region and plan.
 - Select the relevant project in the list.
 - Click **Edit**on the bottom right of the page.
 - Enter the details under **User credentials**.
 - Click **Save.**
 
 - Navigate to the Studio IDE by clicking **Studio**in the left menu.
-- Initialize your project and familiarize yourself with the Studio IDE and its delightful features.
+- Initialize your project and familiarize yourself with the Studio IDE and its delightful [features](#studio-ide-features).
 
 Nice job, you're ready to start developing and building models 🎉!
 
@@ -99,7 +98,7 @@ Nice job, you're ready to start developing and building models 🎉!
 - 
 To improve your experience using dbt, we suggest that you turn off ad blockers. This is because some project file names, such as `google_adwords.sql`, might resemble ad traffic and trigger ad blockers.
 - 
-To preserve performance, there's a file size limitation for repositories over 6 GB. If you have a repo over 6 GB, please contact dbt Support before running dbt. 
+To preserve performance, there's a file size limitation for repositories over 6 GB. If you have a repo over 6 GB, please contact [dbt Support](mailto:support@getdbt.com)before running dbt.
 - 
 The Studio IDE's idle session timeout is one hour. 
 
@@ -107,14 +106,14 @@ The Studio IDE's idle session timeout is one hour.
 
 - 
 **Build, compile, and run projects**— You can*build*,*compile*,*run*, and*test*dbt projects using the command bar or**Build**button. Use the**Build**button to quickly build, run, or test the model you're working on. The Studio IDE will update in real time when you run models, tests, seeds, and operations.- If a model or test fails, dbt makes it easy for you to view and download the run logs for your dbt invocations to fix the issue.
-- Use dbt's rich model selection syntax to run dbt commands directly within dbt.
-- Leverage environments variables to dynamically use the Git branch name. For example, using the branch name as a prefix for a development schema.
-- Run MetricFlow commands to create and manage metrics in your project with the Semantic Layer.
+- Use dbt's [rich model selection syntax](/reference/node-selection/syntax)to[run dbt commands](/reference/dbt-commands)directly within dbt.
+- Leverage [environments variables](/docs/build/environment-variables#special-environment-variables)to dynamically use the Git branch name. For example, using the branch name as a prefix for a development schema.
+- Run [MetricFlow commands](/docs/build/metricflow-commands)to create and manage metrics in your project with the[Semantic Layer](/docs/use-dbt-semantic-layer/dbt-sl).
  
 - 
-**Develop with dbt Wizard:**dbt Wizard is the new and recommended AI agent for governed data development in dbt. It uses your project context to help you develop governed dbt changes faster. StarterEnterpriseEnterprise +dbt Copilot is separate from dbt Wizard and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in Studio IDE, Canvas, and Insights. 
+**Develop with dbt Wizard:**[dbt Wizard](/docs/platform/wizard-platform)is the new and recommended AI agent for governed data development in dbt. It uses your project context to help you develop governed dbt changes faster.[Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)[dbt Copilot](/docs/platform/studio-ide/develop-studio-ai#dbt-copilot-in-studio-ide)is separate from dbt Wizard and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in Studio IDE, Canvas, and Insights.
 - 
-**Build and view your project's docs**— The Studio IDE makes it possible to build and view documentation for your dbt project while your code is still in development. With this workflow, you can inspect and verify what your project's generated documentation will look like before your changes are released to production.
+**Build and view your project's docs**— The Studio IDE makes it possible to[build and view](/docs/explore/build-and-view-your-docs)documentation for your dbt project while your code is still in development. With this workflow, you can inspect and verify what your project's generated documentation will look like before your changes are released to production.
 
 ## Related docs
 
@@ -122,7 +121,7 @@ The Studio IDE's idle session timeout is one hour.
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

@@ -3,7 +3,7 @@ type: Web Page
 title: Authentication tokens | dbt Developer Hub
 description: Learn how to authenticate with user tokens and service account tokens
 resource: https://docs.getdbt.com/docs/dbt-apis/authentication
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # Authentication tokens
@@ -18,7 +18,7 @@ timestamp: '2026-07-07T12:26:22.375929+00:00'
 
 You should use service tokens broadly for any production workflow where you need a service account. You should use PATs only for developmental workflows *or* dbt client workflows that require user context. The following examples show you when to use a personal access token (PAT) or a service token:
 
-- **Connecting a partner integration to dbt**— Some examples include the Semantic Layer Google Sheets integration, Hightouch, Datafold, a custom app you’ve created, etc. These types of integrations should use a service token instead of a PAT because service tokens give you visibility, and you can scope them to only what the integration needs and ensure the least privilege. We highly recommend switching to a service token if you’re using a personal access token for these integrations today.
+- **Connecting a partner integration to dbt**— Some examples include the- [Semantic Layer Google Sheets integration](/docs/platform-integrations/avail-sl-integrations), Hightouch, Datafold, a custom app you’ve created, etc. These types of integrations should use a service token instead of a PAT because service tokens give you visibility, and you can scope them to only what the integration needs and ensure the least privilege. We highly recommend switching to a service token if you’re using a personal access token for these integrations today.
 - **Production Terraform**— Use a service token since this is a production workflow and is acting as a service account and not a user account.
 - **dbt CLI**— Use a PAT since the dbt CLI works within the context of a user (the user is making the requests and has to operate within the context of their user account).
 - **Testing a custom script and staging Terraform or Postman**— We recommend using a PAT as this is a developmental workflow and is scoped to the user making the changes. When you push this script or Terraform into production, use a service token instead.
@@ -26,7 +26,7 @@ You should use service tokens broadly for any production workflow where you need
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 0
 

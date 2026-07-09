@@ -6,14 +6,14 @@ description: Tests are assertions you make about your models and other resources
   project passes or fails. You can query tests through the Discovery API to understand
   information about them.
 resource: https://docs.getdbt.com/docs/dbt-apis/discovery-schema-environment-applied-tests
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # Tests object schema
 
-Tests are assertions you make about your models and other resources in your dbt project. When you run `dbt test`, dbt will tell you if each test in your project passes or fails. You can query tests through the Discovery API to understand information about them.
+[Tests](/docs/build/data-tests) are assertions you make about your models and other resources in your dbt project. When you run `dbt test`, dbt will tell you if each test in your project passes or fails. You can query tests through the Discovery API to understand information about them.
 
-The Example query illustrates a few fields you can query with the `tests` object and how to filter by last-known result. Refer to Fields to view the entire schema, which provides all possible fields you can query.
+The [Example query](#example-query) illustrates a few fields you can query with the `tests` object and how to filter by last-known result. Refer to [Fields](#fields) to view the entire schema, which provides all possible fields you can query.
 
 ### Arguments
 
@@ -21,7 +21,7 @@ When querying for `tests`, you can use the following arguments:
 
 # Fetching data...
 
-`lastKnownResult`The single-value filter field `lastKnownResult: TestStatus` is deprecated. You should now use `lastKnownResults: [TestStatus]` to filter tests by one or more result statuses. If you pass both fields in the same query, `lastKnownResults` takes precedence. Refer to Filter tests by last-known result for more information.
+`lastKnownResult`The single-value filter field `lastKnownResult: TestStatus` is deprecated. You should now use `lastKnownResults: [TestStatus]` to filter tests by one or more result statuses. If you pass both fields in the same query, `lastKnownResults` takes precedence. Refer to [Filter tests by last-known result](#filter-tests-by-last-known-result) for more information.
 
 ### Filter tests by last-known result
 
@@ -110,7 +110,7 @@ When querying for `tests`, you can use the following fields:
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

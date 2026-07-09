@@ -4,7 +4,7 @@ title: Release tracks in dbt platform | dbt Developer Hub
 description: Learn how to get automatic upgrades to dbt in the dbt platform. Access
   new features and enhancements as soon as they become available.
 resource: https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks?version=2.0
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # Release tracks in dbt platform
@@ -31,7 +31,7 @@ The dbt platform has four Fusion release tracks available to give you control ov
 
 | Loading table... | 
 
-To configure an environment in the dbt Admin API or Terraform to use a release track, set `dbt_version` to the release track name:
+To configure an environment in the [dbt Admin API](/docs/dbt-apis/admin-api) or [Terraform](https://registry.terraform.io/providers/dbt-labs/dbtcloud/latest) to use a release track, set `dbt_version` to the release track name:
 
 - `fusion-nightly`
 - `fusion-stable`(formerly- `latest-fusion`)
@@ -119,27 +119,27 @@ Switching to **Fallback** alerts the dbt Support team, who may reach out to help
 
 ### How to upgrade
 
-If you regularly develop your dbt project in dbt, and you're still running on a legacy version of dbt Core, dbt Labs recommends that you try upgrading your project in a development environment. Override your dbt version in development. Then, launch the Studio IDE or dbt CLI and do your development work as usual. Everything should work as you expect.
+If you regularly develop your dbt project in dbt, and you're still running on a legacy version of dbt Core, dbt Labs recommends that you try upgrading your project in a development environment. [Override your dbt version in development](/docs/dbt-versions/upgrade-dbt-platform-version#override-dbt-version). Then, launch the Studio IDE or dbt CLI and do your development work as usual. Everything should work as you expect.
 
-If you do see something unexpected or surprising, revert back to the previous version and record the differences you observed. Contact dbt support with your findings for a more detailed investigation.
+If you do see something unexpected or surprising, revert back to the previous version and record the differences you observed. [Contact dbt support](/docs/dbt-support#dbt-cloud-support) with your findings for a more detailed investigation.
 
-Next, we recommend that you try upgrading your project’s deployment environment. If your project has a staging deployment environment, upgrade and try working with it for a few days before you proceed with upgrading the production environment.
+Next, we recommend that you try upgrading your project’s [deployment environment](/docs/dbt-versions/upgrade-dbt-platform-version#environments). If your project has a [staging deployment environment](/docs/deploy/deploy-environments#staging-environment), upgrade and try working with it for a few days before you proceed with upgrading the production environment.
 
 If your organization has multiple dbt projects, we recommend starting your upgrade with projects that are smaller, newer, or more familiar for your team. That way, if you do encounter any issues, it'll be easier and faster to troubleshoot those before proceeding to upgrade larger or more complex projects.
 
 ### Considerations
 
-To learn more about how dbt Labs deploys stable dbt upgrades in a safe manner to dbt, we recommend that you read our blog post: How we're making sure you can confidently switch to the "Latest" release track in dbt.
+To learn more about how dbt Labs deploys stable dbt upgrades in a safe manner to dbt, we recommend that you read our blog post: [How we're making sure you can confidently switch to the "Latest" release track in dbt](/blog/latest-dbt-stability).
 
-If you're running dbt version 1.6 or older, please know that your version of dbt Core has reached end-of-life (EOL) and is no longer supported. We strongly recommend that you update to a newer version as soon as reasonably possible.
+If you're running dbt version 1.6 or older, please know that your version of dbt Core has reached [end-of-life (EOL)](/docs/dbt-versions#eol-version-support) and is no longer supported. We strongly recommend that you update to a newer version as soon as reasonably possible.
 
 dbt Labs has extended the critical support period of dbt Core v1.7 for dbt Enterprise-tier customers to March 2025. At that point, we will be encouraging all customers to select a Release Track for ongoing updates in dbt.
 
-If you have comments or concerns, we’re happy to help. If you’re an existing dbt customer, you may reach out to your account team or contact support.
+If you have comments or concerns, we’re happy to help. If you’re an existing dbt customer, you may reach out to your account team or [contact support](/docs/dbt-support#dbt-cloud-support).
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

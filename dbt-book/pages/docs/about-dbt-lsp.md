@@ -4,7 +4,7 @@ title: About dbt LSP | dbt Developer Hub
 description: Learn about the dbt language server protocol (LSP) features, including
   on-demand (lazy) compilation for faster editor startup.
 resource: https://docs.getdbt.com/docs/about-dbt-lsp
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # About dbt LSP
@@ -13,7 +13,7 @@ The dbt Fusion engine offers benefits beyond the speed and power of the framewor
 
 | Loading table... | 
 
-- "Compare changes locally" requires a dbt Enterprise or Enterprise+ account. *All other dbt VS Code extension LSP features listed above are available for free.*
+- "Compare changes locally" requires a [dbt Enterprise or Enterprise+](https://www.getdbt.com/pricing)account.*All other dbt VS Code extension LSP features listed above are available for free.*
 
 ## Lazy compilation
 
@@ -37,7 +37,7 @@ The Fusion CLI and the language server run independently. Running a command like
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

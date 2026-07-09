@@ -4,18 +4,18 @@ title: Cost Insights in the dbt platform | dbt Developer Hub
 description: Track warehouse compute costs and understand the impact of optimizations
   across your dbt projects and models.
 resource: https://docs.getdbt.com/docs/explore/cost-insights
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
-# Cost Insights BetaEnterpriseEnterprise +
+# Cost Insights [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
 
-Cost Insights shows estimated costs and compute time for your dbt projects and models directly in the dbt platform, so you can measure and share the impact of optimizations like dbt State and state-aware orchestration.
+Cost Insights shows estimated costs and compute time for your dbt projects and models directly in the dbt platform, so you can measure and share the impact of optimizations like [dbt State](/docs/deploy/dbt-state-about) and [state-aware orchestration](/docs/deploy/state-aware-about).
 
-dbt State works with all engines and environments: dbt Core, dbt platform, and Fusion
+[dbt State](/docs/deploy/dbt-state-about) works with all engines and environments: dbt Core, dbt platform, and Fusion
 
-If you're using state-aware orchestration prior to June 1, 2026, you can continue using it. Your dbt State trial will be extended until the billing period begins on September 1, 2026. If your trial wasn't extended, contact your account team. To get started, refer to Migrate from state-aware orchestration.
+If you're using state-aware orchestration prior to June 1, 2026, you can continue using it. Your dbt State trial will be extended until the billing period begins on September 1, 2026. If your trial wasn't extended, contact your account team. To get started, refer to [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration).
 
-dbt State and state-aware orchestration make your dbt workflows more efficient by reusing models and tests instead of running full rebuilds. When either is enabled, Cost Insights helps you demonstrate the resulting cost reductions and efficiency gains. These cost and cost reduction estimates are based on a retroactive analysis of runs after you enable Fusion and dbt State or state-aware orchestration. They reflect actual historical usage, *not* forecasts of future costs or cost reductions.
+[dbt State](/docs/deploy/dbt-state-about) and [state-aware orchestration](/docs/deploy/state-aware-about) make your dbt workflows more efficient by reusing models and tests instead of running full rebuilds. When either is enabled, Cost Insights helps you demonstrate the resulting cost reductions and efficiency gains. These cost and cost reduction estimates are based on a retroactive analysis of runs after you enable Fusion and dbt State or state-aware orchestration. They reflect actual historical usage, *not* forecasts of future costs or cost reductions.
 
 With Cost Insights, you can see:
 
@@ -30,10 +30,10 @@ The Cost Insights section is available in different dbt platform areas and lets 
 
 To view cost data, ensure you have:
 
-- One of the roles listed in Assign required permissions.
+- One of the roles listed in [Assign required permissions](/docs/explore/set-up-cost-insights#assign-required-permissions).
 - A supported data warehouse: Snowflake, BigQuery, Databricks, or Amazon Redshift.
 
-For setup instructions, see Set up Cost Insights.
+For setup instructions, see [Set up Cost Insights](/docs/explore/set-up-cost-insights).
 
 ## Understanding cost and reduction estimates
 
@@ -82,8 +82,9 @@ Keep the following in mind when using Cost Insights:
 **Data collection and refresh**
 
 - Cost Insights uses your platform metadata credentials to access warehouse system tables. No separate credentials are needed beyond the platform metadata setup.
-- You need sufficient permissions to query warehouse metadata tables.
+- You need sufficient [permissions](/docs/explore/set-up-cost-insights#configure-platform-metadata-credentials)to query warehouse metadata tables.
  
+- You need sufficient 
 - Cost data is calculated *once per day*by a scheduled job that runs at approximately 17:00 UTC.
 - The data collection job processes completed calendar days only. It does not include the current day because warehouse usage data may still be incomplete.
 - Jobs that ran yesterday (or earlier) will have cost data available after the next daily refresh.
@@ -94,7 +95,7 @@ Keep the following in mind when using Cost Insights:
 **Cost accuracy**
 
 - dbt calculates costs using warehouse-reported usage data and applies default credit or compute costs based on standard warehouse pricing.
-- If you have custom pricing agreements with your warehouse provider, override the default values in your account settings to ensure accurate cost reporting. For more information, see Set up Cost Insights.
+- If you have custom pricing agreements with your warehouse provider, override the default values in your account settings to ensure accurate cost reporting. For more information, see [Set up Cost Insights](/docs/explore/set-up-cost-insights#configure-cost-insights-settings-optional).
 - Update your cost variables whenever your warehouse pricing contracts change to maintain accurate tracking.
 - Changes to cost variables only apply to future calculations — historical cost data remains unchanged.
 
@@ -106,13 +107,13 @@ Keep the following in mind when using Cost Insights:
 
 **Exporting data**
 
-- You can export cost data as a CSV file for further analysis and reporting. For more information, see Explore cost data.
+- You can export cost data as a CSV file for further analysis and reporting. For more information, see [Explore cost data](/docs/explore/explore-cost-data).
 
 ## Related FAQs
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

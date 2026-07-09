@@ -8,7 +8,7 @@ description: A dbt project informs dbt about the context of your project and how
   can organize your project in any way that meets the needs of your organization and
   data pipeline.
 resource: https://docs.getdbt.com/docs/build/projects
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # About dbt projects
@@ -33,7 +33,7 @@ Edit `dbt_project.yml` to set up common project configurations such as:
 
 | Loading table... | 
 
-For complete details on project configurations, see dbt_project.yml.
+For complete details on project configurations, see [dbt_project.yml](/reference/dbt_project.yml).
 
 ## Project subdirectories
 
@@ -56,27 +56,27 @@ Click **Save**when you've finished.
 
 After configuring the Project subdirectory option, dbt will use it as the root directory for your dbt project. This means that dbt commands, such as `dbt run` or `dbt test`, will operate on files within the specified subdirectory. If there is no `dbt_project.yml` file in the Project subdirectory, you will be prompted to initialize the dbt project.
 
-Some plans support only one dbt project, while Enterprise-tier plans allow multiple projects and cross-project references with Mesh.
+Some [plans](https://www.getdbt.com/pricing) support only one dbt project, while [Enterprise-tier plans](https://www.getdbt.com/contact) allow multiple projects and [cross-project references](/best-practices/how-we-mesh/mesh-1-intro) with Mesh.
 
 ## New projects
 
-You can create new projects and share them with other people by making them available on a hosted git repository like GitHub, GitLab, and BitBucket.
+You can create new projects and [share them](/docs/platform/git/git-version-control) with other people by making them available on a hosted git repository like GitHub, GitLab, and BitBucket.
 
-After you set up a connection with your data platform, you can initialize your new project in dbt and start developing. Or, run dbt init from the command line to set up your new project.
+After you set up a connection with your data platform, you can [initialize your new project in dbt](/guides) and start developing. Or, run [dbt init from the command line](/reference/commands/init) to set up your new project.
 
 During project initialization, dbt creates sample model files in your project directory to help you start developing quickly.
 
 ## Sample projects
 
-If you want to explore dbt projects more in-depth, you can clone dbt Lab’s Jaffle shop on GitHub. It's a runnable project that contains sample configurations and helpful notes.
+If you want to explore dbt projects more in-depth, you can clone dbt Lab’s [Jaffle shop](https://github.com/dbt-labs/jaffle_shop) on GitHub. It's a runnable project that contains sample configurations and helpful notes.
 
-If you want to see what a mature, production project looks like, check out the GitLab Data Team public repo.
+If you want to see what a mature, production project looks like, check out the [GitLab Data Team public repo](https://gitlab.com/gitlab-data/analytics/-/tree/master/transform/snowflake-dbt).
 
 ## Related docs
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

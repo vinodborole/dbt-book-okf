@@ -4,7 +4,7 @@ title: How dbt Wizard works | dbt Developer Hub
 description: Understand the dbt Wizard agent loop, tools, project context, and approval
   workflow.
 resource: https://docs.getdbt.com/docs/dbt-ai/wizard-how-it-works
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # How dbt Wizard works
@@ -15,7 +15,7 @@ Built for governed data development in dbt, dbt Wizard understands the full proj
 
 Unlike general coding agents, dbt Wizard is aware of warehouse operations. It understands that validation can mean compiling code, building to a dev schema, considering compute and run time, and proposing what to inspect after the build completes.
 
-Most of how dbt Wizard works is the same in the dbt platform and in the terminal CLI. The following sections explain shared behavior first, then call out what differs in each environment.
+Most of how dbt Wizard works is the same in the [dbt platform](/docs/platform/wizard-platform) and in the [terminal CLI](/docs/dbt-ai/wizard-cli). The following sections explain shared behavior first, then call out what differs in each environment.
 
 ## Native metadata engine
 
@@ -77,11 +77,11 @@ dbt Wizard supports reusable skills and memories that help it apply your team's 
 
 dbt Wizard automatically loads skills from your project and local directories in both the platform and the CLI. In the platform, start a new chat after adding or changing skills so they are picked up.
 
-Refer to the Skills page for more details.
+Refer to the [Skills](/docs/dbt-ai/wizard-skills) page for more details.
 
 ## In the dbt platform
 
-Use dbt Wizard in the dbt platform from the home app or Studio IDE. An admin must enable dbt Wizard for your account first.
+Use dbt Wizard in the [dbt platform](/docs/platform/wizard-platform) from the home app or Studio IDE. An admin must [enable dbt Wizard](/docs/platform/enable-dbt-ai) for your account first.
 
 ### Approval and review
 
@@ -105,15 +105,15 @@ In the platform, a session is a saved conversation in the dbt Wizard panel or ho
 
 Start a new session with **Start new dbt Wizard chat** in the panel. Chat history is retained for 90 days. Refreshing the same browser tab keeps your active session; opening a new tab starts empty.
 
-For Studio-specific behavior and availability, refer to dbt Wizard in Studio IDE.
+For Studio-specific behavior and availability, refer to [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide).
 
 ## In the terminal (CLI)
 
-Use the dbt Wizard CLI for local development.
+Use the [dbt Wizard CLI](/docs/dbt-ai/wizard-cli) for local development.
 
 ### Connections and authentication (MCP)
 
-dbt Wizard can connect to MCP servers from the CLI, including the dbt MCP server, for access to platform APIs, Semantic Layer metadata, and cross-project context. For the complete setup (like supported server types, configuration keys, authentication, and examples), refer to Use MCP servers with the dbt Wizard CLI.
+dbt Wizard can connect to MCP servers from the CLI, including the [dbt MCP server](/docs/dbt-ai/about-mcp), for access to platform APIs, Semantic Layer metadata, and cross-project context. For the complete setup (like supported server types, configuration keys, authentication, and examples), refer to [Use MCP servers with the dbt Wizard CLI](/docs/dbt-ai/wizard-mcp).
 
 To connect to an MCP server, run the following commands, replacing `MCP_NAME` with a name of your choice and `YOUR_MCP_URL` with the URL of the MCP server:
 
@@ -137,11 +137,11 @@ The dbt MCP server reads its connection settings — such as `DBT_HOST`, `DBT_TO
 
 If dbt Wizard can't reach the server, confirm these values are set, then restart `wizard` so it picks up the changes.
 
-For the full list of variables and an example `.env` file, refer to Set up local MCP and the Environment variables reference.
+For the full list of variables and an example `.env` file, refer to [Set up local MCP](/docs/dbt-ai/setup-local-mcp) and the [Environment variables reference](/docs/dbt-ai/mcp-environment-variables).
 
 ### Deferral and state
 
-When you work on part of a project, dbt Wizard uses deferral so it can reuse models that are already built elsewhere (for example, in production) instead of rebuilding everything. This saves time and warehouse cost.
+When you work on part of a project, dbt Wizard uses [deferral](/reference/node-selection/defer) so it can reuse models that are already built elsewhere (for example, in production) instead of rebuilding everything. This saves time and warehouse cost.
 
 How deferral is handled depends on the mode set up in `wizard_config.toml` for your project:
 
@@ -153,15 +153,15 @@ How deferral is handled depends on the mode set up in `wizard_config.toml` for y
 | `"manual"` | You maintain the deferral manifest path manually. | 
 | `"disabled"` | Deferral is disabled for the project. | 
 
-For more about dbt State, refer to About dbt State.
+For more about dbt State, refer to [About dbt State](/docs/deploy/dbt-state-about).
 
-When dbt Wizard manages deferral, it always keeps favor-state *off*. `favor-state` is a built-in dbt deferral option, not something you configure in dbt Wizard.
+When dbt Wizard manages deferral, it always keeps [favor-state](https://docs.getdbt.com/reference/node-selection/defer?version=2.0#favor-state) *off*. `favor-state` is a built-in dbt deferral option, not something you configure in dbt Wizard.
 
 With favor-state off, dbt Wizard uses your own dev version of a model when you’ve already built one. If you haven’t built that model yet, it uses the version from the deferred target instead.
 
 If favor-state were *on*, dbt would do the opposite: it would always use the deferred environment’s version, even when you’ve already built the model locally.
 
-dbt Wizard stores the deferral mode for each project in `wizard_config.toml` under `deferral.mode`. To set or change it, refer to the config reference.
+dbt Wizard stores the deferral mode for each project in `wizard_config.toml` under `deferral.mode`. To set or change it, refer to the [config reference](/docs/dbt-ai/wizard-config#deferral).
 
 ### Approval and sandboxing
 
@@ -185,7 +185,7 @@ wizard --sandbox workspace-write
 ```
 Use relaxed settings when you want dbt Wizard to move faster on a scoped task you trust, such as a large refactor, generating documentation, or applying repetitive test updates. The tradeoff is that dbt Wizard has more freedom to act before you review each step, so use these settings in a clean working tree or feature branch.
 
-Approval settings apply to the current session. They are not scoped per action type in the command line flags shown above; for example, `--ask-for-approval never` relaxes prompts broadly for that session. To set defaults that persist across sessions or apply only to a specific project, use the configuration file.
+Approval settings apply to the current session. They are not scoped per action type in the command line flags shown above; for example, `--ask-for-approval never` relaxes prompts broadly for that session. To set defaults that persist across sessions or apply only to a specific project, use the [configuration file](/docs/dbt-ai/wizard-config).
 
 You can view more options by running:
 
@@ -212,16 +212,16 @@ Each CLI session is saved locally. This is separate from platform conversations,
 
 ## Related docs
 
-- dbt Wizard overview
-- dbt Wizard in the dbt platform
-- Use dbt Wizard locally
-- Use cases and examples
-- Skills
-- dbt Wizard command reference
+- [dbt Wizard overview](/docs/platform/wizard-overview)
+- [dbt Wizard in the dbt platform](/docs/platform/wizard-platform)
+- [Use dbt Wizard locally](/docs/dbt-ai/wizard-quickstart)
+- [Use cases and examples](/docs/dbt-ai/wizard-use-cases)
+- [Skills](/docs/dbt-ai/wizard-skills)
+- [dbt Wizard command reference](/docs/dbt-ai/wizard-cli-reference)
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

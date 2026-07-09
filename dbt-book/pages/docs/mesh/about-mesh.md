@@ -3,7 +3,7 @@ type: Web Page
 title: About dbt Mesh | dbt Developer Hub
 description: Getting started with dbt Mesh patterns
 resource: https://docs.getdbt.com/docs/mesh/about-mesh
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # About dbt Mesh
@@ -16,12 +16,12 @@ That's where **Mesh** comes in - empowering data teams to work *independently an
 
 Mesh is not a single product - it is a pattern enabled by a convergence of several features in dbt:
 
-- **Cross-project references**- this is the foundational feature that enables the multi-project deployments.- `{{ ref() }}`s now work across dbt projects on Enterprise and Enterprise+ plans.
-- **Catalog**- dbt's metadata-powered documentation platform, complete with full, cross-project lineage.
-- **Governance**- dbt's governance features allow you to manage access to your dbt models both within and across projects.- **Groups**- With groups, you can organize nodes in your dbt DAG that share a logical connection (for example, by functional area) and assign an owner to the entire group.
-- **Access**- access configs allow you to control who can reference models.
-- **Model Versions**- when coordinating across projects and teams, we recommend treating your data models as stable APIs. Model versioning is the mechanism to allow graceful adoption and deprecation of models as they evolve.
-- **Model Contracts**- data contracts set explicit expectations on the shape of the data to ensure data changes upstream of dbt or within a project's logic don't break downstream consumers' data products.
+- [Cross-project references](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref)- `{{ ref() }}`s now work across dbt projects on Enterprise and Enterprise+ plans.
+- [Catalog](/docs/explore/explore-projects)
+- **Governance**- dbt's governance features allow you to manage access to your dbt models both within and across projects.- [Groups](/docs/mesh/govern/model-access#groups)
+- [Access](/docs/mesh/govern/model-access#access-modifiers)
+- [Model Versions](/docs/mesh/govern/model-versions)
+- [Model Contracts](/docs/mesh/govern/model-contracts)
  
 
 ## When is the right time to use dbt Mesh?
@@ -37,11 +37,11 @@ dbt is designed to coordinate the features above and simplify the complexity to 
 
 If you're just starting your dbt journey, don't worry about building a multi-project architecture right away. You can *incrementally* adopt the features as you scale. The collection of features work effectively as independent tools. Familiarizing yourself with the tooling and features that make up a multi-project architecture, and how they can apply to your organization will help you make better decisions as you grow.
 
-For additional information, refer to the Mesh FAQs.
+For additional information, refer to the [Mesh FAQs](/best-practices/how-we-mesh/mesh-5-faqs).
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

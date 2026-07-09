@@ -4,10 +4,10 @@ title: Explore cost data | dbt Developer Hub
 description: View warehouse costs, optimization impact, and model performance data
   across your project dashboard, model pages, and job details.
 resource: https://docs.getdbt.com/docs/explore/explore-cost-data
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
-# Explore cost data BetaEnterpriseEnterprise +
+# Explore cost data [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
 
 You can access Cost Insights in these different dbt platform areas:
 
@@ -17,10 +17,10 @@ Each view provides different levels of detail to help you understand your wareho
 
 To view cost data, ensure you have:
 
-- One of the roles listed in Assign required permissions.
+- One of the roles listed in [Assign required permissions](/docs/explore/set-up-cost-insights#assign-required-permissions).
 - A supported data warehouse: Snowflake, BigQuery, Databricks, or Amazon Redshift.
 
-For more information, see Set up Cost Insights.
+For more information, see [Set up Cost Insights](/docs/explore/set-up-cost-insights).
 
 For accounts already using dbt State or state-aware orchestration before Cost Insights is enabled, at least one full model build must occur within the last 10 days to establish a baseline for cost reduction calculations. If you don't see cost reduction data, try running a full build to establish the baseline.
 
@@ -165,7 +165,7 @@ When viewing the table, you can export the data as a CSV file using the **Downlo
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

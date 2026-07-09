@@ -4,10 +4,10 @@ title: Model query history | dbt Developer Hub
 description: Import and auto-generate exposures from dashboards and understand how
   models are used in downstream tools for a richer lineage.
 resource: https://docs.getdbt.com/docs/explore/model-query-history
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
-# Model query history EnterpriseEnterprise +
+# Model query history [Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
 
 Model query history helps data teams track model usage by analyzing query logs.
 
@@ -30,17 +30,16 @@ Model query history is supported in the following data warehouses:
 
 To access the features, you should meet the following requirements:
 
-- You have a dbt account on an Enterprise-tier plan. Single-tenant accounts should contact their account representative for setup.
-- You have set up a production deployment environment for each project you want to explore, with at least one successful job run.
-- You have admin permissions in dbt to edit project settings or production environment settings.
-- You use Snowflake, BigQuery, Redshift, or Databricks as your data warehouse and can enable query history permissions or work with an admin to do so.
-- For Snowflake users: You must have a Snowflake Enterprise-tier or higher subscription.
+- You have a dbt account on an [Enterprise-tier plan](https://www.getdbt.com/pricing/). Single-tenant accounts should contact their account representative for setup.
+- You have set up a [production](/docs/deploy/deploy-environments#set-as-production-environment)deployment environment for each project you want to explore, with at least one successful job run.
+- You have [admin permissions](/docs/platform/manage-access/enterprise-permissions)in dbt to edit project settings or production environment settings.
+- You use Snowflake, BigQuery, Redshift, or Databricks as your data warehouse and can enable [query history permissions](#credential-permissions)or work with an admin to do so.- For Snowflake users: You must have a Snowflake Enterprise-tier or higher subscription.
  
 
 ## Enable query history in dbt
 
-- **New production environments:**dbt automatically enables query history when you create a new production deployment environment in- **Orchestration**(marked- **PROD**). This applies to Snowflake, BigQuery, Redshift, and Databricks on Enterprise-tier plans. Development environments are not included.
-- **Existing production environments:**You must enable query history manually in your- **PROD**environment settings. Configure the credential permissions for your warehouse prior to starting the steps in this section.
+- **New production environments:**dbt automatically enables query history when you create a new- [production deployment environment](/docs/deploy/deploy-environments#set-as-production-environment)in- **Orchestration**(marked- **PROD**). This applies to Snowflake, BigQuery, Redshift, and Databricks on- [Enterprise-tier plans](https://www.getdbt.com/pricing/). Development environments are not included.
+- **Existing production environments:**You must enable query history manually in your- **PROD**environment settings. Configure the- [credential permissions](#credential-permissions)for your warehouse prior to starting the steps in this section.
 
 To enable model query history in dbt, follow these steps:
 
@@ -75,18 +74,20 @@ The model query history feature uses the credentials in your production environm
 
 ### Snowflake model query history
 
-Model query history uses metadata tables available to Snowflake Enterprise-tier accounts or higher: `QUERY_HISTORY` and `ACCESS_HISTORY`. The Snowflake user in the production environment must have the `GOVERNANCE_VIEWER` permission to view the data.
+Model query history uses metadata tables available to [Snowflake Enterprise-tier](https://docs.snowflake.com/en/user-guide/intro-editions#enterprise-edition) accounts or higher: `QUERY_HISTORY` and `ACCESS_HISTORY`. The Snowflake user in the production environment must have the `GOVERNANCE_VIEWER` permission to view the data.
 
 Before enabling model query history, your `ACCOUNTADMIN` must run the following grant statement in Snowflake to ensure access:
 
 ```
 GRANT DATABASE ROLE SNOWFLAKE.GOVERNANCE_VIEWER TO ROLE <YOUR_DBT_CLOUD_DEPLOYMENT_ROLE>;
 ```
-Without this grant, model query history won't display any data. For more information, refer to the Snowflake documentation.
+Without this grant, model query history won't display any data. For more information, refer to the [Snowflake documentation](https://docs.snowflake.com/en/sql-reference/account-usage#enabling-other-roles-to-use-schemas-in-the-snowflake-database).
 
 ### BigQuery model query history
 
-The model query history uses metadata from the `INFORMATION_SCHEMA.JOBS` view in BigQuery. To access the metadata, the production environment user must have the correct IAM role or permission to access this data:
+The model query history uses metadata from the [ INFORMATION_SCHEMA.JOBS view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) in BigQuery. To access the metadata, the production environment user must have the correct 
+
+[IAM role](https://docs.cloud.google.com/bigquery/docs/access-control#bigquery.resourceViewer)or permission to access this data:
 
 - If you use a BigQuery provided role, we recommend `roles/bigquery.resourceViewer`.
 - If you use a custom role, ensure it includes the `bigquery.jobs.listAll permission`.
@@ -100,7 +101,7 @@ The `sys:monitor`role:`GRANT ROLE sys:monitor TO <YOUR_DBT_USER>;`
 - 
 Unrestricted syslog access on the user: `ALTER USER <YOUR_DBT_USER> SYSLOG ACCESS UNRESTRICTED;`
 
-Without one of these, model query history won't display data from other users. For more information, refer to the Redshift documentation.
+Without one of these, model query history won't display data from other users. For more information, refer to the [Redshift documentation](https://docs.aws.amazon.com/redshift/latest/dg/cm_chap_system-tables.html#c_visibility-of-data).
 
 #### Redshift considerations
 
@@ -119,7 +120,7 @@ If your project relies heavily on views, usage may appear lower than expected. T
 Model query history uses two Unity Catalog system tables: `system.query.history` and `system.access.table_lineage`. Before granting access, confirm the following prerequisites are met:
 
 - Your account has at least one Unity Catalog-enabled workspace. Users who are still on the legacy Hive Metastore cannot use model query history.
-- The metastore is on Privilege Model Version 1.0. For more information, refer to Unity Catalog privileges reference.
+- The metastore is on Privilege Model Version 1.0. For more information, refer to [Unity Catalog privileges reference](https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/privileges-reference).
 - The `access`and`query`schemas are enabled in the`system`catalog. A Databricks account admin can enable them under**Account Console**>**Settings**>**System tables**.
 
 Grant the service principal used in your production environment the following privileges:
@@ -133,13 +134,13 @@ GRANT SELECT ON TABLE system.query.history TO `<YOUR_SERVICE_PRINCIPAL>`;
 ```
 `SELECT` on the tables alone is not sufficient. Databricks also requires `USE CATALOG` on the parent catalog and `USE SCHEMA` on the parent schemas.
 
-For more information, refer to the Databricks Unity Catalog privileges documentation.
+For more information, refer to the [Databricks Unity Catalog privileges documentation](https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/privileges).
 
 #### Databricks considerations
 
 Keep the following in mind when using model query history with Databricks:
 
-- **Usage data may be incomplete**. Databricks does not capture lineage for all queries, so some queries may not appear in usage data. This is a known Databricks limitation. For more information, refer to Databricks lineage system tables.
+- **Usage data may be incomplete**. Databricks does not capture lineage for all queries, so some queries may not appear in usage data. This is a known Databricks limitation. For more information, refer to- [Databricks lineage system tables](https://docs.databricks.com/aws/en/admin/system-tables/lineage).
 - **Lineage data is not real-time**.- `system.access.table_lineage`is updated throughout the day with no guaranteed timeframe. Delays of up to 24 hours are possible.
 - **Views may produce inconsistent lineage records**. Materialized views and streaming tables are included in lineage events. Standard views may or may not produce lineage records, depending on how Databricks Unity Catalog resolves them.
 - **Statement text encryption affects query filtering**. If statement text encryption is enabled in Databricks,- `statement_text`in- `system.query.history`is- `NULL`. In this case, dbt test queries cannot be filtered and may be counted as user queries.
@@ -174,7 +175,7 @@ To enhance your discovery, you can view your model query history in various loca
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

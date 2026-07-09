@@ -4,12 +4,12 @@ title: Service account tokens | dbt Developer Hub
 description: Service account tokens help you define permissions for securing access
   to your dbt account and its projects.
 resource: https://docs.getdbt.com/docs/dbt-apis/service-tokens
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
-# Service account tokens StarterEnterpriseEnterprise +
+# Service account tokens [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
 
-Service account tokens enable you to securely authenticate with the dbt API by assigning each token a narrow set of permissions that more precisely manages access to the API. While similar to personal access tokens, service account tokens belong to an account rather than a user.
+Service account tokens enable you to securely authenticate with the dbt API by assigning each token a narrow set of permissions that more precisely manages access to the API. While similar to [personal access tokens](/docs/dbt-apis/user-tokens), service account tokens belong to an account rather than a user.
 
 You can use service account tokens for system-level integrations that do not run on behalf of any one user. Assign any permission sets available in dbt to your service account token, which can vary slightly depending on your plan:
 
@@ -17,11 +17,11 @@ You can use service account tokens for system-level integrations that do not run
 - Developer and Starter plans can apply Semantic Layer permissions set to service tokens.
 - Legacy Team plans can apply Account Admin, Member, Job Admin, Read-Only, Metadata, and Semantic Layer permissions set to service tokens.
 
-You can assign as many permission sets as needed to one token. For more on permissions sets, see "Enterprise Permissions."
+You can assign as many permission sets as needed to one token. For more on permissions sets, see "[Enterprise Permissions](/docs/platform/manage-access/enterprise-permissions)."
 
 ## Generate service account tokens
 
-You can generate service tokens if you have a Developer license and account admin permissions. To create a service token in dbt, follow these steps:
+You can generate service tokens if you have a Developer [license](/docs/platform/manage-access/seats-and-users) and account admin [permissions](/docs/platform/manage-access/about-user-access#permission-sets). To create a service token in dbt, follow these steps:
 
 - From dbt, click on your account name in the left side menu and select **Account settings**.
 - On the left sidebar, click on **Service Tokens**.
@@ -34,7 +34,7 @@ You can assign service account tokens to any permission set available in dbt. Wh
 
 ### Team plans using service account tokens
 
-The following permissions can be assigned to a service account token on a Team plan. Refer to Enterprise permissions for more information about these roles.
+The following permissions can be assigned to a service account token on a Team plan. Refer to [Enterprise permissions](/docs/platform/manage-access/enterprise-permissions) for more information about these roles.
 
 - Account Admin — Account Admin service tokens have full `read + write`access to an account, so please use them with caution. A Team plan refers to this permission set as an "Owner role."
 - Billing Admin
@@ -46,7 +46,7 @@ The following permissions can be assigned to a service account token on a Team p
 
 ### Enterprise plans using service account tokens
 
-Refer to Enterprise permissions for more information about these roles.
+Refer to [Enterprise permissions](/docs/platform/manage-access/enterprise-permissions) for more information about these roles.
 
 - Account Admin — Account Admin service tokens have full `read + write`access to an account, so please use them with caution.
 - Account Viewer
@@ -85,7 +85,7 @@ To rotate your token:
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

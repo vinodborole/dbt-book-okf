@@ -3,22 +3,22 @@ type: Web Page
 title: Run your dbt projects | dbt Developer Hub
 description: You can run your dbt projects locally or using the  with the dbt framework.
 resource: https://docs.getdbt.com/docs/running-a-dbt-project/run-your-dbt-projects
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # Run your dbt projects
 
-You can run your dbt projects locally or using the dbt platform with the dbt framework.
+You can run your dbt projects locally or using the [dbt platform](/docs/platform/about-platform/dbt-platform-features) with the dbt framework.
 
 ## Common commands
 
 In dbt, the commands you commonly use are:
 
-- dbt run — Run the models you defined in your project
-- dbt build — Build and test your selected resources such as models, seeds, snapshots, and tests
-- dbt test — Execute the tests you defined for your project
+- [dbt run](/reference/commands/run)— Run the models you defined in your project
+- [dbt build](/reference/commands/build)— Build and test your selected resources such as models, seeds, snapshots, and tests
+- [dbt test](/reference/commands/test)— Execute the tests you defined for your project
 
-For all dbt commands and their arguments (flags), see the dbt command reference. To list all dbt commands from the command line, run `dbt --help`. To list a specific command's arguments, run `dbt COMMAND_NAME --help`.
+For all dbt commands and their arguments (flags), see the [dbt command reference](/reference/dbt-commands). To list all dbt commands from the command line, run `dbt --help`. To list a specific command's arguments, run `dbt COMMAND_NAME --help`.
 
 ## Where to run dbt
 
@@ -37,35 +37,35 @@ The *dbt engine*compiles your project, executes your transformation graph, and p
 
 The dbt platform is a fully managed service that gives you a complete environment to build, test, deploy, and collaborate on dbt projects. You can develop in the browser or locally using the dbt Fusion engine or dbt Core engine.
 
-- Develop in your browser using the Studio IDE
-- Seamless drag-and-drop development with Canvas
-- Run dbt commands from your local command line using dbt VS Code extension or dbt CLI (both which integrate seamlessly with the dbt platform project(s)).
+- [Develop in your browser using the Studio IDE](/docs/platform/studio-ide/develop-in-studio)
+- [Seamless drag-and-drop development with Canvas](/docs/platform/canvas)
+- [Run dbt commands from your local command line](#dbt-local-development)using dbt VS Code extension or dbt CLI (both which integrate seamlessly with the dbt platform project(s)).
 
-For more details, see About dbt plans.
+For more details, see [About dbt plans](https://www.getdbt.com/pricing).
 
 ### dbt local development
 
 You can run dbt locally with the dbt Fusion engine or the dbt Core engine:
 
-- Install the dbt VS Code extension — Combines dbt Fusion engine performance with visual features like autocomplete, inline errors, and lineage. Includes LSP features and suitable for users with dbt platform projects or running dbt locally without a dbt platform project. *Recommended for local development.*
-- Install the Fusion CLI — dbt Fusion engine from the command line, but doesn't include LSP features.
-- Install the dbt CLI — The dbt platform CLI, which allows you to run dbt commands against your dbt platform development environment from your local command line. Requires a dbt platform project.
-- Install dbt Core v1 — The open-source, Python-based CLI that uses the dbt Core v1 engine. Doesn't include LSP features.
-- Install dbt Core v2alpha — The open-source, Rust-based CLI built on the Fusion runtime. Currently in alpha. Doesn't include LSP features.
+- [Install the dbt VS Code extension](/docs/about-dbt-extension)— Combines dbt Fusion engine performance with visual features like autocomplete, inline errors, and lineage. Includes- [LSP features](/docs/about-dbt-lsp)and suitable for users with dbt platform projects or running dbt locally without a dbt platform project.- *Recommended for local development.*
+- [Install the Fusion CLI](/docs/local/install-dbt?version=2)— dbt Fusion engine from the command line, but doesn't include LSP features.
+- [Install the dbt CLI](/docs/platform/dbt-cli-installation)— The dbt platform CLI, which allows you to run dbt commands against your dbt platform development environment from your local command line. Requires a dbt platform project.
+- [Install dbt Core v1](/docs/local/install-dbt)— The open-source, Python-based CLI that uses the dbt Core v1 engine. Doesn't include LSP features.
+- [Install dbt Core v2](/docs/dbt-versions/core-upgrade/upgrading-to-v2)alpha — The open-source, Rust-based CLI built on the Fusion runtime. Currently in alpha. Doesn't include LSP features.
 
 ## Related docs
 
-- About the dbt VS Code extension
-- dbt features
-- Model selection syntax
-- dbt CLI
-- Studio IDE features
-- Does dbt offer extract and load functionality?
-- Why does dbt compile need a data platform connection
+- [About the dbt VS Code extension](/docs/about-dbt-extension)
+- [dbt features](/docs/platform/about-platform/dbt-platform-features)
+- [Model selection syntax](/reference/node-selection/syntax)
+- [dbt CLI](/docs/platform/dbt-cli-installation)
+- [Studio IDE features](/docs/platform/studio-ide/develop-in-studio#studio-ide-features)
+- [Does dbt offer extract and load functionality?](/faqs/Project/transformation-tool)
+- [Why does dbt compile need a data platform connection](/faqs/Warehouse/db-connection-dbt-compile)
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

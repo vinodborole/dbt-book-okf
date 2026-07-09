@@ -3,17 +3,17 @@ type: Web Page
 title: Configuring Private Link for Microsoft Fabric | dbt Developer Hub
 description: Configuring Azure Private Link for Microsoft Fabric.
 resource: https://docs.getdbt.com/docs/platform/secure/private-connectivity/azure/azure-fabric
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
-# Configuring Private Link for Microsoft Fabric Beta
+# Configuring Private Link for Microsoft Fabric [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
 This feature is available on the following dbt Enterprise tiers:
 
 - Enterprise+
 - Virtual Private
 
-To learn more about these tiers, contact us at sales@getdbt.com.
+To learn more about these tiers, contact us at [sales@getdbt.com](mailto:sales@getdbt.com).
 
 The following steps walk you through the setup of a Private Link endpoint for Microsoft Fabric in a dbt multi-tenant environment.
 
@@ -38,7 +38,7 @@ Complete the following steps in your Microsoft Fabric and Azure environments bef
 
 A Fabric Administrator must enable workspace-level private link for your tenant before it can be configured on individual workspaces.
 
-- Open the Microsoft Fabric Admin portal.
+- Open the [Microsoft Fabric Admin portal](https://app.fabric.microsoft.com/admin-portal).
 - Navigate to **Tenant settings**.
 - Search for **Configure workspace-level inbound network rules**and expand the setting.
 - Toggle the setting to **Enabled**.
@@ -46,20 +46,20 @@ A Fabric Administrator must enable workspace-level private link for your tenant 
 
 ### 2. Configure your workspace network settings
 
-- Open your Fabric workspace in the Microsoft Fabric portal.
+- Open your Fabric workspace in the [Microsoft Fabric portal](https://app.fabric.microsoft.com).
 - Navigate to **Workspace settings**→**Inbound networking**.
 - Select **Allow connections from selected networks and workspace level private links**.
 - Click **Save**.
 
 When you select this option, only connections from approved IP addresses and workspace-level private links are allowed. If you or your team need to continue accessing this workspace from the Fabric portal, add your organization's public IP addresses before saving. Consult your network administrator if you're unsure which IP ranges to include.
 
-If you get locked out, a Fabric Administrator can restore access by navigating to the Admin portal → **Tenant settings** → **Advanced networking** → **Configure workspace-level inbound network rules** and toggling the setting to **Disabled**. This reverts all workspaces to their previous network configuration.
+If you get locked out, a Fabric Administrator can restore access by navigating to the [Admin portal](https://app.fabric.microsoft.com/admin-portal) → **Tenant settings** → **Advanced networking** → **Configure workspace-level inbound network rules** and toggling the setting to **Disabled**. This reverts all workspaces to their previous network configuration.
 
 ### 3. Register the Microsoft.Fabric resource provider
 
 The `Microsoft.Fabric` resource provider must be registered in your Azure subscription before you can create Fabric Private Link resources.
 
-- In the Azure portal, navigate to your **Subscription**→**Settings**→**Resource providers**.
+- In the [Azure portal](https://portal.azure.com), navigate to your**Subscription**→**Settings**→**Resource providers**.
 - Search for `Microsoft.Fabric`.
 - Select it and click **Register**(or**Re-register**if already registered). Wait for the status to change to**Registered**.
 
@@ -69,10 +69,10 @@ Fabric workspace-level Private Link uses a dedicated Azure resource (`Microsoft.
 
 - 
 Locate the two IDs you'll need: - **Workspace ID**: found in the workspace URL —- `https://app.fabric.microsoft.com/groups/WORKSPACE_ID`. Replace- `WORKSPACE_ID`with your value.
-- **Tenant ID**: found in the Azure portal under- **Microsoft Entra ID**→- **Overview**→- **Tenant ID**. This is the same Directory (tenant) ID used for service principal authentication.
+- **Tenant ID**: found in the- [Azure portal](https://portal.azure.com)under- **Microsoft Entra ID**→- **Overview**→- **Tenant ID**. This is the same Directory (tenant) ID used for service principal authentication.
  
 - 
-In the Azure portal, search for **Deploy a custom template**and select it.
+In the [Azure portal](https://portal.azure.com), search for**Deploy a custom template**and select it.
 - 
 Click **Build your own template in the editor**.
 - 
@@ -99,13 +99,13 @@ Once the deployment completes, navigate to your **resource group**and select**Ma
 
 ## Submit a Private Link request to dbt
 
-Add the required information to the following template and submit your Azure Private Link request to dbt Support:
+Add the required information to the following template and submit your Azure Private Link request to [dbt Support](mailto:support@getdbt.com):
 
 ## Approve the Private Link connection
 
 Once dbt Support confirms the private endpoint has been created on our side:
 
-- In the Azure portal, search for **Private Link**in the top search bar and select**Private Link Center**.
+- In the [Azure portal](https://portal.azure.com), search for**Private Link**in the top search bar and select**Private Link Center**.
 - In the left sidebar, select **Pending connections**.
 - Verify the correct **Subscription**filter is selected (the subscription containing your Private Link Service resource).
 - Select the connection from dbt (the name will contain `dbt`).
@@ -131,7 +131,7 @@ Test your connection and save it.
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

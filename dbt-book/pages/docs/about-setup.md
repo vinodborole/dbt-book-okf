@@ -3,7 +3,7 @@ type: Web Page
 title: dbt setup and installation | dbt Developer Hub
 description: About setup and installation of dbt locally and on the dbt platform
 resource: https://docs.getdbt.com/docs/about-setup
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # dbt setup and installation
@@ -15,13 +15,13 @@ dbt compiles and runs your analytics code against your data platform, enabling y
 - 
 **dbt Core**is an open-source command line tool that you can install locally in your environment, and communication with databases is facilitated through adapters.
 
-If you're not sure which is the right solution for you, read our What is dbt? and our dbt features articles to help you decide. If you still have questions, don't hesitate to contact us.
+If you're not sure which is the right solution for you, read our [What is dbt?](/docs/introduction) and our [dbt features](/docs/platform/about-platform/dbt-platform-features) articles to help you decide. If you still have questions, don't hesitate to [contact us](https://www.getdbt.com/contact/).
 
 To begin configuring dbt now, select the option that is right for you.
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

@@ -3,7 +3,7 @@ type: Web Page
 title: dbt support | dbt Developer Hub
 description: 'Support for dbt is available to all users through the following channels:'
 resource: https://docs.getdbt.com/docs/dbt-support
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # dbt support
@@ -11,16 +11,16 @@ timestamp: '2026-07-07T12:26:22.375929+00:00'
 Support for dbt is available to all users through the following channels:
 
 - Dedicated dbt Support team (dbt users).
-- The Community Forum.
-- dbt Community slack.
+- [The Community Forum](https://discourse.getdbt.com/).
+- [dbt Community slack](https://www.getdbt.com/community/join-the-community/).
 
 ## dbt Core support
 
-If you're developing on the command line (CLI) and have questions or need some help — reach out to the helpful dbt community through the Community Forum or dbt Community slack.
+If you're developing on the command line (CLI) and have questions or need some help — reach out to the helpful dbt community through [the Community Forum](https://discourse.getdbt.com/) or [dbt Community slack](https://www.getdbt.com/community/join-the-community/).
 
 ## dbt platform support
 
-The global dbt Support team is available to dbt customers by email or by clicking **Create a support ticket** through the dbt navigation.
+The global dbt Support team is available to dbt customers by [email](mailto:support@getdbt.com) or by clicking **Create a support ticket** through the dbt navigation.
 
 ### Create a support ticket
 
@@ -35,18 +35,18 @@ To create a support ticket in dbt:
 
 dbt Support Assistant is an AI widget that provides instant, AI-generated responses to common questions. This feature is available to dbt users and can help answer troubleshooting questions, give a synopsis of features and functionality, or link to relevant documentation.
 
-The dbt Support Assistant AI widget is separate from dbt Wizard, a powerful AI engine that helps with code generation to accelerate your analytics workflows. The dbt Support Assistant focuses on answering documentation and troubleshooting-related questions. Enabling or disabling AI features in dbt won't affect the dbt Support Assistant's availability.
+The dbt Support Assistant AI widget is separate from [dbt Wizard](/docs/platform/wizard-platform), a powerful AI engine that helps with code generation to accelerate your analytics workflows. The dbt Support Assistant focuses on answering documentation and troubleshooting-related questions. Enabling or disabling AI features in dbt won't affect the dbt Support Assistant's availability.
 
-We recommend validating information received in AI responses for any scenario using our documentation. Please contact support to report incorrect information provided by the Support Assistant.
+We recommend validating information received in AI responses for any scenario using our documentation. Please [contact support](mailto:support@getdbt.com) to report incorrect information provided by the Support Assistant.
 
 ### Support plans and resources
 
-We want to help you work through implementing and utilizing dbt platform at your organization. Have a question you can't find an answer to in our docs or the Community Forum? Our Support team is here to `dbt help` you!
+We want to help you work through implementing and utilizing dbt platform at your organization. Have a question you can't find an answer to in [our docs](https://docs.getdbt.com/) or [the Community Forum](https://discourse.getdbt.com/)? Our Support team is here to `dbt help` you!
 
-- **Enterprise and Enterprise+ plans**— Priority support, optional premium plans, enhanced SLAs, implementation assistance, dedicated management, and dbt Labs security reviews depending on price point.
-- **Developer and Starter plans**— 24x5 support (no service level agreement (SLA); contact Sales for Enterprise plan inquiries).
-- **Support team help**— Assistance with common dbt questions, like project setup, login issues, error understanding, setup private packages, link to a new GitHub account, how to generate a har file, and so on.
-- **Resource guide**— Check the guide for effective help-seeking strategies.
+- **Enterprise and Enterprise+ plans**— Priority- [support](#severity-level-for-enterprise-support), optional premium plans, enhanced SLAs, implementation assistance, dedicated management, and dbt Labs security reviews depending on price point.
+- **Developer and Starter plans**— 24x5 support (no service level agreement (SLA);- [contact Sales](https://www.getdbt.com/pricing/)for Enterprise plan inquiries).
+- **Support team help**— Assistance with- [common dbt questions](/category/troubleshooting), like project setup, login issues, error understanding, setup private packages, link to a new GitHub account,- [how to generate a har file](/faqs/Troubleshooting/generate-har-file), and so on.
+- **Resource guide**— Check the- [guide](/community/resources/getting-help)for effective help-seeking strategies.
 
 ## Example of common support questions
 
@@ -113,12 +113,12 @@ Leave feedback or submit a feature request for dbt or dbt Core.
 
 For SQL writing, project performance review, or project building, refer to dbt Preferred Consulting Providers and dbt Labs' Services. For help writing SQL, reviewing the overall performance of your project, or want someone to actually help build your dbt project, refer to the following pages:
 
-- List of dbt Consulting Partners.
-- dbt Labs' Services.
+- List of [dbt Consulting Partners](https://www.getdbt.com/partner-directory).
+- dbt Labs' [Services](https://www.getdbt.com/dbt-labs/services/).
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

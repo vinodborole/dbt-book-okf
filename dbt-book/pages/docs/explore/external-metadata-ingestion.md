@@ -4,10 +4,10 @@ title: External metadata ingestion | dbt Developer Hub
 description: Connect directly to your data warehouse, giving you visibility into tables,
   views, and other resources that aren't defined in dbt with dbt Catalog.
 resource: https://docs.getdbt.com/docs/explore/external-metadata-ingestion
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
-# External metadata ingestion EnterpriseEnterprise + Preview
+# External metadata ingestion [Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing) [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
 With external metadata ingestion, you can connect directly to your data warehouse, giving you visibility into tables, views, and other resources that aren't defined in dbt with Catalog.
 
@@ -19,11 +19,11 @@ These credentials are configured separately from dbt environment credentials and
 
 ## Prerequisites
 
-- Have a dbt account on the Enterprise or Enterprise+ plan.
-- You must be an account admin with permission to edit connections.
-- The credentials must have sufficient read-level access to fetch metadata.
+- Have a dbt account on the [Enterprise or Enterprise+](https://www.getdbt.com/pricing)plan.
+- You must be an [account admin with permission](/docs/platform/manage-access/enterprise-permissions#account-admin)to edit connections.- The credentials must have [sufficient read-level access to fetch metadata](/docs/explore/external-metadata-ingestion#configuration-instructions).
  
-- Have **global navigation**enabled.
+- The credentials must have 
+- Have **global navigation**
 - Use Snowflake as your data platform.
 - Support for additional adapters is coming soon!
 
@@ -31,7 +31,7 @@ These credentials are configured separately from dbt environment credentials and
 
 ### Enable external metadata ingestion
 
-- Click your account name at the bottom of the left-side menu and click **Account settings**.
+- Click your account name at the bottom of the left-side menu and click [Account settings](/docs/platform/account-settings)
 - Under Account information, go to **Settings**and click**Edit**at the top right corner of the page.
 - Select the **Ingest external metadata in dbt Catalog (formerly dbt Explorer)**option (if not already enabled).
 
@@ -39,7 +39,7 @@ These credentials are configured separately from dbt environment credentials and
 
 - Go to **Account settings**.
 - Click **Connections**from the left-hand side panel.
-- Select an existing connection or create a **New connection**where you want to ingest metadata from.
+- Select an existing connection or create a **New connection**
 - Scroll to the **Platform metadata credentials**section. Depending on your current configuration, you may see one of the following:- If platform metadata ingestion is not yet configured, the credentials form is immediately in edit mode.
 - If you previously canceled and see **Add credentials**, click the button to reopen the form.
 - If you have multiple connections that reference the same account identifier, you will only be prompted to configure platform metadata ingestion for one of them. Other connections using the same account identifier will display a message indicating that platform metadata ingestion is already configured.
@@ -50,7 +50,7 @@ These credentials are configured separately from dbt environment credentials and
  
 - Under **Catalog filters**, apply filters to restrict which metadata is ingested:- You can filter by **database**,**schema**,**table**, or**view**.- **Note:**To include all databases or schemas, enter- `.*`in the- **Allow**field.
  
-- It is strongly recommended to filter by certain schemas. See Important considerations for more information.
+- It is strongly recommended to filter by certain schemas. See [Important considerations](/docs/explore/external-metadata-ingestion#important-considerations)for more information.
 - These fields accept CSV-formatted regular expressions:
 - Example: `DIM`matches`DIM_ORDERS`and`DIMENSION_TABLE`(basic "contains" match).
 - Wildcards are supported. For example: `DIM*`matches`DIM_ORDERS`and`DIM_PRODUCTS`.
@@ -136,7 +136,7 @@ GRANT IMPORTED PRIVILEGES ON DATABASE SNOWFLAKE TO ROLE dbt_metadata_role;
 
 The following are best practices for external metadata ingestion, designed to ensure consistent, reliable, and scalable integration of metadata from third-party systems.
 
-- Catalog unifies the shared resources between dbt and Snowflake. For example, if there’s a Snowflake table that represents a dbt model, these are represented as a single resource in Catalog. In order for proper unification to occur, the same connection must be used by both the production environment and the external metadata ingestion credential.
+- Catalog unifies the shared resources between dbt and Snowflake. For example, if there’s a Snowflake table that represents a dbt model, these are represented as a single resource in Catalog. In order for proper unification to occur, the same connection must be used by both the [production environment](/docs/deploy/deploy-environments#set-as-production-environment)and the external metadata ingestion credential.
 - Avoid duplicates: Use one metadata connection per platform if possible (for example, one for Snowflake, one for BigQuery).
 - Having multiple connections pointing to the same warehouse can cause duplicate metadata.
  
@@ -149,7 +149,7 @@ External metadata ingestion runs daily at 5 PM UTC, and also runs immediately ea
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

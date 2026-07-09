@@ -3,10 +3,10 @@ type: Web Page
 title: Connect Salesforce Data 360 | dbt Developer Hub
 description: Configure Salesforce Data 360 connection.
 resource: https://docs.getdbt.com/docs/platform/connect-data-platform/connect-salesforce
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
-# Connect Salesforce Data 360 Beta Fusion compatible
+# Connect Salesforce Data 360 [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles) Fusion compatible
 
 The dbt Fusion engine in dbt platform supports connecting to Salesforce Data 360.
 
@@ -15,13 +15,13 @@ The dbt Fusion engine in dbt platform supports connecting to Salesforce Data 360
 Before you can connect dbt to Salesforce Data 360, you need the following:
 
 - A Data 360 instance.
-- The `server.key`private key file. For more information, refer to Generating a private key and certificate.
-- An external client app configured for JSON Web Token (JWT) Bearer token flow. For more information, refer to Setting up the external client app.
+- The `server.key`private key file. For more information, refer to[Generating a private key and certificate](#generating-a-private-key-and-certificate).
+- An external client app configured for JSON Web Token (JWT) Bearer token flow. For more information, refer to [Setting up the external client app](#setting-up-the-external-client-app).
 - `Data Cloud Architect`and- `Data Cloud User`permissions.
 
 ### Generating a private key and certificate
 
-Before creating the external client app, generate a private key (`server.key`) and a self-signed certificate (`server.crt`) in Salesforce. Salesforce uses the certificate to verify the JWT Bearer token that dbt sends. Refer to Create a Private Key and Self-Signed Digital Certificate for instructions.
+Before creating the external client app, generate a private key (`server.key`) and a self-signed certificate (`server.crt`) in Salesforce. Salesforce uses the certificate to verify the JWT Bearer token that dbt sends. Refer to [Create a Private Key and Self-Signed Digital Certificate](https://developer.salesforce.com/docs/atlas.en-us.252.0.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_key_and_cert.htm) for instructions.
 
 It is recommended to generate these credentials under a **service user account** rather than an individual user account to simplify credential management.
 
@@ -29,7 +29,7 @@ It is recommended to generate these credentials under a **service user account**
 
 To authenticate dbt using JWT Bearer token flow, you must create and configure an external client app in Salesforce Data 360.
 
-Follow the steps in Create a Local External Client App to create an external client app. For Step 6, make sure to select **Packaged**.
+Follow the steps in [Create a Local External Client App](https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&type=5) to create an external client app. For Step 6, make sure to select **Packaged**.
 
 Then, configure the OAuth settings for the app:
 
@@ -40,7 +40,7 @@ Then, configure the OAuth settings for the app:
 - `cdp_query_api`- To perform SQL queries on Data 360 data
  
 - Under **Flow Enablement**, select**Enable JWT Bearer Flow**.
-- Click **Upload Files**and upload the`server.crt`file created in Generating a private key and certificate.
+- Click **Upload Files**and upload the`server.crt`file created in[Generating a private key and certificate](#generating-a-private-key-and-certificate).
 - Click **Create**.
 - On the **Policies**tab, select**Edit**.
 - Under **OAuth Policies**>**Plugin Policies**>**Permitted Users**, select**Admin approved users are pre-authorized**. A list of**Select Profiles and Select Permission Sets**appears.
@@ -64,13 +64,13 @@ Enter the following credentials to authenticate with Salesforce Data 360:
 
 | Field | Description | Example | 
 |---|---|---|
-| Username | Your Salesforce Data 360 username. | user.name@example.com | 
+| Username | Your Salesforce Data 360 username. | [user.name@example.com](mailto:user.name@example.com) | 
 | Client ID | The `Consumer Key`of the Salesforce Data 360 app. | |
 | Private Key | The private key for JWT bearer flow authentication. | 
 
-- For **Username**, use your Salesforce account username. Authentication will only succeed if that username has one of the profiles or permission sets added to the external client app in step 9.
+- For **Username**, use your Salesforce account username. Authentication will only succeed if that username has one of the profiles or permission sets added to the external client app in[step 9](#creating-the-external-client-app).
 - For **Client ID**, get the Consumer Key from your external client app in Salesforce. Go to**Settings**>**OAuth Settings**>**Consumer Key and Secret**. Copy the**Consumer Key**and paste to the**Client ID**field.
-- The **Private Key**is the`server.key`file created in Generating a private key and certificate.
+- The **Private Key**is the`server.key`file created in[Generating a private key and certificate](#generating-a-private-key-and-certificate).
 
 ## Authentication method
 
@@ -78,21 +78,20 @@ Salesforce Data 360 supports JWT bearer authentication only. JWT bearer flow is 
 
 ## Configuration
 
-To learn how to optimize performance with data platform-specific configurations in dbt platform, refer to Salesforce Data 360 configurations.
+To learn how to optimize performance with data platform-specific configurations in dbt platform, refer to [Salesforce Data 360 configurations](/reference/resource-configs/data-cloud-configs).
 
 ## Limitations
 
 The following dbt features are not yet supported for Salesforce Data 360 connections in dbt platform:
 
-- Seeds
-- As a workaround, log in to Salesforce and upload the CSV file manually.
+- [Seeds](/docs/build/seeds)- As a workaround, log in to Salesforce and upload the CSV file manually.
  
-- Catalog
-- Semantic Layer
+- [Catalog](/docs/explore/explore-projects)
+- [Semantic Layer](/docs/use-dbt-semantic-layer/dbt-sl)
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

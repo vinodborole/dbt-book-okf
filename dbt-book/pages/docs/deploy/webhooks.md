@@ -3,18 +3,18 @@ type: Web Page
 title: Webhooks for your jobs | dbt Developer Hub
 description: Get real-time notifications about your dbt jobs with webhooks.
 resource: https://docs.getdbt.com/docs/deploy/webhooks
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
-# Webhooks for your jobs StarterEnterpriseEnterprise +
+# Webhooks for your jobs [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
 
 With dbt, you can create outbound webhooks to send events (notifications) about your dbt jobs to your other systems. Your other systems can listen for (subscribe to) these events to further automate your workflows or to help trigger automation flows you have set up.
 
 A webhook is an HTTP-based callback function that allows event-driven communication between two different web applications. This allows you to get the latest information on your dbt jobs in real time. Without it, you would need to make API calls repeatedly to check if there are any updates that you need to account for (polling). Because of this, webhooks are also called *push APIs* or *reverse APIs* and are often used for infrastructure development.
 
-dbt sends a JSON payload to your application's endpoint URL when your webhook is triggered. You can send a Slack notification, a Microsoft Teams notification, open a PagerDuty incident when a dbt job fails.
+dbt sends a JSON payload to your application's endpoint URL when your webhook is triggered. You can send a [Slack](/guides/zapier-slack) notification, a [Microsoft Teams](/guides/zapier-ms-teams) notification, [open a PagerDuty incident](/guides/serverless-pagerduty) when a dbt job fails.
 
-You can create webhooks for these events from the dbt web-based UI and by using the dbt API:
+You can create webhooks for these events from the [dbt web-based UI](#create-a-webhook-subscription) and by using the [dbt API](#api-for-webhooks):
 
 - `job.run.started`— Run started.
 - `job.run.completed`— Run completed. This can be a run that has failed or succeeded.
@@ -24,18 +24,18 @@ dbt retries sending each event five times. dbt keeps a log of each webhook deliv
 
 A webhook in dbt has a timeout of 10 seconds. This means that if the endpoint doesn't respond within 10 seconds, the webhook processor will time out. This can result in a situation where the client responds successfully after the 10 second timeout and records a success status while the dbt webhooks system will interpret this as a failure.
 
-If you're interested in course learning with videos, check out the Webhooks on-demand course from dbt Labs.
+If you're interested in course learning with videos, check out the [Webhooks on-demand course](https://learn.getdbt.com/courses/webhooks) from dbt Labs.
 
-You can also check out the free dbt Fundamentals course.
+You can also check out the free [dbt Fundamentals course](https://learn.getdbt.com/courses/dbt-fundamentals).
 
 ## Prerequisites
 
-- You have a dbt account that is on the Starter or Enterprise-tier plan.
-- For `write`access to webhooks:- **Enterprise-tier plans**— Permission sets are the same for both API service tokens and the dbt UI. You, or the API service token, must have the Account Admin, Admin, or Developer permission set.
-- **Starter plan accounts**— For the dbt user interface (UI), you need to have a Developer license.
+- You have a dbt account that is on the [Starter or Enterprise-tier](https://www.getdbt.com/pricing/)plan.
+- For `write`access to webhooks:- **Enterprise-tier plans**— Permission sets are the same for both API service tokens and the dbt UI. You, or the API service token, must have the Account Admin, Admin, or Developer- [permission set](/docs/platform/manage-access/enterprise-permissions).
+- **Starter plan accounts**— For the dbt user interface (UI), you need to have a- [Developer license](/docs/platform/manage-access/self-service-permissions).
  
-- You have a multi-tenant or an AWS single-tenant deployment model in dbt. For more information, refer to Tenancy.
-- Your destination system supports Authorization headers.
+- You have a multi-tenant or an AWS single-tenant deployment model in dbt. For more information, refer to [Tenancy](/docs/platform/about-platform/tenancy).
+- Your destination system supports [Authorization headers](#troubleshooting).
 
 ## Create a webhook subscription
 
@@ -51,7 +51,7 @@ To configure your new webhook: - **Webhook name**— Enter a name for your outbo
 - **Endpoint**— Enter your application's endpoint URL, where dbt can send the event(s) to.
  
 - 
-When done, click **Save**.dbt provides a secret token that you can use to check for the authenticity of a webhook. It’s strongly recommended that you perform this check on your server to protect yourself from fake (spoofed) requests. 
+When done, click **Save**.dbt provides a secret token that you can use to [check for the authenticity of a webhook](#validate-a-webhook). It’s strongly recommended that you perform this check on your server to protect yourself from fake (spoofed) requests.
 
 ## Archived webhooks
 
@@ -64,10 +64,10 @@ dbt automatically archives a webhook after 1,000 consecutive failed deliveries o
 To reactivate a webhook, use one of the following methods:
 
 - **dbt platform UI**: Update the webhook's endpoint URL. dbt automatically reactivates the webhook when the URL changes.
-- **REST API**: Send a- `PUT`request to Update a webhook and set- `active`to- `true`, or update- `client_url`to a new endpoint URL.
+- **REST API**: Send a- `PUT`request to- [Update a webhook](#update-a-webhook)and set- `active`to- `true`, or update- `client_url`to a new endpoint URL.
 - **Terraform provider**: Set- `active = true`and update- `client_url`in your webhook resource.
 
-To find the appropriate dbt access URL for your region and plan, refer to Regions & IP addresses.
+To find the appropriate dbt access URL for your region and plan, refer to [Regions & IP addresses](/docs/platform/about-platform/access-regions-ip-addresses).
 
 ### Differences between completed and errored webhook events
 
@@ -92,14 +92,14 @@ app_secret = os.environ['MY_DBT_CLOUD_AUTH_TOKEN'].encode('utf-8')
 signature = hmac.new(app_secret, request_body, hashlib.sha256).hexdigest()
 return signature == auth_header
 ```
-Note that the destination system must support Authorization headers for the webhook to work correctly. You can test your endpoint's support by sending a request with curl and an Authorization header, like this:
+Note that the destination system must support [Authorization headers](#troubleshooting) for the webhook to work correctly. You can test your endpoint's support by sending a request with curl and an Authorization header, like this:
 
 ```
 curl -H 'Authorization: 123' -X POST https://<your-webhook-endpoint>
 ```
 ## Inspect HTTP requests
 
-When working with webhooks, it’s good practice to use tools like RequestBin and Requestly. These tools allow you to inspect your HTML requests, response payloads, and response headers so you can debug and test webhooks before incorporating them into your systems.
+When working with webhooks, it’s good practice to use tools like [RequestBin](https://requestbin.com/) and [Requestly](https://requestly.io/). These tools allow you to inspect your HTML requests, response payloads, and response headers so you can debug and test webhooks before incorporating them into your systems.
 
 ## Examples of JSON payloads
 
@@ -190,7 +190,7 @@ An example of a webhook payload for an errored run:
 
 You can use the dbt API to create new webhooks that you want to subscribe to, get detailed information about your webhooks, and to manage the webhooks that are associated with your account. The following sections describe the API endpoints you can use for this.
 
-dbt is hosted in multiple regions in the world and each region has a different access URL. People on Enterprise-tier plans can choose to have their account hosted in any one of these regions. For a complete list of available dbt access URLs, refer to Regions & IP addresses.
+dbt is hosted in multiple regions in the world and each region has a different access URL. People on Enterprise-tier plans can choose to have their account hosted in any one of these regions. For a complete list of available dbt access URLs, refer to [Regions & IP addresses](/docs/platform/about-platform/access-regions-ip-addresses).
 
 ### List all webhook subscriptions
 
@@ -502,7 +502,7 @@ curl -H 'Authorization: 123' -X POST https://<your-webhook-endpoint>
 ```
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

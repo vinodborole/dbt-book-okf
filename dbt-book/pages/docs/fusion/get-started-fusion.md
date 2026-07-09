@@ -4,12 +4,12 @@ title: Get started with Fusion | dbt Developer Hub
 description: Start using the Fusion engine locally to take data transformation to
   the next level.
 resource: https://docs.getdbt.com/docs/fusion/get-started-fusion
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 ### New to dbt? Start here
 
-Once you've caught up on everything Fusion has to offer, begin your journey with the most powerful data transformation engine available!
+Once you've caught up on everything [Fusion has to offer](/docs/fusion/about-fusion), begin your journey with the most powerful data transformation engine available!
 
 #### Install Fusion + VS Code extension
 
@@ -21,7 +21,7 @@ Upgrade your existing projects to the dbt Fusion engine and learn about the tool
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 0
 

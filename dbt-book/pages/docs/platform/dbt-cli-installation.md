@@ -3,7 +3,7 @@ type: Web Page
 title: Install dbt CLI | dbt Developer Hub
 description: Instructions for installing and configuring dbt platform's CLI tool.
 resource: https://docs.getdbt.com/docs/platform/dbt-cli-installation
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # Install dbt CLI
@@ -13,21 +13,23 @@ The dbt platform natively supports developing using a command line interface (CL
 dbt commands run against the platform's infrastructure and benefit from:
 
 - Secure credential storage in the dbt platform
-- Automatic deferral of build artifacts to your project's production environment
+- [Automatic deferral](/docs/platform/about-defer)of build artifacts to your project's production environment
 - Speedier, lower-cost builds
-- Support for dbt Mesh (cross-project `ref`)
+- Support for dbt Mesh ([cross-project](/docs/mesh/govern/project-dependencies))`ref`
+
+[Diagram of how the dbt CLI works with dbt's infrastructure to run dbt commands from your local command line.](#)
 
 ## Prerequisites
 
-The dbt CLI is available in all deployment regions and for both multi-tenant and single-tenant accounts.
+The dbt CLI is available in all [deployment regions](/docs/platform/about-platform/access-regions-ip-addresses) and for both multi-tenant and single-tenant accounts.
 
 - For the best dbt CLI experience, install the platform CLI on a machine that doesn't already have the dbt Core or Fusion CLI installed.
 - If you installed the dbt Core CLI in a virtual environment, deactivate that environment or create an alias for the platform CLI before you run platform CLI commands.
 - If you installed the Fusion CLI locally, create an alias for the platform CLI before you run platform CLI commands.
 
-Refer to the FAQs for more information about managing multiple dbt CLI tools and creating an alias.
+Refer to the [FAQs](#faqs) for more information about managing multiple dbt CLI tools and creating an alias.
 
-See the Hybrid development with dbt platform and Fusion guide to keep credentials, environment variables, and Fusion versions in sync across your local CLI and dbt platform.
+See the [Hybrid development with dbt platform  and Fusion](/guides/fusion-platform-local-workflow) guide to keep credentials, environment variables, and Fusion versions in sync across your local CLI and dbt platform.
 
 ## Install dbt CLI
 
@@ -38,7 +40,7 @@ You can install the dbt CLI via the command line by using one of the following m
 - Linux (native executable)
 - Existing dbt Core users (pip)
 
-Before you begin, make sure you have Homebrew installed in your code editor or command line terminal. Refer to the FAQs if your operating system runs into path conflicts.
+Before you begin, make sure you have [Homebrew installed](http://brew.sh/) in your code editor or command line terminal. Refer to the [FAQs](#faqs) if your operating system runs into path conflicts.
 
 - Verify that you don't already have dbt Core installed by running the following command:
 
@@ -66,19 +68,19 @@ Verify your installation by running `dbt --help`in the command line. If you see 
 - 
 Clone your repository to your local computer using `git clone`. For example, to clone a GitHub repo using HTTPS format, run`git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`.
 - 
-After cloning your repo, configure the dbt CLI for your dbt project. This lets you run dbt commands like `dbt environment show`to view your dbt configuration or`dbt compile`to compile your project and validate models and tests. You can also add, edit, and synchronize files with your repo.
+After cloning your repo, [configure](/docs/platform/configure-dbt-cli)the dbt CLI for your dbt project. This lets you run dbt commands like`dbt environment show``dbt compile`to compile your project and validate models and tests. You can also add, edit, and synchronize files with your repo.
 
-Refer to the FAQs if your operating system runs into path conflicts.
+Refer to the [FAQs](#faqs) if your operating system runs into path conflicts.
 
 - 
-Download the latest Windows release for your platform from GitHub. 
+Download the latest Windows release for your platform from [GitHub](https://github.com/dbt-labs/dbt-cli/releases).
 - 
 Extract the `dbt.exe`executable into the same folder as your dbt project.
 
 Advanced users can configure multiple projects to use the same dbt CLI by:
 
 - Placing the executable file (`.exe`) in the "Program Files" folder
-- Adding it to their Windows PATH environment variable
+- [Adding it to their Windows PATH environment variable](https://medium.com/@kevinmarkvi/how-to-add-executables-to-your-path-in-windows-5ffa4ce61a53)
 - Saving it where needed
 
 Note that if you're using VS Code, you must restart it to pick up modified environment variables.
@@ -90,12 +92,12 @@ Verify your installation by running `./dbt --help`in the command line. If you se
 - 
 Clone your repository to your local computer using `git clone`. For example, to clone a GitHub repo using HTTPS format, run`git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`.
 - 
-After cloning your repo, configure the dbt CLI for your dbt project. This lets you run dbt commands like `dbt environment show`to view your dbt configuration or`dbt compile`to compile your project and validate models and tests. You can also add, edit, and synchronize files with your repo.
+After cloning your repo, [configure](/docs/platform/configure-dbt-cli)the dbt CLI for your dbt project. This lets you run dbt commands like`dbt environment show``dbt compile`to compile your project and validate models and tests. You can also add, edit, and synchronize files with your repo.
 
-Refer to the FAQs if your operating system runs into path conflicts.
+Refer to the [FAQs](#faqs) if your operating system runs into path conflicts.
 
 - 
-Download the latest Linux release for your platform from GitHub. (Pick the file based on your CPU architecture) 
+Download the latest Linux release for your platform from [GitHub](https://github.com/dbt-labs/dbt-cli/releases). (Pick the file based on your CPU architecture)
 - 
 Extract the `dbt-cli`binary to the same folder as your dbt project.
 
@@ -112,14 +114,14 @@ Verify your installation by running `./dbt --help`in the command line. If you se
 - 
 Clone your repository to your local computer using `git clone`. For example, to clone a GitHub repo using HTTPS format, run`git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`.
 - 
-After cloning your repo, configure the dbt CLI for your dbt project. This lets you run dbt commands like `dbt environment show`to view your dbt configuration or`dbt compile`to compile your project and validate models and tests. You can also add, edit, and synchronize files with your repo.
+After cloning your repo, [configure](/docs/platform/configure-dbt-cli)the dbt CLI for your dbt project. This lets you run dbt commands like`dbt environment show``dbt compile`to compile your project and validate models and tests. You can also add, edit, and synchronize files with your repo.
 
 If you already have dbt Core installed, the dbt CLI may conflict. Here are some considerations:
 
 - **Prevent conflicts**
  Use both the dbt CLI and dbt Core with- `pip`and create a new virtual environment.
 - **Use both dbt CLI and dbt Core with brew or native installs**
- If you use Homebrew, consider aliasing the dbt CLI as "dbt-cli" to avoid conflict. For more details, check the FAQs if your operating system experiences path conflicts.
+ If you use Homebrew, consider aliasing the dbt CLI as "dbt-cli" to avoid conflict. For more details, check the- [FAQs](#faqs)if your operating system experiences path conflicts.
 - **Reverting to dbt Core from the dbt CLI**
  If you've already installed the dbt CLI and need to switch back to dbt Core:
  - Uninstall the dbt CLI using the command: `pip uninstall dbt`
@@ -128,7 +130,7 @@ For example, if you use Snowflake as an adapter, run:`python -m pip install dbt-
  
 - Uninstall the dbt CLI using the command: 
 
-Before installing the dbt CLI, make sure you have Python installed and your virtual environment (venv or pyenv) configured. If you already have a Python environment configured, you can skip to the pip installation step.
+Before installing the dbt CLI, make sure you have Python installed and your virtual environment (venv or pyenv) configured. If you already have a Python environment configured, you can skip to the [pip installation step](#install-dbt-cloud-cli-in-pip).
 
 ### Install a virtual environment
 
@@ -170,7 +172,7 @@ pip install dbt-adapter_name --force-reinstall
 - 
 Clone your repository to your local computer using `git clone`. For example, to clone a GitHub repo using HTTPS format, run`git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`.
 - 
-After cloning your repo, configure the dbt CLI for your dbt project. This lets you run dbt commands like `dbt environment show`to view your dbt configuration or`dbt compile`to compile your project and validate models and tests. You can also add, edit, and synchronize files with your repo.
+After cloning your repo, [configure](/docs/platform/configure-dbt-cli)the dbt CLI for your dbt project. This lets you run dbt commands like`dbt environment show``dbt compile`to compile your project and validate models and tests. You can also add, edit, and synchronize files with your repo.
 
 ## Update dbt CLI
 
@@ -183,9 +185,9 @@ The following instructions explain how to update the dbt CLI to the latest versi
 
 To update the dbt CLI, run `brew update` and then `brew upgrade dbt`.
 
-To update, follow the Windows installation instructions and replace the existing `dbt.exe` executable with the new one.
+To update, follow the [Windows installation instructions](/docs/platform/dbt-cli-installation?install=windows#install-dbt-cloud-cli) and replace the existing `dbt.exe` executable with the new one.
 
-To update, follow the Linux installation instructions and replace the existing `dbt` executable with the new one.
+To update, follow the [Linux installation instructions](/docs/platform/dbt-cli-installation?install=linux#install-dbt-cloud-cli) and replace the existing `dbt` executable with the new one.
 
 To update:
 
@@ -194,9 +196,11 @@ To update:
 
 ## Considerations
 
-The dbt CLI doesn't currently support relative paths in the `packages.yml` file. Instead, use the Studio IDE, which supports relative paths in this scenario.
+The dbt CLI doesn't currently support relative paths in the [ packages.yml file](/docs/build/packages). Instead, use the 
 
-Here's an example of a local package configuration in the `packages.yml` that won't work with the dbt CLI:
+[Studio IDE](/docs/platform/studio-ide/develop-in-studio), which supports relative paths in this scenario.
+
+Here's an example of a [local package](/docs/build/packages#local-packages) configuration in the `packages.yml` that won't work with the dbt CLI:
 
 ```
 # repository_root/my_dbt_project_in_a_subdirectory/packages.yml
@@ -208,23 +212,23 @@ In this example, `../shared_macros` is a relative path that tells dbt to look fo
 - `..`— Go one directory up (to- `repository_root`).
 - `/shared_macros`— Find the- `shared_macros`folder in the root directory.
 
-To work around this limitation, use the Studio IDE, which fully supports relative paths in `packages.yml`.
+To work around this limitation, use the [Studio IDE](/docs/platform/studio-ide/develop-in-studio), which fully supports relative paths in `packages.yml`.
 
 ## dbt Wizard
 
-dbt Wizard is an AI agent purpose-built for analytics engineering. It's grounded in your dbt project through a native metadata engine — a structured context index of your project's lineage, model health, test coverage, and semantic definitions. Before the agent writes a single line, it knows which models are healthy, what depends on what, and where gaps in tests or documentation exist.
+[dbt Wizard](/docs/dbt-ai/wizard-quickstart) is an AI agent purpose-built for analytics engineering. It's grounded in your dbt project through a [native metadata engine](/docs/dbt-ai/wizard-how-it-works#native-metadata-engine) — a structured context index of your project's lineage, model health, test coverage, and semantic definitions. Before the agent writes a single line, it knows which models are healthy, what depends on what, and where gaps in tests or documentation exist.
 
 - **Build and refactor from natural language**: Describe the change, get a reviewable diff before anything is written to disk.
 - **Validate in a tight loop**: Every proposed change compiles and runs against your warehouse, catching issues before they reach production.
-- **Navigate with full project context**: Traverse the DAG, surface downstream impact, and flag affected models, tests, and metrics before acting.
+- **Navigate with full project context**: Traverse the- [DAG](/docs/explore/explore-projects), surface downstream impact, and flag affected models, tests, and metrics before acting.
 
-For data practitioners working locally, this means AI assistance grounded in your actual project state ‐ not a generic code assistant. Bring your own key to experience the full agentic analytics engineering loop. Refer to the dbt Wizard quickstart to get started.
+For data practitioners working locally, this means AI assistance grounded in your actual project state ‐ not a generic code assistant. Bring your own key to experience the full agentic analytics engineering loop. Refer to the [dbt Wizard quickstart](/docs/dbt-ai/wizard-quickstart) to get started.
 
 ## FAQs
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

@@ -3,7 +3,7 @@ type: Web Page
 title: Install dbt locally | dbt Developer Hub
 description: Learn how to install dbt in local environments
 resource: https://docs.getdbt.com/docs/local/install-dbt
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # Install dbt locally
@@ -14,7 +14,7 @@ Get dbt running on your machine in a few minutes. Choose your path:
 - dbt Core v2
 - dbt Core v1
 
-## Install the Fusion CLI Preview
+## Install the Fusion CLI [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
 The Fusion CLI delivers dbt Fusion engine performance benefits (faster parsing, compilation, and execution) but doesn't include LSP features. For the best dbt Fusion engine experience, install the dbt VS Code extension in VS Code or a compatible IDE.
 
@@ -34,7 +34,7 @@ The installer adds this path automatically, but you may need to reload your shel
 
 ## Install the extension
 
-Install the dbt VS Code extension from the marketplace for VS Code and Cursor or Windsurf.
+Install the dbt VS Code extension from the marketplace for [VS Code and Cursor](https://marketplace.visualstudio.com/items?itemName=dbtLabsInc.dbt&ssr=false#overview) or [Windsurf](https://open-vsx.org/extension/dbtLabsInc/dbt).
 
 - 
 In your editor, open the **Extensions**tab and search for`dbt`.
@@ -45,7 +45,7 @@ Confirm that the extension is active by checking for the **dbt Extension**label 
 - 
 After the extension activates, it automatically downloads the correct dbt Language Server (LSP) for your operating system. 
 
-Refer to the dbt VS Code extension docs for more information.
+Refer to the [dbt VS Code extension docs](/docs/about-dbt-extension) for more information.
 
 ## Troubleshooting
 
@@ -86,14 +86,14 @@ Most command-line tools, including dbt, support a `--help` flag that shows avail
 
 ## Next steps
 
-- Configure environment variables to manage credentials.
-- Configure your profiles.yml file.
-- Configure your data platform connection.
-- Create your first dbt project using the `dbt init`command.
+- Configure [environment variables](/docs/local/configure-environment-variables)to manage credentials.
+- Configure your [profiles.yml](/docs/local/profiles.yml#location-of-profilesyml)file.
+- Configure your [data platform connection](/docs/local/connect-data-platform/about-dbt-connections).
+- Create your first [dbt project](/docs/build/projects)using the`dbt init`
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

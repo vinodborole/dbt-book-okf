@@ -3,12 +3,12 @@ type: Web Page
 title: Changelog 2019 and 2020 | dbt Developer Hub
 description: 2019 and 2020 Changelog for the dbt Cloud application
 resource: https://docs.getdbt.com/docs/dbt-versions/release-notes/dbt-cloud-changelog-2019-2020
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # Changelog 2019 and 2020
 
-This changelog references dbt versions that are no longer supported and have been removed from the docs. For more information about upgrading to a supported version of dbt in your dbt Cloud environment, read Upgrade dbt version in Cloud.
+This changelog references dbt versions that are no longer supported and have been removed from the docs. For more information about upgrading to a supported version of dbt in your dbt Cloud environment, read [Upgrade dbt version in Cloud](/docs/dbt-versions/upgrade-dbt-platform-version).
 
 Welcome to the 2019 and 2020 changelog for the dbt application! You can use this changelog to see the highlights of what was new, fixed, and enhanced during this time period.
 
@@ -64,13 +64,15 @@ This release adds a few new pieces of connective tissue, notably OAuth for BigQu
 
 ## dbt Cloud v1.1.13 (November 12, 2020)
 
-This release adds support for triggering runs with overriden attributes via the triggerRun API endpoint. Additionally, a number of bugs have been squashed and performance improvements have been made.
+This release adds support for triggering runs with overriden attributes via the
+[triggerRun](/dbt-cloud/api-v2) API endpoint. Additionally,
+a number of bugs have been squashed and performance improvements have been made.
 
 #### Enhancements
 
 - Improve error handling for long-running queries in the Studio IDE
 - Use S3 client caching to improve log download speed for scheduled runs
-- Support triggering jobs with overriden attributes from the API
+- Support triggering jobs [with overriden attributes from the API](/dbt-cloud/api-v2)
 - Clarify "upgrade" copy on the billing page
 
 #### Fixed
@@ -183,7 +185,10 @@ This release adds native support for Okta SSO and dbt v0.18.0. It also adds init
 
 ## dbt Cloud v1.1.7 [September 3, 2020]
 
-This release adds a Release Candidate for dbt v0.18.0 and includes bugfixes and improvements to the Cloud IDE and job scheduler.
+This release adds a Release Candidate for [dbt
+v0.18.0](/docs/dbt-versions/core-upgrade) and
+includes bugfixes and improvements to the Cloud IDE
+and job scheduler.
 
 #### Enhancements
 
@@ -203,7 +208,7 @@ This release includes security enhancements and improvements across the entire d
 
 #### Enhancements
 
-- Support for viewing development docs inside of the Studio IDE (docs
+- Support for viewing development docs inside of the Studio IDE ([docs](/docs/platform/studio-ide/develop-in-studio)
 - Change CI temporary schema names to be prefixed with `dbt_cloud`instead of`sinter`
 - Change coloring and iconography to improve accessibility and UX across the application
 - [Enterprise] Support the specification of multiple authorized domains in SSO configuration
@@ -761,7 +766,7 @@ This release preps dbt for the general Studio IDE release in January. Beta Studi
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

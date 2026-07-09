@@ -5,14 +5,14 @@ description: Use dbt Wizard in the Studio IDE to write or refactor dbt models fr
   natural language, validate with your dbt engine, and run against your warehouse
   with full project context.
 resource: https://docs.getdbt.com/docs/dbt-ai/wizard-ide
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
-# dbt Wizard in Studio IDE PreviewStarterEnterpriseEnterprise +
+# dbt Wizard in Studio IDE [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)[Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
 
 Use dbt Wizard in the Studio IDE to ship trusted dbt changes faster. It understands your project, answers context-grounded questions, generates models, tests, docs, and Semantic Layer definitions, and shows file diffs before changes are persisted.
 
-dbt Wizard is in preview as of May 6, 2026 for Starter, Enterprise, and Enterprise+ plans. Enterprise and Enterprise+ customers can contact their account manager for access. Starter customers can contact dbt Labs Support.
+dbt Wizard is in preview as of May 6, 2026 for Starter, Enterprise, and Enterprise+ plans. Enterprise and Enterprise+ customers can contact their account manager for access. Starter customers can contact [dbt Labs Support](mailto:support@getdbt.com).
 
 dbt Wizard supports the dbt development lifecycle from investigation to review. Use it to:
 
@@ -24,19 +24,19 @@ dbt Wizard supports the dbt development lifecycle from investigation to review. 
 
 The agent comes with the following out of the box, meaning no configuration needed:
 
-- dbt Agent Skills: dbt-recommended guidance and instructions, managed by dbt Labs.
-- dbt MCP server Product docs toolset: Tools for searching and fetching content from dbt's official documentation.
+- [dbt Agent Skills](https://github.com/dbt-labs/dbt-agent-skills): dbt-recommended guidance and instructions, managed by dbt Labs.
+- [dbt MCP server Product docs toolset](/docs/dbt-ai/mcp-available-tools#product-docs): Tools for searching and fetching content from dbt's official documentation.
 
 ### Prerequisites
 
 - A Starter, Enterprise, or Enterprise+ plan
-- A dbt account and Developer seat license.
-- A development environment and credentials set up in the Studio IDE.
-- Enabled AI features for your account.
+- A [dbt account](https://www.getdbt.com/signup)and[Developer seat license](/docs/platform/manage-access/seats-and-users).
+- A [development environment](/docs/platform/studio-ide/develop-in-studio#get-started-with-the-studio-ide)and credentials set up in the Studio IDE.
+- [Enabled AI features](/docs/platform/enable-dbt-ai#enable-ai-features)for your account.
 
 #### Availability and considerations
 
-- **Where it runs:**Supported in the Studio IDE only, all deployment types. Not supported in VS Code or the dbt CLI.
+- **Where it runs:**Supported in the- [Studio IDE](/docs/platform/studio-ide/develop-in-studio)only, all- [deployment types](/docs/platform/about-platform/tenancy?version=2.0). Not supported in VS Code or the dbt CLI.
 - **Engines:**Works with dbt Fusion engine and dbt Core.
 - **Conversations:**In the conversation list, open- **More actions**menu (three dots) of the conversation you want to delete, then click- **Delete**to remove one thread. Deleting the open thread clears the panel.
 - **Sessions:**Refreshing the same browser tab keeps your active session. A new tab, or returning after closing the tab, starts empty.
@@ -50,15 +50,14 @@ Use the dbt Wizard panel to generate resources with quick actions, or use the ag
 
 To use the dbt Wizard, follow these steps:
 
-- Open your dbt project in the Studio IDE, then click **dbt Wizard**in the command palette.
-- Start a prompt in several ways in the dbt Wizard panel:
-- **Quick actions**: Use quick-action resource generation at the top of the panel to generate documentation, tests, semantic models, and metrics.
+- Open your dbt project in the [Studio IDE](/docs/platform/studio-ide/develop-in-studio), then click**dbt Wizard**in the command palette.
+- Start a prompt in several ways in the [dbt Wizard panel](/docs/dbt-ai/wizard-ide):- **Quick actions**: Use- [quick-action resource generation](/docs/dbt-ai/wizard-ide#quick-action-resource-generation)at the top of the panel to generate documentation, tests, semantic models, and metrics.
 - **Plain text**: Type directly into the text field to describe what you want to build or change.
 - **Model context**: Type- `@`to select a model as context. This scopes the agent's changes to that resource.
  
-- Select the **Agent mode**button to specify the mode for the dbt Wizard. Available modes are**Ask for approval**(default) and**Edit files automatically**.
-- Review the agent's suggestions and approve or reject the changes. You can also use the **Start new dbt Wizard chat**button to start a new chat session.
-- Approve dbt commands when the dbt Wizard requests to run commands like `dbt compile`or`dbt build`.
+- Select the **Agent mode**button**Ask for approval**(default) and**Edit files automatically**.
+- [Review the agent's suggestions](/docs/dbt-ai/wizard-ide)and approve or reject the changes. You can also use the- **Start new dbt Wizard chat**button to start a new chat session.
+- [Approve dbt commands](/docs/dbt-ai/wizard-ide)when the dbt Wizard requests to run commands like- `dbt compile`or- `dbt build`.
 - Repeat the process to build or change more models.
 - Commit the changes to your dbt project and open a pull request.
 
@@ -66,11 +65,11 @@ For more details on the dbt Wizard and how it works, expand the following sectio
 
 ### Bringing your own skills
 
-You can extend dbt Wizard with custom skills to encode your team's SQL conventions, naming rules, and modeling workflows — so you don't repeat them in every prompt. See Skills for the full reference, including how to create, structure, and invoke skills.
+You can extend dbt Wizard with custom skills to encode your team's SQL conventions, naming rules, and modeling workflows — so you don't repeat them in every prompt. See [Skills](/docs/dbt-ai/wizard-platform-skills) for the full reference, including how to create, structure, and invoke skills.
 
 ### Debug job failures
 
-The dbt Wizard can investigate and troubleshoot dbt job and run failures directly from the Studio IDE. This capability is powered by the `troubleshooting-dbt-job-errors` dbt Agent Skill, which comes pre-configured with the agent — no setup required.
+The dbt Wizard can investigate and troubleshoot dbt job and run failures directly from the Studio IDE. This capability is powered by the `troubleshooting-dbt-job-errors` [dbt Agent Skill](https://github.com/dbt-labs/dbt-agent-skills), which comes pre-configured with the agent — no setup required.
 
 You can ask the agent questions and issue commands like:
 
@@ -91,9 +90,9 @@ You can then choose whether to retry the command, narrow the request, or take an
 
 ### Fusion migration workflow
 
-If you have access to dbt Wizard with AI features enabled, you can use the Fusion migration workflow skill. This skill can help you fix compatibility errors directly from the Studio IDE using dbt Wizard — no manual log investigation needed. It classifies every error, applies validated fixes automatically, and surfaces what's blocked.
+If you have access to [dbt Wizard](/docs/dbt-ai/wizard-ide) with [AI features](/docs/platform/enable-dbt-ai?version=2.0#enable-dbt-wizard) enabled, you can use the [Fusion migration workflow](/docs/dbt-ai/wizard-ide#fusion-migration-workflow) skill. This skill can help you fix compatibility errors directly from the Studio IDE using dbt Wizard — no manual log investigation needed. It classifies every error, applies validated fixes automatically, and surfaces what's blocked.
 
-The Fusion migration workflow is accessible through the dbt Wizard in the Studio IDE. If you're using VS Code or the dbt CLI, use the autofix tool instead.
+The Fusion migration workflow is accessible through the dbt Wizard in the Studio IDE. If you're using VS Code or the dbt CLI, use the [autofix tool](https://docs.getdbt.com/guides/fusion-package-compat?step=4) instead.
 
 - From the job list, click the **Review job**button for a job with a successful run.- If you don't see the **Review job**button, enable the**Show Fusion eligibility**toggle in the job list.
  
@@ -107,7 +106,9 @@ The Fusion migration workflow is accessible through the dbt Wizard in the Studio
 - When the project compiles with no warnings or errors, commit and publish your changes.
 - After you merge the changes, wait for the job to run again or run it manually on Fusion.
 
-For more on how to prepare your project for Fusion and what to do when you hit compatibility errors, see the Fusion readiness checklist and the Upgrade to Fusion guides.
+[The Developer Agent's fusion migration workflow triaging and fixing Fusion compatibility errors in the Studio IDE.](#)
+
+For more on how to prepare your project for Fusion and what to do when you hit compatibility errors, see the [Fusion readiness checklist](/docs/fusion/fusion-readiness) and the [Upgrade to Fusion guides](/guides/prepare-fusion-upgrade).
 
 ### Writing effective prompts
 
@@ -119,20 +120,20 @@ Good prompts include the *scope* (which models or area of the project), the *int
 | Refactor an existing model | "Refactor `fct_orders`to use incremental materialization. Keep existing tests and follow our naming conventions." | 
 | Generate tests and docs | "Add `not_null`and`unique`tests to the primary key of`dim_customers`, and generate documentation for all columns." | 
 
-For detailed guidance, patterns, and more examples across SQL, documentation, tests, and semantic models, see the Prompt cookbook.
+For detailed guidance, patterns, and more examples across SQL, documentation, tests, and semantic models, see the [Prompt cookbook](/guides/prompt-cookbook).
 
 ## Related docs
 
-- About dbt Wizard in the dbt platform
-- Fusion readiness checklist
-- Develop with dbt Wizard
-- Prompt cookbook
-- Semantic models
-- About dbt AI and intelligence
+- [About dbt Wizard in the dbt platform](/docs/platform/wizard-platform)
+- [Fusion readiness checklist](/docs/fusion/fusion-readiness)
+- [Develop with dbt Wizard](/docs/platform/studio-ide/develop-studio-ai)
+- [Prompt cookbook](/guides/prompt-cookbook)
+- [Semantic models](/docs/build/semantic-models)
+- [About dbt AI and intelligence](/docs/dbt-ai/about-dbt-ai)
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

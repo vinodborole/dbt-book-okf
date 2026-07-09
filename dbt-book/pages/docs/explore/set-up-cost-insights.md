@@ -5,10 +5,10 @@ description: Learn how to set up Cost Insights to track warehouse compute costs 
   view realized savings from state-aware orchestration across your dbt projects and
   models.
 resource: https://docs.getdbt.com/docs/explore/set-up-cost-insights
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
-# Set up Cost Insights BetaEnterpriseEnterprise +
+# Set up Cost Insights [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
 
 This guide walks you through setting up Cost Insights to track warehouse compute costs and cost reductions from dbt State and state-aware orchestration across your dbt projects and models.
 
@@ -21,16 +21,16 @@ Before setting up Cost Insights, ensure you have:
 
 To set up Cost Insights, follow these steps:
 
-- Assign required permissions.
-- Configure platform metadata credentials.
-- (Optional) Configure Cost Insights settings.
-- (Optional) Enable dbt State or state-aware orchestration in your job settings.
+- [Assign required permissions.](#assign-required-permissions)
+- [Configure platform metadata credentials.](#configure-platform-metadata-credentials)
+- [(Optional) Configure Cost Insights settings.](#configure-cost-insights-settings-optional)
+- [(Optional) Enable dbt State or state-aware orchestration in your job settings.](#enable-dbt-state-or-state-aware-orchestration-optional)
 
-After completing these setup steps, you can view cost and optimization data across multiple areas of the dbt platform. Refer to Explore cost data to learn more about the Cost Insights section and how to use it.
+After completing these setup steps, you can view cost and optimization data across multiple areas of the dbt platform. Refer to [Explore cost data](/docs/explore/explore-cost-data) to learn more about the Cost Insights section and how to use it.
 
 ## Assign required permissions
 
-Users with the following permission sets can view cost data by default:
+Users with the following [permission sets](/docs/platform/manage-access/enterprise-permissions) can view cost data by default:
 
 - Account Admin
 - Account Viewer
@@ -42,7 +42,7 @@ Users with the following permission sets can view cost data by default:
 - Project Creator
 - Team Admin
 
-For more information on how to assign permissions to users, refer to About user access.
+For more information on how to assign permissions to users, refer to [About user access](/docs/platform/manage-access/about-user-access).
 
 ## Configure platform metadata credentials
 
@@ -88,11 +88,11 @@ These custom values will apply to all future cost calculations for this connecti
 
 ## Enable dbt State (optional)
 
-dbt State works with all engines and environments: dbt Core, dbt platform, and Fusion
+[dbt State](/docs/deploy/dbt-state-about) works with all engines and environments: dbt Core, dbt platform, and Fusion
 
-If you're using state-aware orchestration prior to June 1, 2026, you can continue using it. Your dbt State trial will be extended until the billing period begins on September 1, 2026. If your trial wasn't extended, contact your account team. To get started, refer to Migrate from state-aware orchestration.
+If you're using state-aware orchestration prior to June 1, 2026, you can continue using it. Your dbt State trial will be extended until the billing period begins on September 1, 2026. If your trial wasn't extended, contact your account team. To get started, refer to [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration).
 
-Cost Insights displays cost data for your dbt models and jobs without dbt State. However, to understand the impact of optimizations and see cost reductions from model and test reuse, you must enable dbt State in your jobs. For steps on how to enable it, see Setting up dbt State.
+Cost Insights displays cost data for your dbt models and jobs without dbt State. However, to understand the impact of optimizations and see cost reductions from model and test reuse, you must enable dbt State in your jobs. For steps on how to enable it, see [Setting up dbt State](/docs/deploy/dbt-state-setup).
 
 Cost Insights also reflects cost reductions and efficiency gains from state-aware orchestration if you have it enabled.
 
@@ -111,7 +111,7 @@ To disable Cost Insights, you must have an administrator role.
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

@@ -4,12 +4,12 @@ title: Fix deprecation warnings | dbt Developer Hub
 description: Learn how you can use the autofix tool in the Studio IDE to update project
   code.
 resource: https://docs.getdbt.com/docs/platform/studio-ide/autofix-deprecations
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # Fix deprecation warnings
 
-You can address deprecation warnings in the dbt platform by finding and fixing them using the autofix tool in the Studio IDE. You can run the autofix tool on the Compatible or Latest release track of dbt Core before you upgrade to Fusion!
+You can address deprecation warnings in the dbt platform by finding and fixing them using the autofix tool in the Studio IDE. You can run the autofix tool on the [Compatible or Latest release track](/docs/dbt-versions/dbt-release-tracks) of dbt Core before you upgrade to Fusion!
 
 To find and fix deprecations:
 
@@ -32,13 +32,13 @@ Once complete, a success message appears.
 - 
 Click **Commit and sync**in the top left of Studio IDE to commit these changes to the project repository.
 - 
-You are now ready to enable Fusion if you meet the requirements! 
+You are now ready to enable Fusion if you [meet the requirements](/docs/fusion/supported-features#requirements)!
 
 ## Related docs
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

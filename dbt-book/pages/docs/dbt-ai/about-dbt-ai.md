@@ -4,7 +4,7 @@ title: About AI and dbt | dbt Developer Hub
 description: Learn about AI-powered features and agents in dbt that help you build,
   manage, and consume governed data at scale.
 resource: https://docs.getdbt.com/docs/dbt-ai/about-dbt-ai
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # About AI and dbt
@@ -21,11 +21,11 @@ dbt Wizard is the new and recommended AI agent for governed data development in 
 
 dbt Copilot is separate from dbt Wizard and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in Studio IDE, Canvas, and Insights.
 
-Refer to dbt AI FAQs, Billing, and dbt's Terms of Use for more information.
+Refer to [dbt AI FAQs](/docs/dbt-ai/dbt-ai-faqs#is-dbt-wizard-the-same-as-dbt-copilot), [Billing](/docs/platform/billing), and [dbt's Terms of Use](https://www.getdbt.com/terms-of-use) for more information.
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

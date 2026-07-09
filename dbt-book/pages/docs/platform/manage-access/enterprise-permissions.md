@@ -3,20 +3,20 @@ type: Web Page
 title: Enterprise permissions | dbt Developer Hub
 description: Permission sets for Enterprise plans.
 resource: https://docs.getdbt.com/docs/platform/manage-access/enterprise-permissions
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
-# Enterprise permissions EnterpriseEnterprise +
+# Enterprise permissions [Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
 
-This feature is available to the dbt Enterprise and Enterprise+ plans. If you're interested in learning more, contact us at sales@getdbt.com.
+This feature is available to the dbt Enterprise and Enterprise+ plans. If you're interested in learning more, contact us at [sales@getdbt.com](mailto:sales@getdbt.com).
 
-The dbt Enterprise and Enterprise+ plans support a number of pre-built permission sets to help manage access controls within a dbt account. See the docs on access control for more information on Role-Based access control (RBAC).
+The dbt Enterprise and Enterprise+ plans support a number of pre-built permission sets to help manage access controls within a dbt account. See the docs on [access control](/docs/platform/manage-access/about-user-access) for more information on Role-Based access control (RBAC).
 
 ## Permission sets
 
 The following permission sets are available for assignment in all dbt Enterprise-tier accounts. They can be granted to dbt groups and then to users. A dbt group can be associated with more than one permission set. Permission assignments with more access take precedence.
 
-Access to dbt features and functionality is split into `account-level` and `project-level` permission sets. Account-level permissions are primarily for account administration (inviting users, configuring SSO, and creating groups). Project-level permissions are for the configuration and maintenance of the projects themselves (configuring environments, accessing IDE, and running jobs). Account permission sets may have access to project features, and project permission sets may have access to account features. Check out the permissions tables to compare sets and their access.
+Access to dbt features and functionality is split into `account-level` and `project-level` permission sets. Account-level permissions are primarily for account administration (inviting users, configuring SSO, and creating groups). Project-level permissions are for the configuration and maintenance of the projects themselves (configuring environments, accessing IDE, and running jobs). Account permission sets may have access to project features, and project permission sets may have access to account features. Check out the [permissions tables](/docs/platform/manage-access/enterprise-permissions#account-permissions) to compare sets and their access.
 
 **User license types always override their assigned group permission sets.** For example, a user with a Read-Only license cannot perform administrative actions, even if they belong to an Account Admin group.
 
@@ -27,7 +27,7 @@ Permissions:
 - **Account-level permissions**— Permissions related to the management of the dbt account. For example, billing and account settings.
 - **Project-level permissions**— Permissions related to the projects in dbt. For example, repos and access to the Studio IDE or dbt CLI.
 
-Some permissions sets have read-only access to environment settings that can be overriden with more privileged access if the user is assigned to a group with Environment write access configured.
+Some permissions sets have read-only access to environment settings that can be overriden with more privileged access if the user is assigned to a group with [Environment write access](/docs/platform/manage-access/about-user-access#environment-write-access) configured.
 
 ### Account permissions
 
@@ -46,7 +46,7 @@ Key:
 
 *Permission sets with write (**W**) access to Account settings can modify account-level settings. The **Notification Manager** permission set has dedicated write access to **Job notifications** (Slack, Microsoft Teams, and email) without requiring full Account settings access.
 
-****Cost Insights Admin** can edit platform metadata credentials and Cost Insights settings in **Connection settings**, even though **Connections** is read-only (**R**) for this permission set.
+****Cost Insights Admin** can edit [platform metadata credentials](/docs/explore/set-up-cost-insights#configure-platform-metadata-credentials) and [Cost Insights](/docs/explore/set-up-cost-insights) settings in **Connection settings**, even though **Connections** is read-only (**R**) for this permission set.
 
 Users can access the **Credentials** page under **Your profile** when they have `develop_access` or `user_credential_write` on at least one project.
 

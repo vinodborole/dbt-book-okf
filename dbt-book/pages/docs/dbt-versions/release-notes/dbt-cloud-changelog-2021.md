@@ -3,18 +3,18 @@ type: Web Page
 title: Changelog 2021 | dbt Developer Hub
 description: 2021 Changelog for the dbt Cloud application
 resource: https://docs.getdbt.com/docs/dbt-versions/release-notes/dbt-cloud-changelog-2021
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # Changelog 2021
 
-This changelog references dbt versions that are no longer supported and have been removed from the docs. For more information about upgrading to a supported version of dbt in your dbt environment, read Upgrade dbt version in Cloud.
+This changelog references dbt versions that are no longer supported and have been removed from the docs. For more information about upgrading to a supported version of dbt in your dbt environment, read [Upgrade dbt version in Cloud](/docs/dbt-versions/upgrade-dbt-platform-version).
 
 Welcome to the 2021 changelog for the dbt application! You can use this changelog to see highlights of what was new, fixed, and enhanced.
 
 ## dbt Cloud v1.1.41 (December 8, 2021)
 
-It's one of the best weeks of the year - it's Coalesce! We'll have some exciting product announcements to share! Did somebody say metrics and dbt Core v1.0?!
+It's one of the best weeks of the year - it's [Coalesce](https://coalesce.getdbt.com/)! We'll have some exciting product announcements to share! Did somebody say [metrics](https://coalesce.getdbt.com/talks/keynote-metric-system/) and [dbt Core v1.0](https://coalesce.getdbt.com/talks/dbt-v10-reveal/)?!
 
 #### New products and features
 
@@ -30,11 +30,11 @@ We shipped environment variables in dbt. Environment variables create a way to s
 
 #### New products and features
 
-- You can now add environment variables to your dbt project. Why does this matter? Environment variables are a fundamental building block of a dbt project, which until now, we only enabled in dbt Core. They power many use cases such as cloning private packages, limiting the amount of data that is processed in development environments, changing your data sources depending on the environment, and more. Read about environment variables in our blog post or docs.
+- You can now add environment variables to your dbt project. Why does this matter? Environment variables are a fundamental building block of a dbt project, which until now, we only enabled in dbt Core. They power many use cases such as cloning private packages, limiting the amount of data that is processed in development environments, changing your data sources depending on the environment, and more. Read about environment variables in our [blog post](https://blog.getdbt.com/introducing-environment-variables-in-dbt-cloud/)or[docs](/docs/build/environment-variables).
 
 ## dbt Cloud v1.1.38 (October 27, 2021)
 
-Have you used the Metadata API yet? The Metadata API is available to customers on the Team and Enterprise plans, and with it, you can learn tons about your dbt project, if it's running dbt v0.19.0 or later. You can now query information about *any* run, not just the last run of a job. Mo' data, mo' fun!
+Have you used the [Metadata API](/docs/dbt-apis/discovery-api) yet? The Metadata API is available to customers on the Team and Enterprise plans, and with it, you can learn tons about your dbt project, if it's running dbt v0.19.0 or later. You can now query information about *any* run, not just the last run of a job. Mo' data, mo' fun!
 
 ## dbt Cloud v1.1.37 (October 13, 2021)
 
@@ -87,7 +87,7 @@ We added a DAG in the Studio IDE, so that you can see your model dependencies as
 
 #### New products and features
 
-- Dashboard Status Tiles can now be embedded on dashboards (or anywhere you can embed an iFrame) to give immediate insight into data freshness and quality. This helps dbt project maintainers build trust internally about the data that end users are seeing.
+- [Dashboard Status Tiles](/docs/explore/data-tile)can now be embedded on dashboards (or anywhere you can embed an iFrame) to give immediate insight into data freshness and quality. This helps dbt project maintainers build trust internally about the data that end users are seeing.
 - We shipped DAG in the Studio IDE to GA!
 - Support for `dbt v0.20.1`in Cloud.
 
@@ -98,11 +98,11 @@ We added a DAG in the Studio IDE, so that you can see your model dependencies as
 
 ## dbt Cloud v1.1.32 (August 4, 2021)
 
-The Metadata API is now in GA! When dbt invokes certain commands like run, test, seed, etc, dbt generates metadata in the form of artifacts. These artifacts give you tons of information about project set up, run times, test details, compiled SQL, and so much more. Now dbt serves a GraphQL API which supports arbitrary queries over these artifacts, so you can retrieve the metadata you want almost instantaneously.
+The Metadata API is now in GA! When dbt invokes certain commands like run, test, seed, etc, dbt generates metadata in the form of [artifacts](/reference/artifacts/dbt-artifacts). These artifacts give you tons of information about project set up, run times, test details, compiled SQL, and so much more. Now dbt serves a GraphQL API which supports arbitrary queries over these artifacts, so you can retrieve the metadata you want almost instantaneously.
 
 #### New products and features
 
-- The Metadata API is the start of our metadata product suite. Learn more about how to use the Metadata API here.
+- The Metadata API is the start of our metadata product suite. Learn more about how to use the Metadata API [here](/docs/dbt-apis/discovery-api).
 - dbt Enterprise customers using GitHub now get better fine-grained access control in their dbt projects. dbt will enforce git permissions for every developer to ensure that read / write policies in GitHub carry through to the IDE.
 
 ## dbt Cloud v1.1.31 (July 21, 2021)
@@ -121,7 +121,7 @@ We’ve improved the tabbing experience in the Studio IDE. Tabs now work much mo
 #### Performance improvements and enhancements
 
 - We've been working on some nice improvements to tabs in our Studio IDE. We’ve fixed deficiencies with tabs that caused users to lose work if they didn’t hit save regularly enough. Additionally, opening, closing, and the order of the tabs work much more smoothly.
-- You may have noticed that there is now a source freshness checkbox in your execution settings when you configure a job on dbt Cloud. Selecting this checkbox will run `dbt source freshness`as the first step in your job, but it will not break subsequent steps if it fails. Updated source freshness documentation available here.
+- You may have noticed that there is now a source freshness checkbox in your execution settings when you configure a job on dbt Cloud. Selecting this checkbox will run `dbt source freshness`as the first step in your job, but it will not break subsequent steps if it fails. Updated source freshness documentation available[here](/docs/deploy/source-freshness).
 - Added a new endpoint to allow API key rotation via `POST https://cloud.getdbt.com/api/v2/users/{user-id}/apikey`
 
 ## dbt Cloud v1.1.30 (July 7, 2021)
@@ -164,9 +164,9 @@ We shipped a far better experience for GitLab users. Be sure to check out new CI
 #### New products and features
 
 - 
-`Slim CI`: We’ve made Slim CI available for all our cloud customers! With Slim CI, you don't have to rebuild and test all your models; you can instruct dbt Cloud to run jobs on only modified or new resources. If you are a GitHub or GitLab user, try creating a new job that runs on pull requests and you can signal to dbt to run only on these modified resources by including the`state:modified+`argument. Read more about Slim CI here.
+`Slim CI`: We’ve made Slim CI available for all our cloud customers! With Slim CI, you don't have to rebuild and test all your models; you can instruct dbt Cloud to run jobs on only modified or new resources. If you are a GitHub or GitLab user, try creating a new job that runs on pull requests and you can signal to dbt to run only on these modified resources by including the`state:modified+`argument. Read more about Slim CI[here](/docs/deploy/continuous-integration).
 - 
-Native GitLab authentication for dbt Developer and Team Tiers: We’ve shipped native GitLab auth into GA. You can now import new GitLab repos with a couple clicks, trigger CI builds when Merge Requests are opened in GitLab, and carry GitLab permissions through to Studio IDE's git actions. Read how to set up native GitLab auth here. 
+Native GitLab authentication for dbt Developer and Team Tiers: We’ve shipped native GitLab auth into GA. You can now import new GitLab repos with a couple clicks, trigger CI builds when Merge Requests are opened in GitLab, and carry GitLab permissions through to Studio IDE's git actions. Read how to set up native GitLab auth [here](/docs/platform/git/connect-gitlab).
 
 #### Bug fixes
 
@@ -438,7 +438,7 @@ Most notable things here are around foundational work toward future feature rele
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

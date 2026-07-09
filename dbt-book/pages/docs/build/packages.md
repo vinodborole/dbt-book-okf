@@ -3,7 +3,7 @@ type: Web Page
 title: Packages | dbt Developer Hub
 description: dbt packages help modularize code and transform data efficiently.
 resource: https://docs.getdbt.com/docs/build/packages
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # Packages
@@ -13,13 +13,14 @@ Software engineers frequently modularize code into libraries. These libraries he
 In dbt, libraries like these are called *packages*. dbt's packages are so powerful because so many of the analytic problems we encountered are shared across organizations, for example:
 
 - transforming data from a consistently structured SaaS dataset, for example:
-- turning Snowplow or Segment pageviews into sessions
-- transforming AdWords or Facebook Ads spend data into a consistent format.
+- turning [Snowplow](https://hub.getdbt.com/dbt-labs/snowplow/latest/)or[Segment](https://hub.getdbt.com/dbt-labs/segment/latest/)pageviews into sessions
+- transforming [AdWords](https://hub.getdbt.com/dbt-labs/adwords/latest/)or[Facebook Ads](https://hub.getdbt.com/dbt-labs/facebook_ads/latest/)spend data into a consistent format.
  
+- turning 
 - writing dbt macros that perform similar functions, for example:
-- generating SQL to union together two relations, pivot columns, or construct a surrogate key
-- creating custom schema tests
-- writing audit queries
+- [generating SQL](https://github.com/dbt-labs/dbt-utils#sql-helpers)to union together two relations, pivot columns, or construct a surrogate key
+- creating [custom schema tests](https://github.com/dbt-labs/dbt-utils#schema-tests)
+- writing [audit queries](https://hub.getdbt.com/dbt-labs/audit_helper/latest/)
  
 - building models and macros for a particular tool used in your data stack, for example:
 
@@ -29,14 +30,14 @@ dbt *packages* are in fact standalone dbt projects, with models, macros, and oth
 - You can use `ref`in your own models to refer to models from the package.
 - You can use `source`to refer to sources in the package.
 - You can use macros in the package in your own project.
-- It's important to note that defining and installing dbt packages is different from defining and installing Python packages
+- It's important to note that defining and installing dbt packages is different from [defining and installing Python packages](/docs/build/python-models#using-pypi-packages)
 
 ## Use cases
 
 The following setup will work for every dbt project:
 
-- Add any package dependencies to `packages.yml`
-- Add any project dependencies to `dependencies.yml`
+- Add [any package dependencies](/docs/mesh/govern/project-dependencies#when-to-use-project-dependencies)to`packages.yml`
+- Add [any project dependencies](/docs/mesh/govern/project-dependencies#when-to-use-package-dependencies)to`dependencies.yml`
 
 However, you may be able to consolidate both into a single `dependencies.yml` file. Read the following section to learn more.
 
@@ -44,23 +45,23 @@ However, you may be able to consolidate both into a single `dependencies.yml` fi
 
 The `dependencies.yml`. file can contain both types of dependencies: "package" and "project" dependencies.
 
-- Package dependencies lets you add source code from someone else's dbt project into your own, like a library.
+- [Package dependencies](/docs/build/packages#how-do-i-add-a-package-to-my-project)lets you add source code from someone else's dbt project into your own, like a library.
 - Project dependencies provide a different way to build on top of someone else's work in dbt.
 - Private packages are not supported in `dependencies.yml`because they intentionally don't support Jinja rendering or conditional configuration. This is to maintain static and predictable configuration and ensures compatibility with other services, like dbt.
 
-If your dbt project doesn't require the use of Jinja within the package specifications, you can simply rename your existing `packages.yml` to `dependencies.yml`. However, something to note is if your project's package specifications use Jinja, particularly for scenarios like adding an environment variable or a Git token method in a private Git package specification, you should continue using the `packages.yml` file name.
+If your dbt project doesn't require the use of Jinja within the package specifications, you can simply rename your existing `packages.yml` to `dependencies.yml`. However, something to note is if your project's package specifications use Jinja, particularly for scenarios like adding an environment variable or a [Git token method](/docs/build/packages#git-token-method) in a private Git package specification, you should continue using the `packages.yml` file name.
 
-Use the following toggles to understand the differences and determine when to use `dependencies.yml` or `packages.yml` (or both). Refer to the FAQs for more info.
+Use the following toggles to understand the differences and determine when to use `dependencies.yml` or `packages.yml` (or both). Refer to the [FAQs](#faqs) for more info.
 
 ## How do I create a package?
 
-Creating packages is an advanced use of dbt, but it can be a relatively simple task. The only strict requirement is the presence of a `dbt_project.yml` file.
+Creating packages is an advanced use of dbt, but it can be a relatively simple task. The only strict requirement is the presence of a [ dbt_project.yml file](/reference/dbt_project.yml).
 
 The most common use-cases for packages are:
 
-Note that packages can be private — they don't need to be shared publicly. Private packages can be hosted on your own Git provider (for example, GitHub or GitLab).
+Note that packages can be [private](#private-packages) — they don't need to be shared publicly. Private packages can be hosted on your own Git provider (for example, GitHub or GitLab).
 
-For instructions on creating dbt packages and additional information, refer to our guide Building dbt packages.
+For instructions on creating dbt packages and additional information, refer to our guide [Building dbt packages](/guides/building-packages?step=1).
 
 ## How do I add a package to my project?
 
@@ -75,9 +76,9 @@ packages:
     revision: 0.9.2
   - local: /opt/dbt/redshift
 ```
-The default `packages-install-path` is `dbt_packages`.
+The default [ packages-install-path](/reference/project-configs/packages-install-path) is 
 
-- Run `dbt deps`to install the package(s). Packages get installed in the`dbt_packages`directory – by default this directory is ignored by git, to avoid duplicating the source code for the package.
+`dbt_packages`.- Run `dbt deps`to install the package(s). Packages get installed in the`dbt_packages`directory – by default this directory is ignored by git, to avoid duplicating the source code for the package.
 
 ## How do I specify a package?
 
@@ -85,7 +86,7 @@ You can specify a package using one of the following methods, depending on where
 
 ### Hub packages (recommended)
 
-dbt Labs hosts the Package hub, registry for dbt packages, as a courtesy to the dbt Community, but does not certify or confirm the integrity, operability, effectiveness, or security of any Packages. Please read the dbt Labs Package Disclaimer before installing Hub packages.
+dbt Labs hosts the [Package hub](https://hub.getdbt.com), registry for dbt packages, as a courtesy to the dbt Community, but does not certify or confirm the integrity, operability, effectiveness, or security of any Packages. Please read the [dbt Labs Package Disclaimer](https://hub.getdbt.com/disclaimer/) before installing Hub packages.
 
 You can install available hub packages in the following way:
 
@@ -94,14 +95,14 @@ packages:
   - package: dbt-labs/snowplow
     version: 0.7.3 # version number
 ```
-Hub packages require a version to be specified – you can find the latest release number on dbt Hub. Since Hub packages use semantic versioning, we recommend pinning your package to the latest patch version from a specific minor release, like so:
+Hub packages require a version to be specified – you can find the latest release number on dbt Hub. Since Hub packages use [semantic versioning](https://semver.org/), we recommend pinning your package to the latest patch version from a specific minor release, like so:
 
 ```
 packages:
   - package: dbt-labs/snowplow
     version: [">=0.7.0", "<0.8.0"]
 ```
-`dbt deps` "pins" each package by default. See "Pinning packages" for details.
+`dbt deps` "pins" each package by default. See ["Pinning packages"](#pinning-packages) for details.
 
 Where possible, we recommend installing packages via dbt Hub, since this allows dbt to handle duplicate dependencies. This is helpful in situations such as:
 
@@ -110,7 +111,7 @@ Where possible, we recommend installing packages via dbt Hub, since this allows 
 
 In comparison, other package installation methods are unable to handle the duplicate dbt-utils package.
 
-Advanced users can choose to host an internal version of the package hub based on this repository and setting the environment variable.
+Advanced users can choose to host an internal version of the package hub based on [this repository](https://github.com/dbt-labs/hub.getdbt.com) and setting the  environment variable.
 
 #### Prerelease versions
 
@@ -121,7 +122,7 @@ By default, `dbt deps` will not include prerelease versions when resolving packa
 - Explicitly specifying a prerelease version in your `version`criteria
 - Setting `install_prerelease`to`true`, and providing a compatible version range
 
-For example, both of the following configurations would successfully install `0.4.5-a2` for the `dbt_artifacts` package:
+For example, both of the following configurations would successfully install `0.4.5-a2` for the [ dbt_artifacts package](https://hub.getdbt.com/brooklyn-data/dbt_artifacts/latest/):
 
 ```
 packages:
@@ -156,7 +157,7 @@ packages:
   - git: "https://github.com/dbt-labs/dbt-utils.git"
     revision: 4e28d6da126e2940d17f697de783a717f2503188
 ```
-By default, `dbt deps` "pins" each package. See "Pinning packages" for details.
+By default, `dbt deps` "pins" each package. See ["Pinning packages"](#pinning-packages) for details.
 
 ### Internally hosted tarball URL
 
@@ -173,21 +174,21 @@ Where `name: 'dbt_utils'` specifies the subfolder of `dbt_packages` that's creat
 
 ### Native private packages
 
-Native private packages let you install packages from supported private Git repos using the `private` key, without having to configure a token or write out a full Git URL. This simplifies setup and reduces credential management.
+Native private packages let you install packages from [supported](#prerequisites) private Git repos using the `private` key, without having to configure a [token](#git-token-method) or write out a full Git URL. This simplifies setup and reduces credential management.
 
-- dbt platform: Uses your existing Git integration for authentication.
-- Locally using Fusion or dbt Core v1.12+: Uses your system's SSH configuration. Requires the `provider`key.
+- dbt platform: Uses your existing Git [integration](/docs/platform/git/configure-git)for authentication.
+- Locally using Fusion or dbt Core v1.12+: Uses your system's SSH configuration. Requires the `provider`key
 
 #### Prerequisites
 
-- **dbt platform**: You must have one of the following Git providers configured in the- **Integrations**section of your- **Account settings**:- **GitHub**
-- **Azure DevOps**- Use the `org/project/repo`path with the`ado`provider.
+- **dbt platform**: You must have one of the following Git providers configured in the- **Integrations**section of your- **Account settings**:- [GitHub](/docs/platform/git/connect-github)
+- [Azure DevOps](/docs/platform/git/connect-azure-devops)- Use the `org/project/repo`path with the`ado`provider.
  
 - Use the 
-- **GitLab**- Every GitLab repo with private packages must also be a dbt platform project.
+- [GitLab](/docs/platform/git/connect-gitlab)- Every GitLab repo with private packages must also be a dbt platform project.
  
  
-- **Locally using Fusion or dbt Core v1.12+**: You must have an SSH key configured on your machine for the relevant Git provider and include the- `provider`key in your package configuration.
+- **Locally using Fusion or dbt Core v1.12+**: You must have an SSH key configured on your machine for the relevant Git provider and include the- `provider`key
 
 #### Configuration
 
@@ -220,7 +221,7 @@ packages:
 Add the `provider` key when:
 
 - You are using multiple Git integrations or using the dbt Fusion engine.
-- You are using Fusion locally (with the Fusion CLI or the VS Code extension) (required).
+- You are using Fusion locally (with the [Fusion CLI](/docs/local/install-dbt?version=2)or the[VS Code extension](/docs/local/install-dbt?version=2)) (required).
 - You are using dbt Core v1.12 or later for SSH-based cloning (required).
 
 ```
@@ -236,21 +237,21 @@ dbt Core and Fusion rely on your system's SSH configuration to authenticate and 
 
 ### SSH key method (CLI only)
 
-This method uses the `git:` key with a full SSH URL, which is different from native private packages that use the `private:` key. For most use cases, native private packages is the recommended approach as it simplifies setup.
+This method uses the `git:` key with a full SSH URL, which is different from [native private packages](#native-private-packages) that use the `private:` key. For most use cases, native private packages is the recommended approach as it simplifies setup.
 
 If you're using the Command Line, private packages can be cloned via SSH and an SSH key.
 
-When you use SSH keys to authenticate to your git remote server, you don’t need to supply your username and password each time. Read more about SSH keys, how to generate them, and how to add them to your git provider here: Github and GitLab.
+When you use SSH keys to authenticate to your git remote server, you don’t need to supply your username and password each time. Read more about SSH keys, how to generate them, and how to add them to your git provider here: [Github](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh) and [GitLab](https://docs.gitlab.com/ee/user/ssh.html).
 
 ```
 packages:
   - git: "git@github.com:dbt-labs/dbt-utils.git" # git SSH URL
 ```
-If you're using the dbt platform, the SSH key method will not work, but you can use native private packages or the HTTPS Git Token Method.
+If you're using the dbt platform, the SSH key method will not work, but you can use [native private packages](#native-private-packages) or the [HTTPS Git Token Method](/docs/build/packages#git-token-method).
 
 ### Git token method
 
-Native private packages is the recommended approach for GitHub, GitLab, and Azure DevOps. The git token method is still functional in dbt Core, Fusion, and the dbt platform, but requires provisioning a personal access token. It remains the supported path for dbt Core users who need HTTPS-based cloning.
+[Native private packages](#native-private-packages) is the recommended approach for GitHub, GitLab, and Azure DevOps. The git token method is still functional in dbt Core, Fusion, and the dbt platform, but requires provisioning a personal access token. It remains the supported path for dbt Core users who need HTTPS-based cloning.
 
 This method allows the user to clone via HTTPS by passing in a git token via an environment variable. Be careful of the expiration date of any token you use, as an expired token could cause a scheduled run to fail. Additionally, user tokens can create a challenge if the user ever loses access to a specific repo.
 
@@ -268,7 +269,7 @@ packages:
    # use this format when accessing your repository via a fine-grained personal access token (username sometimes required)
   - git: "https://GITHUB_USERNAME:{{env_var('DBT_ENV_SECRET_GIT_CREDENTIAL')}}@github.com/dbt-labs/awesome_repo.git" # git HTTPS URL
 ```
-Read more about creating a GitHub Personal Access token here. You can also use a GitHub App installation token.
+Read more about creating a GitHub Personal Access token [here](https://docs.github.com/en/enterprise-server@3.1/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token). You can also use a GitHub App installation [token](https://docs.github.com/en/rest/reference/apps#create-an-installation-access-token-for-an-app).
 
 In GitLab:
 
@@ -276,7 +277,7 @@ In GitLab:
 packages:
   - git: "https://{{env_var('DBT_USER_NAME')}}:{{env_var('DBT_ENV_SECRET_DEPLOY_TOKEN')}}@gitlab.example.com/dbt-labs/awesome_project.git" # git HTTPS URL
 ```
-Read more about creating a GitLab Deploy Token here and how to properly construct your HTTPS URL here. Deploy tokens can be managed by Maintainers only.
+Read more about creating a GitLab Deploy Token [here](https://docs.gitlab.com/ee/user/project/deploy_tokens/#creating-a-deploy-token) and how to properly construct your HTTPS URL [here](https://docs.gitlab.com/ee/user/project/deploy_tokens/#git-clone-a-repository). Deploy tokens can be managed by Maintainers only.
 
 In Azure DevOps:
 
@@ -284,7 +285,7 @@ In Azure DevOps:
 packages:
   - git: "https://{{env_var('DBT_ENV_SECRET_PERSONAL_ACCESS_TOKEN')}}@dev.azure.com/dbt-labs/awesome_project/_git/awesome_repo" # git HTTPS URL
 ```
-Read more about creating a Personal Access Token here.
+Read more about creating a Personal Access Token [here](https://docs.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=azure-devops&tabs=preview-page#create-a-pat).
 
 In Bitbucket:
 
@@ -292,11 +293,11 @@ In Bitbucket:
 packages:
   - git: "https://{{env_var('DBT_USER_NAME')}}:{{env_var('DBT_ENV_SECRET_PERSONAL_ACCESS_TOKEN')}}@bitbucketserver.com/scm/awesome_project/awesome_repo.git" # for Bitbucket Server
 ```
-Read more about creating a Personal Access Token here.
+Read more about creating a Personal Access Token [here](https://confluence.atlassian.com/bitbucketserver/personal-access-tokens-939515499.html).
 
 ## Configure subdirectory for packaged projects
 
-In general, dbt expects `dbt_project.yml` to be located as a top-level file in a package. If the packaged project is instead nested in a subdirectory—perhaps within a much larger mono repo—you can optionally specify the folder path as `subdirectory`. dbt will attempt a sparse checkout of just the files located within that subdirectory. Note that you must be using a recent version of `git` (`>=2.26.0`).
+In general, dbt expects `dbt_project.yml` to be located as a top-level file in a package. If the packaged project is instead nested in a subdirectory—perhaps within a much larger mono repo—you can optionally specify the folder path as `subdirectory`. dbt will attempt a [sparse checkout](https://git-scm.com/docs/git-sparse-checkout) of just the files located within that subdirectory. Note that you must be using a recent version of `git` (`>=2.26.0`).
 
 ```
 packages:
@@ -324,21 +325,21 @@ packages:
 There are a few specific use cases where we recommend using a "local" package:
 
 - **Monorepo**— When you have multiple projects, each nested in a subdirectory, within a monorepo. "Local" packages allow you to combine projects for coordinated development and deployment.
-- **Testing changes**— To test changes in one project or package within the context of a downstream project or package that uses it. By temporarily switching the installation to a "local" package, you can make changes to the former and immediately test them in the latter for quicker iteration. This is similar to editable installs in Python.
-- **Nested project**— When you have a nested project that defines fixtures and tests for a project of utility macros, like the integration tests within the- `dbt-utils`package.
+- **Testing changes**— To test changes in one project or package within the context of a downstream project or package that uses it. By temporarily switching the installation to a "local" package, you can make changes to the former and immediately test them in the latter for quicker iteration. This is similar to- [editable installs](https://pip.pypa.io/en/stable/topics/local-project-installs/)in Python.
+- **Nested project**— When you have a nested project that defines fixtures and tests for a project of utility macros, like- [the integration tests within the](https://github.com/dbt-labs/dbt-utils/tree/main/integration_tests).- `dbt-utils`package
 
 ## What packages are available?
 
-To see the library of published dbt packages, check out the dbt package hub!
+To see the library of published dbt packages, check out the [dbt package hub](https://hub.getdbt.com)!
 
 ## Fusion package compatibility
 
-To determine if a package is compatible with the dbt Fusion engine, visit the dbt package hub and look for the Fusion-compatible badge, or review the package's `require-dbt-version` configuration.
+To determine if a package is compatible with the dbt Fusion engine, visit the [dbt package hub](https://hub.getdbt.com/) and look for the Fusion-compatible badge, or review the package's [ require-dbt-version configuration](/reference/project-configs/require-dbt-version#pin-to-a-range).
 
 - 
-Packages with a `require-dbt-version`that equals or contains`2.0.0`are compatible with Fusion. For example,`require-dbt-version: ">=1.10.0,<3.0.0"`.Even if a package doesn't reflect compatibility in the package hub, it may still work with Fusion. Work with package maintainers to track updates, and thoroughly test packages that aren't clearly compatible before deploying. 
+Packages with a `require-dbt-version`that equals or contains`2.0.0`are compatible with Fusion. For example,`require-dbt-version: ">=1.10.0,<3.0.0"`.Even if a package doesn't reflect compatibility in the package hub, it may still work with Fusion. Work with package maintainers to track updates, and [thoroughly test packages](https://docs.getdbt.com/guides/fusion-package-compat?step=5)that aren't clearly compatible before deploying.
 - 
-Package maintainers who would like to make their package compatible with Fusion can refer to the Fusion package upgrade guide for instructions. 
+Package maintainers who would like to make their package compatible with Fusion can refer to the [Fusion package upgrade guide](/guides/fusion-package-compat)for instructions.
 
 Fivetran package considerations:
 
@@ -349,9 +350,9 @@ Fivetran package considerations:
 
 `dbt-autofix` logsFusion warnings and `dbt-autofix` logs may show different messages about package compatibility.
 
-If you use `dbt-autofix` while upgrading to Fusion in the Studio IDE or dbt VS Code extension, you may see different messages about package compatibility between `dbt-autofix` and Fusion warnings.
+If you use [ dbt-autofix](https://github.com/dbt-labs/dbt-autofix) while upgrading to Fusion in the Studio IDE or dbt VS Code extension, you may see different messages about package compatibility between 
 
-Here's why:
+`dbt-autofix` and Fusion warnings.Here's why:
 
 - Fusion warnings are emitted based on a package's `require-dbt-version`and whether`require-dbt-version`contains`2.0.0`.
 - Some packages are already Fusion-compatible even though package maintainers haven't yet updated `require-dbt-version`.
@@ -370,7 +371,7 @@ dbt1065: Package 'dbt_utils' requires dbt version [>=1.30,<2.0.0], but current v
 
 ### Updating a package
 
-When you update a version or revision in your `packages.yml` file, it isn't automatically updated in your dbt project. You should run `dbt deps` to update the package. You may also need to run a full refresh of the models in this package.
+When you update a version or revision in your `packages.yml` file, it isn't automatically updated in your dbt project. You should run `dbt deps` to update the package. You may also need to run a [full refresh](/reference/commands/run) of the models in this package.
 
 ### Uninstalling a package
 
@@ -381,9 +382,11 @@ When you remove a package from your `packages.yml` file, it isn't automatically 
 
 ### Pinning packages
 
-Running `dbt deps` "pins" each package by creating or updating the `package-lock.yml` file in the *project_root* where `packages.yml` is recorded.
+Running [ dbt deps](/reference/commands/deps) "pins" each package by creating or updating the 
 
-- The `package-lock.yml`file contains a record of all packages installed.
+`package-lock.yml` file in the *project_root*where
+
+`packages.yml` is recorded.- The `package-lock.yml`file contains a record of all packages installed.
 - If subsequent `dbt deps`runs contain no changes to`dependencies.yml`or`packages.yml`, dbt-core installs from`package-lock.yml`.
 
 For example, if you use a branch name, the `package-lock.yml` file pins to the head commit. If you use a version range, it pins to the latest release. In either case, subsequent commits or versions will **not** be installed. To get new commits or versions, run `dbt deps --upgrade` or add `package-lock.yml` to your .gitignore file.
@@ -449,7 +452,7 @@ If you encounter errors while working with dbt packages, see the following FAQs:
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

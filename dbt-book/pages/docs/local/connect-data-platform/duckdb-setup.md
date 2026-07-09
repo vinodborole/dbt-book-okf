@@ -3,18 +3,20 @@ type: Web Page
 title: DuckDB setup | dbt Developer Hub
 description: Read this guide to learn about the DuckDB warehouse setup in dbt.
 resource: https://docs.getdbt.com/docs/local/connect-data-platform/duckdb-setup
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 ## Connecting to DuckDB
 
-DuckDB is an embedded database, similar to SQLite, but designed for OLAP-style analytics instead of OLTP. There are several ways to connect dbt to DuckDB depending on where you want your data to live. Configure your `profiles.yml` using the examples in the following sections:
+[DuckDB](https://duckdb.org) is an embedded database, similar to SQLite, but designed for OLAP-style analytics instead of OLTP. There are several ways to connect dbt to DuckDB depending on where you want your data to live. Configure your `profiles.yml` using the examples in the following sections:
 
 Refer to the following table for the fields to use in your `profiles.yml`. `type: duckdb` is *always* required. Use `path` for local files or MotherDuck connection strings, and use `:memory:` or omit `path` for an in-memory database.
 
 | Loading table... | 
 
-If you're using Fusion, loading extensions requires you to install the DuckDB driver with `dbc`. Refer to DuckDB driver and extensions for details.
+If you're using Fusion, loading extensions requires you to install the DuckDB driver with [ dbc](https://docs.columnar.tech/dbc/#__tabbed_2_4). Refer to 
+
+[DuckDB driver and extensions](#driver-and-extensions)for details.
 
 ### In-memory
 
@@ -45,7 +47,7 @@ You can use a relative path (resolved relative to your `profiles.yml` file) or a
 
 ### MotherDuck
 
-In `dbt-duckdb 1.5.2` and later, you can connect to a DuckDB instance running on MotherDuck by setting `path` to an `md:` connection string:
+In `dbt-duckdb 1.5.2` and later, you can connect to a DuckDB instance running on [MotherDuck](https://motherduck.com) by setting `path` to an `md:` connection string:
 
 ```
 your_profile_name:
@@ -56,11 +58,11 @@ your_profile_name:
       path: "md:my_db?motherduck_token={{ env_var('MOTHERDUCK_TOKEN') }}"
       threads: 4
 ```
-MotherDuck databases generally work the same way as local DuckDB databases, with a few differences described in MotherDuck's documentation. MotherDuck preloads common DuckDB extensions but does not support loading custom extensions or user-defined functions.
+MotherDuck databases generally work the same way as local DuckDB databases, with a few differences described in [MotherDuck's documentation](https://motherduck.com/docs/architecture-and-capabilities#considerations-and-limitations). MotherDuck preloads common DuckDB extensions but does not support loading custom extensions or user-defined functions.
 
 ### Attaching additional databases
 
-DuckDB supports attaching additional databases so you can read and write from multiple databases. Configure additional databases using the `attach` argument in your profile:
+DuckDB supports [attaching additional databases](https://duckdb.org/docs/sql/statements/attach.html) so you can read and write from multiple databases. Configure additional databases using the `attach` argument in your profile:
 
 ```
 default:
@@ -80,13 +82,13 @@ default:
           type: postgres
   target: dev
 ```
-You can refer to attached databases by the basename of the file (without its suffix) or by an `alias` you specify. The `type` argument supports `duckdb`, `sqlite`, and `postgres`. You can also pass arbitrary options using the `options` dictionary — refer to Arbitrary ATTACH options for details.
+You can refer to attached databases by the basename of the file (without its suffix) or by an `alias` you specify. The `type` argument supports `duckdb`, `sqlite`, and `postgres`. You can also pass arbitrary options using the `options` dictionary — refer to [Arbitrary ATTACH options](/reference/resource-configs/duckdb-configs#arbitrary-attach-options) for details.
 
-For DuckLake, use `ducklake:` for local databases. For MotherDuck-managed DuckLake, use `md:` with `is_ducklake: true`. Refer to the DuckLake configuration section for details.
+For DuckLake, use `ducklake:` for local databases. For MotherDuck-managed DuckLake, use `md:` with `is_ducklake: true`. Refer to the [DuckLake configuration](/reference/resource-configs/duckdb-configs#ducklake) section for details.
 
 ## Extensions
 
-You can load any supported DuckDB extensions by listing them in the `extensions` field in your profile. You can also set any additional DuckDB configuration options in the `settings` field.
+You can load any supported [DuckDB extensions](https://duckdb.org/docs/extensions/overview) by listing them in the `extensions` field in your profile. You can also set any additional [DuckDB configuration options](https://duckdb.org/docs/sql/configuration) in the `settings` field.
 
 ```
 your_profile_name:
@@ -114,17 +116,19 @@ extensions:
   - name: uc_catalog
     repo: core_nightly
 ```
-For configuring cloud storage access using DuckDB's Secrets Manager or fsspec filesystems, refer to the DuckDB configurations page.
+For configuring cloud storage access using DuckDB's Secrets Manager or fsspec filesystems, refer to the [DuckDB configurations](/reference/resource-configs/duckdb-configs) page.
 
 ## More information
 
-Find DuckDB-specific configuration information in the DuckDB adapter reference guide.
+Find DuckDB-specific configuration information in the [DuckDB adapter reference guide](/reference/resource-configs/duckdb-configs).
 
-For adapter source code, refer to the `dbt-duckdb` repository. For adapter release notes, refer to the `dbt-duckdb` releases page.
+For adapter source code, refer to the [ dbt-duckdb repository](https://github.com/duckdb/dbt-duckdb). For adapter release notes, refer to the 
 
-## Was this page helpful?
+[.](https://github.com/duckdb/dbt-duckdb/releases)
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+`dbt-duckdb` releases page## Was this page helpful?
+
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

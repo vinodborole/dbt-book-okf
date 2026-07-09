@@ -4,7 +4,7 @@ title: Job notifications | dbt Developer Hub
 description: Set up notifications in dbt to receive email or Slack alerts about job
   run status.
 resource: https://docs.getdbt.com/docs/deploy/job-notifications
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # Job notifications
@@ -12,7 +12,7 @@ timestamp: '2026-07-07T12:26:22.375929+00:00'
 Set up notifications in dbt platform to receive alerts about the outcome of a job run. You can choose to be notified by one or more of the following job run outcomes:
 
 - **Succeeds**option — A job run completed successfully with no warnings or errors.
-- **Warns**option — A job run encountered warnings from data tests or source freshness checks.- This notification is triggered by warning-level log lines from those steps, not the job's overall run status. A job that shows "success" in the user interface can still trigger a warn notification if test or freshness steps logged warnings.
+- **Warns**option — A job run encountered warnings from- [data tests](/docs/build/data-tests)or- [source freshness](/docs/deploy/source-freshness)checks.- This notification is triggered by warning-level log lines from those steps, not the job's overall run status. A job that shows "success" in the user interface can still trigger a warn notification if test or freshness steps logged warnings.
  
 - **Fails**option — A job run failed to complete.
 - **Is canceled**option — A job run is canceled.
@@ -29,13 +29,13 @@ You can receive email alerts about jobs by configuring the dbt email notificatio
 
 ### Prerequisites
 
-- You must be a *developer user*,*account admin*, or have the**Notification Manager**permission set to configure email notifications in dbt. For more details, refer to Users and licenses.- As a developer user, you can set up email notifications for yourself.
+- You must be a *developer user*,*account admin*, or have the**Notification Manager**[permission set](/docs/platform/manage-access/enterprise-permissions)to configure email notifications in dbt. For more details, refer to[Users and licenses](/docs/platform/manage-access/seats-and-users).- As a developer user, you can set up email notifications for yourself.
  
 
 Once an account admin links the Slack app, licensed users can configure job notifications if they have one of the following:
 
-- The **Account Admin**,**Owner**, or**Member**default group
-- The **Notification Manager**permission set (Enterprise). This permission manages notifications across all projects without full Account Admin access
+- The **Account Admin**,**Owner**, or**Member**default[group](/docs/platform/manage-access/about-user-access#groups)
+- The **Notification Manager**
 
 ### Configure email notifications
 
@@ -48,7 +48,7 @@ The list includes **Internal Users**with access to the account and**External Ema
 - To add an external email address, click the **Notification email**dropdown
 - Click **Add external email**.
 - Enter the email address, and click Add user.
-After adding an external email, it becomes available for selection in the **Notification email**dropdown list. External emails can be addresses that are outside of your dbt account and also for third-party integrations like channels in Microsoft Teams and PagerDuty email integration.noteExternal emails and their notification settings persist until edited or removed even if you remove the admin who added them from the account. 
+After adding an external email, it becomes available for selection in the **Notification email**dropdown list. External emails can be addresses that are outside of your dbt account and also for third-party integrations like[channels in Microsoft Teams](https://support.microsoft.com/en-us/office/tip-send-email-to-a-channel-2c17dbae-acdf-4209-a761-b463bdaaa4ca)and[PagerDuty email integration](https://support.pagerduty.com/docs/email-integration-guide).noteExternal emails and their notification settings persist until edited or removed even if you remove the admin who added them from the account. 
  
 - Under Job notifications, click the 
 - 
@@ -65,9 +65,9 @@ When you're done with the settings, click **Save**.As an account admin, you can 
 
 ### Send job notifications to a Microsoft Teams channel (email)
 
-You can send dbt job notification emails directly to a Microsoft Teams channel by using the channel’s email address.
+You can send dbt job [notification emails](#configure-email-notifications) directly to a Microsoft Teams channel by using the channel’s email address.
 
-- In Microsoft Teams, get the email address for the channel you want to send notifications to. See Send an email to a channel.
+- In Microsoft Teams, get the email address for the channel you want to send notifications to. See [Send an email to a channel](https://support.microsoft.com/en-us/office/tip-send-email-to-a-channel-2c17dbae-acdf-4209-a761-b463bdaaa4ca).
 - In dbt platform, click on your profile in the left sidebar and then click **Notification settings**.
 - Under **Job notifications**, click the**Notification email**dropdown.
 - To add an external email address, click **Add external email**at the bottom of the dropdown.
@@ -80,23 +80,23 @@ You can send dbt job notification emails directly to a Microsoft Teams channel b
 
 You can receive Slack alerts about jobs by setting up the Slack integration and then configuring the dbt Slack notification settings. dbt integrates with Slack via OAuth to ensure secure authentication.
 
-This is the current Slack integration available for all users and set at the user level, not to be confused with the Slack notifications at the account level feature.
+This is the current Slack integration available for all users and set at the user level, not to be confused with the [Slack notifications at the account level](#slack-notifications-account) feature.
 
-Virtual Private Cloud (VPC) admins must contact support to complete the Slack integration.
+Virtual Private Cloud (VPC) admins must [contact support](mailto:support@getdbt.com) to complete the Slack integration.
 
-If there has been a change in user roles or Slack permissions where you no longer have access to edit a configured Slack channel, please contact support for assistance.
+If there has been a change in user roles or Slack permissions where you no longer have access to edit a configured Slack channel, please [contact support](mailto:support@getdbt.com) for assistance.
 
 ### Prerequisites
 
 - You have a Slack workspace that you want to receive job notifications from.
 - You must be a Slack Workspace Owner.
-- You must be an account admin to configure Slack notifications in dbt. For more details, refer to Users and licenses.
+- You must be an account admin to configure Slack notifications in dbt. For more details, refer to [Users and licenses](/docs/platform/manage-access/seats-and-users).
 - The integration only supports *public*channels in the Slack workspace.
 
 Once an account admin links the Slack app, licensed users can configure job notifications if they have one of the following:
 
-- The **Account Admin**,**Owner**, or**Member**default group
-- The **Notification Manager**permission set (Enterprise). This permission manages notifications across all projects without full Account Admin access
+- The **Account Admin**,**Owner**, or**Member**default[group](/docs/platform/manage-access/about-user-access#groups)
+- The **Notification Manager**
 
 ### Set up the Slack integration
 
@@ -145,20 +145,20 @@ A single dbt platform account can integrate with one Slack workspace.
 
 - You have a Slack workspace that you want to receive job notifications from.
 - A dbt platform account admin must link the Slack app at the account level.
-- Install the official dbt platform Slack app using the steps outlined in the next section.
+- Install the official dbt platform Slack app using the [steps outlined in the next section](#set-up-the-slack-integration-1).
 - To install the Slack app to a workspace, your Slack org must permit app installations. In some orgs this requires a Slack admin approval.
 - The integration only supports *public*channels in the Slack workspace.
 
 Once an account admin links the Slack app, licensed users can configure job notifications if they have one of the following:
 
-- The **Account Admin**,**Owner**, or**Member**default group
-- The **Notification Manager**permission set (Enterprise). This permission manages notifications across all projects without full Account Admin access
+- The **Account Admin**,**Owner**, or**Member**default[group](/docs/platform/manage-access/about-user-access#groups)
+- The **Notification Manager**
 
-IT licenses can receive job notifications but can't configure them. Only **Account Admins** can connect or disconnect the Slack workspace.
+IT licenses can receive job notifications but can't [configure them](/docs/platform/manage-access/seats-and-users?version=1.12). Only **Account Admins** can connect or disconnect the Slack workspace.
 
 ### Set up the Slack integration
 
-The account-level Slack integration uses the official dbt platform Slack app, which is separate from the user-linked Slack integration.
+The account-level Slack integration uses the official dbt platform Slack app, which is separate from the [user-linked Slack integration](#slack-notifications).
 
 To use Slack notifications, you must unlink the old Slack app and then connect the new official app:
 
@@ -229,7 +229,7 @@ When migration succeeds, dbt hides the banner and refreshes your Slack notificat
 
 ### Disable the Slack integration
 
-In this step, you'll disable the Slack integration and remove the account-level Slack credentials. You can always re-enable the integration by following the Set up the Slack integration steps.
+In this step, you'll disable the Slack integration and remove the account-level Slack credentials. You can always re-enable the integration by following the [Set up the Slack integration](#set-up-the-slack-integration-1) steps.
 
 - Select **Account settings**and on the**Integrations**page, scroll to the**OAuth**section.
 - Click the **X**icon (on the far right of the Slack integration) and click**Unlink**.- This removes the account-level Slack credentials. All Slack notifications that rely on the account-level integration will stop sending.
@@ -252,16 +252,16 @@ Before you begin:
 
 Once an account admin links the Microsoft Teams app, licensed users can configure job notifications if they have one of the following:
 
-- The **Account Admin**,**Owner**, or**Member**default group
-- The **Notification Manager**permission set (Enterprise). This permission manages notifications across all projects without full Account Admin access
+- The **Account Admin**,**Owner**, or**Member**default[group](/docs/platform/manage-access/about-user-access#groups)
+- The **Notification Manager**
 
 ### Set up Microsoft Teams
 
 To enable Microsoft Teams job notifications, complete the following sections:
 
-- Link dbt platform account to Teams — A user-level connection that links an individual dbt platform account (or a dedicated service account) to a Microsoft Teams user profile within your tenant.
-- Configure Teams notifications — Configures which Teams channels receive job notifications.
-- Disable the Teams integration (optional) — Remove or reset the connection between dbt platform and Microsoft Teams.
+- [Link dbt platform account to Teams](#link-dbt-platform-account-to-teams)— A user-level connection that links an individual dbt platform account (or a dedicated service account) to a Microsoft Teams user profile within your tenant.
+- [Configure Teams notifications](#configure-teams-notifications)— Configures which Teams channels receive job notifications.
+- [Disable the Teams integration](#disable-the-teams-integration)(optional) — Remove or reset the connection between dbt platform and Microsoft Teams.
 
 ### Link dbt platform account to Teams
 
@@ -319,11 +319,11 @@ Disabling and unlinking the Teams integration in the dbt platform removes it for
 - On the far right of the **Teams**integration, click the**X**icon.
 - Confirm the unlinking by selecting **Unlink**.
 
-The Teams integration has been disabled. You can always re-enable the integration by following the Set up Microsoft Teams steps.
+The Teams integration has been disabled. You can always re-enable the integration by following the [Set up Microsoft Teams](#set-up-microsoft-teams) steps.
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 

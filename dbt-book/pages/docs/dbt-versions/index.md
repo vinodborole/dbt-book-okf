@@ -10,4 +10,3 @@
 - [dbt platform compatible track - changelog | dbt Developer Hub](/pages/docs/dbt-versions/compatible-track-changelog.md)
 - [dbt release notes | dbt Developer Hub](/pages/docs/dbt-versions/dbt-cloud-release-notes.md)
 - [Release tracks in dbt platform | dbt Developer Hub](/pages/docs/dbt-versions/dbt-release-tracks-q-92ffbeeb.md)
-- [Release tracks in dbt platform | dbt Developer Hub](/pages/docs/dbt-versions/dbt-release-tracks.md)

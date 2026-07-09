@@ -3,23 +3,23 @@ type: Web Page
 title: User-defined functions | dbt Developer Hub
 description: Learn how to add user-defined functions (UDFs) to your dbt projects.
 resource: https://docs.getdbt.com/docs/build/udfs
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-07-09T12:17:13.936187+00:00'
 ---
 
 # User-defined functions
 
-User-defined functions (UDFs) enable you to define and register custom functions in your warehouse. Like macros, UDFs promote code reuse, but they are objects in the warehouse so you can reuse the same logic in tools outside dbt, such as BI tools, data science notebooks, and more.
+User-defined functions (UDFs) enable you to define and register custom functions in your warehouse. Like [macros](/docs/build/jinja-macros), UDFs promote code reuse, but they are objects in the warehouse so you can reuse the same logic in tools outside dbt, such as BI tools, data science notebooks, and more.
 
 UDFs are particularly valuable for sharing logic across multiple tools, standardizing complex business calculations, improving performance for compute-intensive operations (since they're compiled and optimized by your warehouse's query engine), and version controlling custom logic within your dbt project.
 
-dbt creates, updates, and renames UDFs as part of DAG execution. The UDF is built in the warehouse before the model that references it. Refer to listing and building UDFs for more info on how to build UDFs in your project.
+dbt creates, updates, and renames UDFs as part of DAG execution. The UDF is built in the warehouse before the model that references it. Refer to [listing and building UDFs](/docs/build/udfs#listing-and-building-udfs) for more info on how to build UDFs in your project.
 
-Refer to Function properties or Function configurations for more information on the configs/properties for UDFs.
+Refer to [Function properties](/reference/function-properties) or [Function configurations](/reference/function-configs) for more information on the configs/properties for UDFs.
 
 ## Prerequisites
 
 - 
-Make sure you're using dbt platform's **Fusion Stable**or**Latest**release track or dbt Core v1.11.
+Make sure you're using dbt platform's **Fusion Stable**or**Latest**[release track](/docs/dbt-versions/dbt-release-tracks)or dbt Core v1.11.
 - 
 Use one of the following adapters: - dbt Core
 - dbt Fusion engine
@@ -38,7 +38,7 @@ JavaScript UDFs are supported in dbt Core v1.12+ (beta) on Snowflake and BigQuer
 
 Additional languages (for example, Java, Scala) aren't currently supported for UDFs.
 
-See the Limitations section below for the full list of currently supported UDF capabilities.
+See the [Limitations](#limitations) section below for the full list of currently supported UDF capabilities.
 
 ## Defining UDFs in dbt
 
@@ -73,9 +73,9 @@ Specify the function name and define the config, properties, return type, and op
  description: The string that I want to check if it's representing a positive integer (like "10")
  default_value: "'1'" # optional, available in Snowflake and Postgres
  returns: # required
- data_type: integer # requiredThe following configs are required when defining a Python UDF: - `runtime_version`— Specify the Python version to run. Supported values are:
-- `entry_point`— Specify the Python function to be called.
- You can specify public third-party PyPI packages for your Python UDF with the optional `packages`config. List package names, such as`numpy`and`pandas`, and optionally pin versions, such as`pandas==1.5.0`. The warehouse installs these packages when it creates the UDF, so your UDF can use functionality from external Python libraries. On Snowflake, some packages are installed from the Anaconda repository, and you may need to accept Anaconda's Terms of Service before you can use them.Beta featureThe `packages`config is a beta feature in dbt Core v1.12.The following example shows a Python UDF with the required configs ( `runtime_version`,`entry_point`), the optional`packages`config, and other common configs:functions/is_positive_int.yml`functions:`
+ data_type: integer # requiredThe following configs are required when defining a Python UDF: - `runtime_version`
+- `entry_point`
+ You can specify public third-party PyPI packages for your Python UDF with the optional `packages`config. List package names, such as`numpy`and`pandas`, and optionally pin versions, such as`pandas==1.5.0`. The warehouse installs these packages when it creates the UDF, so your UDF can use functionality from external Python libraries. On Snowflake, some packages are installed from the Anaconda repository, and you may need to[accept Anaconda's Terms of Service](https://docs.snowflake.com/en/developer-guide/udf/python/udf-python-packages#using-third-party-packages-from-anaconda)before you can use them.Beta featureThe `packages`config is a beta feature in dbt Core v1.12.The following example shows a Python UDF with the required configs ( `runtime_version`,`entry_point`), the optional`packages`config, and other common configs:functions/is_positive_int.yml`functions:`
  - name: is_positive_int # required
  description: My UDF that returns 1 if a string represents a naked positive integer (like "10", "+8" is not allowed). # optional
  config:
@@ -93,7 +93,7 @@ Specify the function name and define the config, properties, return type, and op
  description: The string that I want to check if it's representing a positive integer (like "10")
  default_value: "'1'" # optional, available in Snowflake and Postgres
  returns: # required
- data_type: integer # requiredYou can optionally set `snowflake.quote_args`to control whether argument names are quoted when creating a JavaScript UDF on Snowflake.functions/is_positive_int.yml`functions:`
+ data_type: integer # requiredYou can optionally set `snowflake.quote_args`functions/is_positive_int.yml`functions:`
  - name: is_positive_int # required
  description: My UDF that returns 1 if a string represents a naked positive integer (like "10", "+8" is not allowed). # optional
  config:
@@ -104,7 +104,7 @@ Specify the function name and define the config, properties, return type, and op
  data_type: string # required if arguments is specified
  description: The string to check # optional
  returns: # required
- data_type: integer # requiredvolatility warehouse-specific`volatility`is accepted in dbt for SQL, Python, and JavaScript UDFs, but the handling of it is warehouse-specific. For SQL and Python UDFs on BigQuery,`volatility`is ignored and dbt displays a warning. For JavaScript UDFs on BigQuery,`deterministic`and`non-deterministic`are applied when creating the UDF;`stable`is not supported. In Snowflake, all supported volatility values are applied when creating the UDF. Refer to volatility for more information.
+ data_type: integer # requiredvolatility warehouse-specific`volatility`is accepted in dbt for SQL, Python, and JavaScript UDFs, but the handling of it is warehouse-specific. For SQL and Python UDFs on BigQuery,`volatility`is ignored and dbt displays a warning. For JavaScript UDFs on BigQuery,`deterministic`and`non-deterministic`are applied when creating the UDF;`stable`is not supported. In Snowflake, all supported volatility values are applied when creating the UDF. Refer to[volatility](/reference/resource-configs/volatility)for more information.
 - 
 Run one of the following `dbt build`commands to build your UDFs and create them in the warehouse:Build all UDFs: `dbt build --select "resource_type:function"`Or build a specific UDF: `dbt build --select is_positive_int`When you run `dbt build`, the property file (`functions/is_positive_int.yml`) and the corresponding SQL, Python, or JavaScript file work together to generate the`CREATE FUNCTION`statement.The rendered `CREATE FUNCTION`statement depends on which adapter you're using. For example:- SQL
 - Python
@@ -179,7 +179,7 @@ Run one of the following `dbt build`commands to build your UDFs and create them 
 Reference the UDF in a model using the `{{ function(...) }}`macro. For example:models/my_model.sql`select`
  maybe_positive_int_column,
  {{ function('is_positive_int') }}(maybe_positive_int_column) as is_positive_int
- from {{ ref('a_model_i_like') }}When using `--defer`,`function()`resolves to the existing UDF in the deferred environment (for example, production) if the function is not selected or not yet built in your target environment. This requires a state manifest specified using`--state`or an equivalent environment variable (such as`DBT_ENGINE_STATE`), which dbt uses to determine where to defer. This allows models that depend on UDFs to run successfully in continuous integration and development workflows. For more information, refer to Configure state selection.
+ from {{ ref('a_model_i_like') }}When using `--defer``function()`resolves to the existing UDF in the deferred environment (for example, production) if the function is not selected or not yet built in your target environment. This requires a state manifest specified using`--state`or an equivalent environment variable (such as`DBT_ENGINE_STATE`), which dbt uses to determine where to defer. This allows models that depend on UDFs to run successfully in[continuous integration](/docs/deploy/continuous-integration)and development workflows. For more information, refer to[Configure state selection](/reference/node-selection/configure-state).
 - 
 Run `dbt compile`to see how the UDF is referenced. In the following example, the`{{ function('is_positive_int') }}`is replaced by the UDF name`udf_db.udf_schema.is_positive_int`.models/my_model.sql`select`
  maybe_positive_int_column,
@@ -192,13 +192,13 @@ After defining a UDF, your changes are applied to the UDF in the warehouse the n
 - Its configurations
 - Its properties defined in the `.yml`file (such as`arguments`or`returns`)
 
-dbt detects all of these changes when using `state:modified`.
+dbt detects all of these changes when using [ state:modified](/reference/node-selection/methods#state).
 
 ### Defining overloaded UDFs
 
-Use the `overloads` property (available in dbt Core v1.12+) to define multiple argument signatures for the same function. This lets you call the same function name with different input types, without creating separate UDFs for each variant. `overloads` is supported for SQL UDFs in Snowflake and Postgres, and Python and JavaScript UDFs in Snowflake.
+Use the [ overloads](/reference/resource-properties/overloads) property (available in dbt Core v1.12+) to define multiple argument signatures for the same function. This lets you call the same function name with different input types, without creating separate UDFs for each variant. 
 
-To define overloaded UDFs:
+`overloads` is supported for SQL UDFs in Snowflake and Postgres, and Python and JavaScript UDFs in Snowflake.To define overloaded UDFs:
 
 - 
 Add an `overloads`list to the function definition in your properties YAML file. Each entry uses`defined_in`to reference a separate file, with optional`arguments`and`returns`:functions/is_positive_int.yml`functions:`
@@ -222,16 +222,16 @@ Create a separate file for each overload body. For example, the body for the roo
 
 All overloads are grouped into one DAG node (the root function), so they're built and selected together. On retry, dbt skips overloads that succeeded and reruns only those that failed. When dbt builds the function, it renders a separate `CREATE FUNCTION` statement for each overload using the same function name but different argument types.
 
-For more information, refer to `overloads`.
+For more information, refer to [ overloads](/reference/resource-properties/overloads).
 
 ## Using UDFs in unit tests
 
-You can use unit tests to validate models that reference UDFs. Before running unit tests, make sure the function exists in your warehouse. To ensure that the function exists for a unit test, run:
+You can use [unit tests](/docs/build/unit-tests) to validate models that reference UDFs. Before running unit tests, make sure the function exists in your warehouse. To ensure that the function exists for a unit test, run:
 
 ```
 dbt build --select "+my_model_to_test" --empty
 ```
-Following the example in Defining UDFs in dbt, here's an example of a unit test that validates a model that calls a UDF:
+Following the example in [Defining UDFs in dbt](#defining-udfs-in-dbt), here's an example of a unit test that validates a model that calls a UDF:
 
 ```
 unit_tests:
@@ -254,25 +254,25 @@ unit_tests:
 ```
 ## Listing and building UDFs
 
-Use the `list` command to list UDFs in your project: `dbt list --select "resource_type:function"` or `dbt list --resource-type function`.
+Use the [ list command](/reference/commands/list#listing-functions) to list UDFs in your project: 
 
-Use the `build` command to select UDFs when building a project: `dbt build --select "resource_type:function"`.
+`dbt list --select "resource_type:function"` or `dbt list --resource-type function`.Use the [ build command](/reference/commands/build#functions) to select UDFs when building a project: 
 
-For more information about selecting UDFs, see the examples in Node selector methods.
+`dbt build --select "resource_type:function"`.For more information about selecting UDFs, see the examples in [Node selector methods](/reference/node-selection/methods#file).
 
 ## Limitations
 
 - UDFs in other languages (for example, Java or Scala) are not yet supported.
 - JavaScript UDFs are supported on Snowflake and BigQuery only. Using JavaScript UDFs on an unsupported adapter raises a parsing error.
 - Python UDFs are supported in Snowflake and BigQuery only (when using dbt Core or Fusion). Other warehouses aren't yet supported for Python UDFs.
-- Only scalar and aggregate functions are currently supported. For more information, see Supported function types.
+- Only scalar and aggregate functions are currently supported. For more information, see [Supported function types](/reference/resource-configs/type#supported-function-types).
 - The `overloads`property is supported for SQL UDFs in Snowflake and Postgres, and Python and JavaScript UDFs in Snowflake.
 
 ## Related FAQs
 
 ## Was this page helpful?
 
-This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
 
 # Citations
 
