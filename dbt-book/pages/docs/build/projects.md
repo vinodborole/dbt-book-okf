@@ -8,7 +8,7 @@ description: A dbt project informs dbt about the context of your project and how
   can organize your project in any way that meets the needs of your organization and
   data pipeline.
 resource: https://docs.getdbt.com/docs/build/projects
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-13T08:44:58.294552+00:00'
 ---
 
 # About dbt projects
@@ -68,7 +68,7 @@ During project initialization, dbt creates sample model files in your project di
 
 ## Sample projects
 
-If you want to explore dbt projects more in-depth, you can clone dbt Lab’s [Jaffle shop](https://github.com/dbt-labs/jaffle_shop) on GitHub. It's a runnable project that contains sample configurations and helpful notes.
+If you want to explore dbt projects more in-depth, refer to [Clone the Jaffle Shop sample project](/guides/clone-jaffle-shop). It's a runnable project that contains sample configurations and helpful notes.
 
 If you want to see what a mature, production project looks like, check out the [GitLab Data Team public repo](https://gitlab.com/gitlab-data/analytics/-/tree/master/transform/snowflake-dbt).
 

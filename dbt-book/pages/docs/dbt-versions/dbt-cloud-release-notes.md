@@ -3,7 +3,7 @@ type: Web Page
 title: dbt release notes | dbt Developer Hub
 description: dbt release notes
 resource: https://docs.getdbt.com/docs/dbt-versions/dbt-cloud-release-notes
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-13T08:44:58.294552+00:00'
 ---
 
 # dbt release notes
@@ -26,7 +26,7 @@ For dbt Fusion engine updates, refer to the [dbt-fusion changelog](https://githu
 - **Enhancement**: You can- [download OpenTelemetry (OTel) logs](/docs/deploy/run-visibility#access-logs)for individual dbt command steps in Fusion job runs.
 - **Enhancement**: You can now configure- [dbt State](/docs/deploy/dbt-state-about)for the Studio IDE directly in the dbt platform UI — either as a team-wide default on your development environment, or as a personal override. For more information, refer to- [Enabling dbt State in Studio](/docs/deploy/dbt-state-enable-studio).
 - **New:**- [Model query history](/docs/explore/model-query-history)for Redshift and Databricks is now generally available (GA).
-- **Behavior change:**On September 1, 2026, several behavior change flags on the dbt platform- **Latest**release track will reach maturity (enabled by default). Refer to- [Flags reaching maturity](/reference/global-configs/behavior-flag-maturity#flags-reaching-maturity)to see which flags may affect your project and how to opt out before then.
+- **Behavior change:**On September 1, 2026, several behavior change flags on the dbt platform- **Latest**release track will reach maturity (enabled by default). Refer to- [Flags reaching maturity](/reference/global-configs/behavior-changes#flags-reaching-maturity)to see which flags may affect your project and how to opt out before then.
 - **Beta:**The dbt Fusion engine now supports the Salesforce Data 360 connection in the dbt platform. For more information, refer to- [Connect Salesforce Data 360](/docs/platform/connect-data-platform/connect-salesforce).
 - **Private beta**: The- [Analyst read](/docs/platform/manage-access/enterprise-permissions#analyst-read)permission set is available for Enterprise plans.- *New*: Analyst read is a project-level permission set that provides read-only access to analyze dbt models and project resources. The OAuth integration that lets read-only users connect to analysis features (such as the- [dbt MCP server](/docs/dbt-ai/about-mcp)) is available to use, while the Analyst read permission set and read-only permission changes are in private beta. To enable them, contact your account manager.
  

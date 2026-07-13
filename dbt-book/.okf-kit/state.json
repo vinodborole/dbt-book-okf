@@ -2,7 +2,7 @@
   "generator": "okf-kit",
   "okf_version": "0.1",
   "root_url": "https://docs.getdbt.com/docs/introduction",
-  "updated_at": "2026-07-09T12:17:14.047138+00:00",
+  "updated_at": "2026-07-13T08:44:58.374977+00:00",
   "config": {
     "max_depth": 3,
     "max_pages": 90,
@@ -70,7 +70,7 @@
       "path": "pages/docs/build/projects.md",
       "url": "https://docs.getdbt.com/docs/build/projects",
       "title": "About dbt projects | dbt Developer Hub",
-      "hash": "0dd1ddb90fc7c3c12322f3e6d6af0c5e71585018062d329b376f577121e152fa"
+      "hash": "3ebc3124f18200ff7bb76ee4e02e6f65bd2300f95cba89dc5bbbeb8eb2f12e5a"
     },
     {
       "path": "pages/docs/build/udfs.md",
@@ -214,7 +214,7 @@
       "path": "pages/docs/dbt-versions/2024-release-notes.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/2024-release-notes",
       "title": "2024 dbt platform release notes | dbt Developer Hub",
-      "hash": "a6604fb158d003d3409f6f2928491d75a56986e2e9178ff3177aa817afd0e2cc"
+      "hash": "06147e6704f80a138dc8b8bb09a6adcca92f97e344a86d1c76dc35f1db232d09"
     },
     {
       "path": "pages/docs/dbt-versions/2025-release-notes.md",
@@ -238,13 +238,13 @@
       "path": "pages/docs/dbt-versions/core-upgrade/upgrading-to-v2.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/core-upgrade/upgrading-to-v2",
       "title": "Upgrading to v2.0 | dbt Developer Hub",
-      "hash": "f2787d0eeccbc445f3dfd7a8b80fbd2bbff333101cb5613401dbd32e13a2d68b"
+      "hash": "eb36c78501399034e4ccfe02ae784057b312e6680256e9cf55f0a4da168256ec"
     },
     {
       "path": "pages/docs/dbt-versions/dbt-cloud-release-notes.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/dbt-cloud-release-notes",
       "title": "dbt release notes | dbt Developer Hub",
-      "hash": "1a1156138c99b43e77f56361ccc08f74a027880a0a7812f9883fb8721530ed23"
+      "hash": "c001d7acb79daf49ba0e358af36ffcbe8f50127e7bef7ef174c28bf4dc970e62"
     },
     {
       "path": "pages/docs/dbt-versions/dbt-release-tracks-q-92ffbeeb.md",
@@ -460,13 +460,13 @@
       "path": "pages/docs/platform/billing.md",
       "url": "https://docs.getdbt.com/docs/platform/billing",
       "title": "Billing | dbt Developer Hub",
-      "hash": "ccad255a97f4ce19858f58aaab9a388aba1b6b2e937ab4aa780a69248d7d452a"
+      "hash": "ec1d63746e9d38510f04628b8aec51512d454cf02edb15ed645c95626964eb24"
     },
     {
       "path": "pages/docs/platform/canvas.md",
       "url": "https://docs.getdbt.com/docs/platform/canvas",
       "title": "About dbt Canvas | dbt Developer Hub",
-      "hash": "bb9be74f2e5e4bf603cf43d056b747e359a1b1825d801759b84820e4ba4b159e"
+      "hash": "c1be9e3943e6ee43a9407c3251ac4c9808f7adf94b13b41fda3fb268c989e3cb"
     },
     {
       "path": "pages/docs/platform/connect-data-platform/connect-salesforce.md",
@@ -484,7 +484,7 @@
       "path": "pages/docs/platform/enable-dbt-ai.md",
       "url": "https://docs.getdbt.com/docs/platform/enable-dbt-ai",
       "title": "Enable AI in dbt platform | dbt Developer Hub",
-      "hash": "7571cba4a050d68ad816a4cc2b5f3ddc5d8133b1a8a13d7cc296cf735259d6a7"
+      "hash": "8bcfdc7ff6b427cb3cdaeb836d1716e57e7e08db8998354d3c5e3da9d3a81f28"
     },
     {
       "path": "pages/docs/platform/manage-access/enterprise-permissions.md",
@@ -1868,10 +1868,6 @@
     ],
     [
       "pages/docs/platform/canvas.md",
-      "pages/docs/dbt-ai/wizard-ide.md"
-    ],
-    [
-      "pages/docs/platform/canvas.md",
       "pages/docs/deploy/deployments.md"
     ],
     [
@@ -2056,10 +2052,10 @@
     ]
   ],
   "last_sync": {
-    "synced_at": "2026-07-09T12:17:13.982215+00:00",
-    "added": 1,
-    "changed": 87,
-    "removed": 1,
+    "synced_at": "2026-07-13T08:44:58.302155+00:00",
+    "added": 0,
+    "changed": 7,
+    "removed": 0,
     "pages": 90
   }
 }

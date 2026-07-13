@@ -4,7 +4,7 @@ title: Enable AI in dbt platform | dbt Developer Hub
 description: Enable AI features in the dbt platform, including dbt Wizard and dbt
   Copilot, to speed up your development.
 resource: https://docs.getdbt.com/docs/platform/enable-dbt-ai
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-13T08:44:58.294552+00:00'
 ---
 
 # Enable AI features in dbt platform [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
@@ -104,7 +104,7 @@ To configure your AI provider for dbt Wizard:
 - Azure AI Foundry
 - Anthropic
 
-**Managed* by dbt Labs** (default, no setup required). Refer to [Billing](/docs/platform/billing?version=2.0&name=Fusion#temporary-dbt-copilot-actions-bridge-through-july-1) for more information.*
+**Managed* by dbt Labs** (default, no setup required). Refer to [Billing](/docs/platform/billing?version=2.0&name=Fusion#temporary-dbt-copilot-actions-bridge-through-july-13-2026) for more information.*
 
 - Select the toggle for **dbt Labs**to use dbt Labs' managed* OpenAI key.
 - Click **Save**.
@@ -138,7 +138,7 @@ Supported formats include:
 - `https://<resource>.openai.azure.com/openai/deployments/<deployment>/chat/completions?api-version=<version>`
 - `https://<resource>.openai.azure.com/openai/responses?api-version=<version>`
 
-**Managed* by dbt Labs** (default, no setup required). Refer to [Billing](/docs/platform/billing?version=2.0&name=Fusion#temporary-dbt-copilot-actions-bridge-through-july-1) for more information.*
+**Managed* by dbt Labs** (default, no setup required). Refer to [Billing](/docs/platform/billing?version=2.0&name=Fusion#temporary-dbt-copilot-actions-bridge-through-july-13-2026) for more information.*
 
 - Select **dbt Labs**from the list to use dbt Labs' managed* Anthropic key.
 - Click **Save**.

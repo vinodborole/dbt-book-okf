@@ -3,7 +3,7 @@ type: Web Page
 title: Billing | dbt Developer Hub
 description: dbt billing information.
 resource: https://docs.getdbt.com/docs/platform/billing
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-13T08:44:58.294552+00:00'
 ---
 
 # Billing
@@ -113,7 +113,9 @@ dbt AI usage is measured based on the number of completed AI requests, known as 
 
 A defined number of dbt Copilot invocations is allocated monthly based on your [subscription plan](https://www.getdbt.com/pricing). Once the usage limit is reached, access to dbt AI will be temporarily disabled until the start of the next billing cycle.
 
-As a temporary compatibility bridge, dbt Wizard can draw from your existing dbt Copilot included action allotment through July 13. After July 13, this bridge ends and Wizard usage will be metered separately. Pricing and usage are subject to change.
+As a temporary compatibility bridge, dbt Wizard can draw from your existing dbt Copilot included action allotment through July 13, 2026 or longer (timeline subject to change). We may extend this timeline and will provide advance notice before any changes.
+
+After the temporary bridge ends, dbt Wizard usage will be metered separately. Pricing and usage are subject to change.
 
 ### Usage and metering information
 

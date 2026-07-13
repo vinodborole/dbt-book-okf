@@ -3,7 +3,7 @@ type: Web Page
 title: Upgrading to v2.0 | dbt Developer Hub
 description: New features and changes in v2.0
 resource: https://docs.getdbt.com/docs/dbt-versions/core-upgrade/upgrading-to-v2
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-13T08:44:58.294552+00:00'
 ---
 
 # Upgrading to v2.0
@@ -85,7 +85,7 @@ If you're on dbt Core v1.12, you can test Fusion parser compatibility before ful
 Keep in mind the following considerations during the upgrade process:
 
 - 
-**Manifest incompatibility**— Fusion is backwards-compatible and can read dbt Core[manifests](/reference/artifacts/manifest-json). However, dbt Core isn't forward-compatible and can't read Fusion manifests. Fusion produces a`v20`manifest, while the latest version of dbt Core still produces a`v12`manifest.As a result, mixing dbt Core and Fusion manifests across environments breaks cross-environment features. To avoid this, use `state:modified`,`--defer`, and cross-environment`dbt docs generate`only after*all*environments are running the latest Fusion version. Using these features before all environments are on Fusion may cause errors and failures.
+**Manifest compatibility**— Fusion produces a`v12`[manifest](/reference/artifacts/manifest-json)that's compatible with dbt Core. The only differences are optional Fusion-specific fields that only Fusion writes, which dbt Core safely ignores.As a result, you can run Fusion and dbt Core side by side. State-dependent features such as `state:modified`,`--defer`, and cross-environment`dbt docs generate`work across mixed Fusion and dbt Core environments, so you can migrate to Fusion incrementally without breaking existing dbt Core jobs.
 
 [dbt State](/docs/deploy/dbt-state-about) works with all engines and environments: dbt Core, the dbt platform, and dbt Fusion engine.
 
