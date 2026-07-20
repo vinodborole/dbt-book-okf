@@ -3,7 +3,7 @@ type: Web Page
 title: 2023 dbt platform release notes | dbt Developer Hub
 description: dbt platform release notes for 2023
 resource: https://docs.getdbt.com/docs/dbt-versions/2023-release-notes
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # 2023 dbt platform release notes
@@ -105,7 +105,7 @@ For users on dbt version 1.5 and lower using dbt Metrics without Snowflake proxy
 - New [Semantic Layer APIs](/docs/dbt-apis/sl-api-overview)using GraphQL and JDBC to query metrics and build integrations.
 - dbt Cloud [multi-tenant regional](/docs/platform/about-platform/access-regions-ip-addresses)support for North America, EMEA, and APAC. Single-tenant support coming soon.
 - Coming soon — Schedule exports (a way to build tables in your data platform) as part of your dbt Cloud job. Use the APIs to call an export, then access them in your preferred BI tool.
- The dbt Semantic Layer is available to [dbt Cloud Team or Enterprise](https://www.getdbt.com/)multi-tenant plans on dbt v1.6 or higher.- Team and Enterprise customers can use 1,000 Queried Metrics per month for no additional cost on a limited trial basis, subject to reasonable use limitations. Refer to [Billing](/docs/platform/billing#what-counts-as-a-queried-metric)for more information.
+ The dbt Semantic Layer is available to [dbt Cloud Team or Enterprise](https://www.getdbt.com/)multi-tenant plans on dbt v1.6 or higher.- Team and Enterprise customers can use 1,000 Queried Metrics per month for no additional cost on a limited trial basis, subject to reasonable use limitations. Refer to [Billing](/docs/platform/billing/how-pricing-works#what-counts-as-a-queried-metric)for more information.
 - dbt Developer plans and dbt Core users can define metrics but won't be able to query them with integrated tools.
  
 - Brand new 
@@ -256,7 +256,7 @@ If you had set up a CI job before October 2, 2023, the job might've been misclas
 ## Product docs updatesHello from the dbt Docs team: @mirnawong1, @matthewshaver, @nghi-ly, and @runleonarun! First, we’d like to thank the 17 new community contributors to docs.getdbt.com — ✨ @aaronbini, @sjaureguimodo, @aranke, @eiof, @tlochner95, @mani-dbt, @iamtodor, @monilondo, @vrfn, @raginjason, @AndrewRTsao, @MitchellBarker, @ajaythomas, @smitsrr, @leoguyaux, @GideonShils, @michaelmherrera! Here's what's new to [docs.getdbt.com](http://docs.getdbt.com/)in June:## ☁ Cloud projects- We clarified the nuances of [CI and CI jobs](/docs/deploy/continuous-integration), updated the[Scheduler content](/docs/deploy/job-scheduler), added two new pages for the job settings and run visibility, moved the project state page to the[Syntax page](/reference/node-selection/syntax), and provided a landing page for[Deploying with Cloud](/docs/deploy/jobs)to help readers navigate the content better.
 - We reformatted the [Supported data platforms page](/docs/supported-data-platforms)by adding dbt Cloud to the page, splitting it into multiple pages, using cards to display verified adapters, and moving the[Warehouse setup pages](/docs/local/connect-data-platform/about-dbt-connections)to the Docs section.
 - We launched a new [Lint and format page](/docs/platform/studio-ide/lint-format), which highlights the awesome new dbt Cloud IDE linting/formatting function.
-- We enabled a connection between [dbt Cloud release notes](/docs/dbt-versions/dbt-cloud-release-notes)and the dbt Slack community. This means new dbt Cloud release notes are automatically sent to the slack community[#dbt-cloud channel](https://getdbt.slack.com/archives/CMZ2V0X8V)via RSS feed, keeping users up to date with changes that may affect them.
+- We enabled a connection between [dbt Cloud release notes](/docs/dbt-versions/release-notes)and the dbt Slack community. This means new dbt Cloud release notes are automatically sent to the slack community[#dbt-cloud channel](https://getdbt.slack.com/archives/CMZ2V0X8V)via RSS feed, keeping users up to date with changes that may affect them.
 - We’ve added two new docs links in the dbt Cloud Job settings user interface (UI). This will provide additional guidance and help users succeed when setting up a dbt Cloud job: [job commands](/docs/deploy/job-commands)and job triggers.
 - We added information related to the newly created [IT license](/docs/platform/manage-access/about-user-access#license-based-access-control), available for Team and Enterprise plans.
 - We added a new [Supported browser page](/docs/platform/about-platform/browsers), which lists the recommended browsers for dbt Cloud.
@@ -378,7 +378,7 @@ If you had set up a CI job before October 2, 2023, the job might've been misclas
  
 - 
 [set up page](/docs/local/connect-data-platform/trino-setup), and[config page](/reference/resource-configs/trino-configs).- Enhanced [dbt Cloud jobs page](/docs/deploy/jobs)and section to include conceptual info on the queue time, improvements made around it, and about failed jobs.
-- Check out the April dbt [Cloud release notes](/docs/dbt-versions/dbt-cloud-release-notes)
+- Check out the April dbt [Cloud release notes](/docs/dbt-versions/release-notes)
  ## 🎯 Core projects- Clearer descriptions in the [Jinja functions page](/reference/dbt-jinja-functions-context-variables), that improve content for each card.
 - [1.5 Docs](/docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.5)have been released as a Release Candidate (RC)!
 - See the beautiful [work captured in Core v 1.5](https://github.com/dbt-labs/docs.getdbt.com/issues?q=is%3Aissue+label%3A%22dbt-core+v1.5%22+is%3Aclosed).

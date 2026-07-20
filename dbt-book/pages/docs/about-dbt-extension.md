@@ -1,15 +1,15 @@
 ---
 type: Web Page
 title: About the dbt VS Code extension | dbt Developer Hub
-description: Bring all the speed and power of the dbt Fusion engine to your local
-  development workflow.
+description: Bring all the speed and power of the self-hosted dbt Fusion engine to
+  your local dbt development workflow.
 resource: https://docs.getdbt.com/docs/about-dbt-extension
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # About the dbt VS Code extension [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
-The dbt VS Code extension brings a hyper-fast, intelligent, and cost-efficient dbt development experience to VS Code. This is the only way to enjoy all the power of the dbt Fusion engine while developing locally.
+The dbt VS Code extension brings a hyper-fast, intelligent, and cost-efficient dbt development experience to VS Code. This is the only way to enjoy all the power of the dbt Fusion engine while developing with a self-hosted installation.
 
 - *Save time and resources*with near-instant parsing, live error detection, powerful IntelliSense capabilities, and more.
 - *Stay in flow*with a seamless, end-to-end dbt development experience designed from scratch for local dbt development.

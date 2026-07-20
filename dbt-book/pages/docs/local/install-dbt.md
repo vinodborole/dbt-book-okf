@@ -1,12 +1,13 @@
 ---
 type: Web Page
-title: Install dbt locally | dbt Developer Hub
-description: Learn how to install dbt in local environments
+title: Install dbt | dbt Developer Hub
+description: Learn how to install the dbt CLI and other tools in your Windows, macOS,
+  or Linux environment
 resource: https://docs.getdbt.com/docs/local/install-dbt
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
-# Install dbt locally
+# Install dbt
 
 Get dbt running on your machine in a few minutes. Choose your path:
 
@@ -66,7 +67,7 @@ Fusion marks a significant update to dbt. While many of the workflows you've gro
 
 ## Install dbt Core v2 CLI Alpha
 
-dbt Core v2 is under active development and not recommended for production use. Features and APIs may change before the stable release. For stable local development, use Fusion.
+dbt Core v2 is under active development and not recommended for production use. Features and APIs may change before the stable release. For stable development, use Fusion.
 
 dbt Core v2 is the next major version of dbt Core, built on the dbt Fusion engine runtime. Install it with `pip`, same as v1, but target the v2 prerelease package.
 

@@ -3,7 +3,7 @@ type: Web Page
 title: Run your dbt projects | dbt Developer Hub
 description: You can run your dbt projects locally or using the  with the dbt framework.
 resource: https://docs.getdbt.com/docs/running-a-dbt-project/run-your-dbt-projects
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # Run your dbt projects
@@ -35,7 +35,7 @@ The *dbt engine*compiles your project, executes your transformation graph, and p
 
 ### dbt platform
 
-The dbt platform is a fully managed service that gives you a complete environment to build, test, deploy, and collaborate on dbt projects. You can develop in the browser or locally using the dbt Fusion engine or dbt Core engine.
+The dbt platform is a fully managed service that gives you a complete environment to build, test, deploy, and collaborate on dbt projects. You can develop in the browser or with a self-hosted installation using the dbt Fusion engine or dbt Core engine.
 
 - [Develop in your browser using the Studio IDE](/docs/platform/studio-ide/develop-in-studio)
 - [Seamless drag-and-drop development with Canvas](/docs/platform/canvas)
@@ -43,11 +43,11 @@ The dbt platform is a fully managed service that gives you a complete environmen
 
 For more details, see [About dbt plans](https://www.getdbt.com/pricing).
 
-### dbt local development
+### Self-hosted dbt development
 
-You can run dbt locally with the dbt Fusion engine or the dbt Core engine:
+You can run self-hosted dbt with the dbt Fusion engine or the dbt Core engine:
 
-- [Install the dbt VS Code extension](/docs/about-dbt-extension)— Combines dbt Fusion engine performance with visual features like autocomplete, inline errors, and lineage. Includes- [LSP features](/docs/about-dbt-lsp)and suitable for users with dbt platform projects or running dbt locally without a dbt platform project.- *Recommended for local development.*
+- [Install the dbt VS Code extension](/docs/about-dbt-extension)— Combines dbt Fusion engine performance with visual features like autocomplete, inline errors, and lineage. Includes- [LSP features](/docs/about-dbt-lsp)and suitable for users with dbt platform projects or running self-hosted dbt without a dbt platform project.- *Recommended for local development.*
 - [Install the Fusion CLI](/docs/local/install-dbt?version=2)— dbt Fusion engine from the command line, but doesn't include LSP features.
 - [Install the dbt CLI](/docs/platform/dbt-cli-installation)— The dbt platform CLI, which allows you to run dbt commands against your dbt platform development environment from your local command line. Requires a dbt platform project.
 - [Install dbt Core v1](/docs/local/install-dbt)— The open-source, Python-based CLI that uses the dbt Core v1 engine. Doesn't include LSP features.

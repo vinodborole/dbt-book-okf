@@ -3,7 +3,7 @@ type: Web Page
 title: User-defined functions | dbt Developer Hub
 description: Learn how to add user-defined functions (UDFs) to your dbt projects.
 resource: https://docs.getdbt.com/docs/build/udfs
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # User-defined functions
@@ -19,7 +19,7 @@ Refer to [Function properties](/reference/function-properties) or [Function conf
 ## Prerequisites
 
 - 
-Make sure you're using dbt platform's **Fusion Stable**or**Latest**[release track](/docs/dbt-versions/dbt-release-tracks)or dbt Core v1.11.
+Make sure you're using dbt platform's **Fusion Stable**or**Latest**[release track](/docs/dbt-versions/dbt-release-tracks)or dbt Core v1.11+.
 - 
 Use one of the following adapters: - dbt Core
 - dbt Fusion engine
@@ -34,7 +34,7 @@ Use one of the following adapters: - dbt Core
 - Databricks
  
 
-JavaScript UDFs are supported in dbt Core v1.12+ (beta) on Snowflake and BigQuery.
+JavaScript UDFs are supported in dbt Core v1.12+ on Snowflake and BigQuery.
 
 Additional languages (for example, Java, Scala) aren't currently supported for UDFs.
 
@@ -42,7 +42,7 @@ See the [Limitations](#limitations) section below for the full list of currently
 
 ## Defining UDFs in dbt
 
-You can define SQL, Python, and JavaScript (available in dbt Core v1.12+) UDFs in dbt. Python and JavaScript UDFs are supported in Snowflake and BigQuery only.
+You can define SQL, Python, and JavaScript (available in dbt Core v1.12+) UDFs in dbt. Python UDFs are supported in Snowflake, BigQuery, and Databricks ([Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/) required). JavaScript UDFs are supported in Snowflake and BigQuery.
 
 Follow these steps to define UDFs in dbt:
 
@@ -55,7 +55,10 @@ Create a SQL, Python, or JavaScript file under the `functions`directory. For exa
  # syntax for Redshift and Postgres
  SELECT REGEXP_INSTR(a_string, '^[0-9]+$')Define a Python UDF in a Python file. functions/is_positive_int.py`import re`
  def main(a_string):
- return 1 if re.search(r'^[0-9]+$', a_string or '') else 0Define a JavaScript UDF in a JavaScript file. Beta featureSupport for JavaScript UDFs is a beta feature in dbt Core v1.12. functions/is_positive_int.js`return /^[0-9]+$/.test(a_string) ? 1 : 0;`**Note**: You can specify configs in a config block in the SQL file or in the corresponding properties YAML file in step 2.
+ return 1 if re.search(r'^[0-9]+$', a_string or '') else 0For Databricks, the contents of the `.py`file become the UDF body verbatim, and Databricks evaluates that body directly instead of calling a named entry point. Write the body so its last statement is a top-level`return`that produces the result. Because of that top-level`return`, the Databricks source is a function*body*, not a runnable`.py`module. For example:functions/is_positive_int.py`import re`
+ def main(a_string):
+ return 1 if re.search(r'^[0-9]+$', a_string or '') else 0
+ return main(a_string)**Note:**Python UDFs on Databricks require[Unity Catalog](https://docs.databricks.com/aws/en/data-governance/unity-catalog/).Define a JavaScript UDF in a JavaScript file. functions/is_positive_int.js`return /^[0-9]+$/.test(a_string) ? 1 : 0;`**Note**: You can specify configs in a config block in the SQL file or in the corresponding properties YAML file in step 2.
 - 
 Specify the function name and define the config, properties, return type, and optional arguments in a corresponding properties YAML file. - SQL
 - Python
@@ -73,14 +76,14 @@ Specify the function name and define the config, properties, return type, and op
  description: The string that I want to check if it's representing a positive integer (like "10")
  default_value: "'1'" # optional, available in Snowflake and Postgres
  returns: # required
- data_type: integer # requiredThe following configs are required when defining a Python UDF: - `runtime_version`
+ data_type: integer # requiredThe following configs are required when defining a Python UDF on Snowflake and BigQuery: - `runtime_version`
 - `entry_point`
- You can specify public third-party PyPI packages for your Python UDF with the optional `packages`config. List package names, such as`numpy`and`pandas`, and optionally pin versions, such as`pandas==1.5.0`. The warehouse installs these packages when it creates the UDF, so your UDF can use functionality from external Python libraries. On Snowflake, some packages are installed from the Anaconda repository, and you may need to[accept Anaconda's Terms of Service](https://docs.snowflake.com/en/developer-guide/udf/python/udf-python-packages#using-third-party-packages-from-anaconda)before you can use them.Beta featureThe `packages`config is a beta feature in dbt Core v1.12.The following example shows a Python UDF with the required configs ( `runtime_version`,`entry_point`), the optional`packages`config, and other common configs:functions/is_positive_int.yml`functions:`
+ On Databricks, `runtime_version`and`entry_point`are accepted for cross-adapter compatibility but have no effect. Databricks manages the Python runtime internally and uses the function body directly, so dbt displays a warning if you set them.You can specify public third-party PyPI packages for your Python UDF with the optional `packages`config. List package names, such as`numpy`and`pandas`, and optionally pin versions, such as`pandas==1.5.0`. The warehouse installs these packages when it creates the UDF, so your UDF can use functionality from external Python libraries. On Snowflake, some packages are installed from the Anaconda repository, and you may need to[accept Anaconda's Terms of Service](https://docs.snowflake.com/en/developer-guide/udf/python/udf-python-packages#using-third-party-packages-from-anaconda)before you can use them.The following example shows a Python UDF with the required configs ( `runtime_version`,`entry_point`), the optional`packages`config, and other common configs:functions/is_positive_int.yml`functions:`
  - name: is_positive_int # required
  description: My UDF that returns 1 if a string represents a naked positive integer (like "10", "+8" is not allowed). # optional
  config:
- runtime_version: "3.11" # required
- entry_point: main # required
+ runtime_version: "3.11" # required for Snowflake and BigQuery; optional and ignored on Databricks
+ entry_point: main # required for Snowflake and BigQuery; optional and ignored on Databricks
  packages: # optional, Python UDFs only
  - numpy
  - pandas==1.5.0
@@ -140,6 +143,7 @@ Run one of the following `dbt build`commands to build your UDFs and create them 
  SELECT regexp_instr(a_string, '^[0-9]+$')
  $$;- Snowflake
 - BigQuery
+- Databricks
  `CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int(a_string STRING DEFAULT '1')`
  RETURNS INTEGER
  LANGUAGE PYTHON
@@ -162,7 +166,15 @@ Run one of the following `dbt build`commands to build your UDFs and create them 
  import re
  def main(a_string):
  return 1 if re.search(r'^[0-9]+$', a_string or '') else 0
- ''';- Snowflake
+ ''';`CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int(a_string STRING)`
+ RETURNS INT
+ LANGUAGE PYTHON
+ AS $$
+ import re
+ def main(a_string):
+ return 1 if re.search(r'^[0-9]+$', a_string or '') else 0
+ return main(a_string)
+ $$;Databricks omits the `RUNTIME_VERSION`and`HANDLER`clauses. The runtime is managed internally, and the contents of your`.py`file become the function body verbatim — including the trailing`return main(a_string)`that produces the result.- Snowflake
 - BigQuery
  `CREATE OR REPLACE FUNCTION udf_db.udf_schema.is_positive_int("a_string" STRING)`
  RETURNS INTEGER
@@ -263,8 +275,8 @@ Use the [ list command](/reference/commands/list#listing-functions) to list UDFs
 ## Limitations
 
 - UDFs in other languages (for example, Java or Scala) are not yet supported.
-- JavaScript UDFs are supported on Snowflake and BigQuery only. Using JavaScript UDFs on an unsupported adapter raises a parsing error.
-- Python UDFs are supported in Snowflake and BigQuery only (when using dbt Core or Fusion). Other warehouses aren't yet supported for Python UDFs.
+- JavaScript UDFs are supported in Snowflake and BigQuery only. Using JavaScript UDFs on an unsupported adapter raises a parsing error.
+- Python UDFs are supported in Snowflake, BigQuery, and Databricks only (when using dbt Core or Fusion). Other warehouses aren't yet supported for Python UDFs.
 - Only scalar and aggregate functions are currently supported. For more information, see [Supported function types](/reference/resource-configs/type#supported-function-types).
 - The `overloads`property is supported for SQL UDFs in Snowflake and Postgres, and Python and JavaScript UDFs in Snowflake.
 

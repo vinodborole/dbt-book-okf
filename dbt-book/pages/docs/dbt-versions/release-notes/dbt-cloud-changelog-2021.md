@@ -3,7 +3,7 @@ type: Web Page
 title: Changelog 2021 | dbt Developer Hub
 description: 2021 Changelog for the dbt Cloud application
 resource: https://docs.getdbt.com/docs/dbt-versions/release-notes/dbt-cloud-changelog-2021
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # Changelog 2021
@@ -143,7 +143,7 @@ We shipped a resizable folder pane in the Studio IDE, and we're hearing great th
 
 ## dbt Cloud v1.1.29 (June 23, 2021)
 
-We're heads down working on a handful of new features that we're going to share at the end of this month. The finish line is in sight. In the meantime, check out our latest release candidates for dbt Core. The biggest changes are better tests, providing consistency, configurability, and persistence. Additionally, we've refactored partial parsing and introduced an experimental parser; both are set to off by default.
+We're heads down working on a handful of new features that we're going to share at the end of this month. The finish line is in sight. In the meantime, check out our latest release candidates for dbt Core. The biggest changes are better tests, providing consistency, configurability, and persistence.
 
 #### New products and features
 

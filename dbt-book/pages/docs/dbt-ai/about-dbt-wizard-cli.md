@@ -4,7 +4,7 @@ title: About dbt Wizard CLI | dbt Developer Hub
 description: The dbt Wizard CLI helps teams ship higher-quality dbt changes faster
   and with less risk.
 resource: https://docs.getdbt.com/docs/dbt-ai/about-dbt-wizard-cli
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # dbt Wizard CLI [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -61,7 +61,7 @@ dbt Wizard supports different AI providers depending on where you use it.
 
 Refer to the following pages for more information:
 
-- [Configure dbt platform](/docs/platform/enable-dbt-ai#enable-ai-features)integrations in account settings.
+- [Configure dbt platform](/docs/platform/wizard-byok-platform)integrations in account settings.
 - [Configure BYOK for the CLI](/docs/dbt-ai/wizard-byok)by running- `wizard providers configure PROVIDER_NAME`and follow the prompts.
 
 Looking for the in-platform experience? Visit [About dbt Wizard in the dbt platform](/docs/platform/wizard-platform).

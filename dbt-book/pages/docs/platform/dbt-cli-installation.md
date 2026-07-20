@@ -3,7 +3,7 @@ type: Web Page
 title: Install dbt CLI | dbt Developer Hub
 description: Instructions for installing and configuring dbt platform's CLI tool.
 resource: https://docs.getdbt.com/docs/platform/dbt-cli-installation
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # Install dbt CLI
@@ -222,7 +222,7 @@ To work around this limitation, use the [Studio IDE](/docs/platform/studio-ide/d
 - **Validate in a tight loop**: Every proposed change compiles and runs against your warehouse, catching issues before they reach production.
 - **Navigate with full project context**: Traverse the- [DAG](/docs/explore/explore-projects), surface downstream impact, and flag affected models, tests, and metrics before acting.
 
-For data practitioners working locally, this means AI assistance grounded in your actual project state ‐ not a generic code assistant. Bring your own key to experience the full agentic analytics engineering loop. Refer to the [dbt Wizard quickstart](/docs/dbt-ai/wizard-quickstart) to get started.
+For data practitioners working with a self-hosted installation, this means AI assistance grounded in your actual project state ‐ not a generic code assistant. Bring your own key to experience the full agentic analytics engineering loop. Refer to the [dbt Wizard quickstart](/docs/dbt-ai/wizard-quickstart) to get started.
 
 ## FAQs
 

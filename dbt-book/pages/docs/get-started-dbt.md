@@ -3,7 +3,7 @@ type: Web Page
 title: dbt Quickstarts | dbt Developer Hub
 description: 'Begin your dbt journey by choosing how you want to develop:'
 resource: https://docs.getdbt.com/docs/get-started-dbt
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # dbt Quickstarts
@@ -11,8 +11,8 @@ timestamp: '2026-07-09T12:17:13.936187+00:00'
 Begin your dbt journey by choosing how you want to develop:
 
 - **dbt platform**- [dbt Fusion engine](/docs/fusion)and- [dbt Core](/docs/local/install-dbt)engines.
-- **Local only**- [VS Code extension](/docs/about-dbt-extension),- [Fusion CLI](/docs/local/install-dbt?version=2), or- [dbt Core](/docs/local/install-dbt)) to develop and run dbt on your own infrastructure. You can use local tools with or without a dbt platform account.
-- **Local + dbt platform**— Use the VS Code extension or dbt CLI with a dbt platform account to develop locally while leveraging platform features like CI/CD, documentation hosting, Insights, Canvas, and more.
+- **Self-hosted only**- [VS Code extension](/docs/about-dbt-extension),- [Fusion CLI](/docs/local/install-dbt?version=2), or- [dbt Core](/docs/local/install-dbt)) to develop and run dbt on your own infrastructure.
+- **Self-hosted + dbt platform**— Use the VS Code extension or dbt CLI with a dbt platform account to develop with a self-hosted installation while leveraging platform features like CI/CD, documentation hosting, Insights, Canvas, and more.
 - **dbt Wizard**
 
 ## The dbt platform
@@ -23,13 +23,13 @@ The dbt Fusion engine adds managed execution and a unified development experienc
 
 Choose your warehouse to get started with a quickstart:
 
-## dbt local installations
+## Self-hosted dbt installations
 
-When you install dbt locally, you get command-line tools and the VS Code extension that enable you to transform data using analytics engineering best practices.
+When you install dbt into your Windows, macOS, or Linux environment, you get command-line tools and the VS Code extension that enable you to transform data using analytics engineering best practices.
 
-You can use local tools with or without a dbt platform account. With an account, the VS Code extension and dbt CLI sync with your platform project for CI/CD, documentation, and more. Without an account, you run dbt entirely on your own infrastructure.
+You can use self-hosted tools with or without a dbt platform account. With an account, the VS Code extension and dbt CLI sync with your platform project for CI/CD, documentation, and more. Without an account, you run dbt entirely on your own infrastructure.
 
-Develop locally using the dbt Fusion engine or dbt Core engine.
+Develop with a self-hosted installation using the dbt Fusion engine or dbt Core engine.
 
 ## dbt Wizard
 

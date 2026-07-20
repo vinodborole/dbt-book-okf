@@ -4,7 +4,7 @@ title: What is dbt? | dbt Developer Hub
 description: dbt transforms raw warehouse data into trusted data products and brings
   purpose-built AI to every stage of the analytics development lifecycle.
 resource: https://docs.getdbt.com/docs/introduction
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # What is dbt?
@@ -62,7 +62,7 @@ Learn more with the [quickstart for dbt Core](/guides/duckdb?step=1).
 You can use dbt in different ways depending on your needs:
 
 - Using the [dbt platform](#dbt-platform)(recommended for most users)
-- [Locally from your command line or code editor](#dbt-local-development)
+- [Locally from your command line or code editor with self-hosted installations](#dbt-local-development)
 - [With dbt Wizard](#dbt-wizard)for agentic governed data development in dbt All options support using the dbt Fusion engine or dbt Core engine.
 
 ### dbt platform
@@ -83,7 +83,7 @@ You can learn about plans and pricing on [www.getdbt.com](https://www.getdbt.com
 
 Use the dbt framework and develop dbt projects from your command line or code editor:
 
-- [Install the dbt VS Code extension](/docs/about-dbt-extension)— Combines the dbt Fusion engine performance with visual features like autocomplete, inline errors, and lineage. Includes- [LSP features](/docs/about-dbt-lsp)and suitable for users with dbt platform projects or running dbt locally without a dbt platform project.- *Recommended for local development.*
+- [Install the dbt VS Code extension](/docs/about-dbt-extension)— Combines the dbt Fusion engine performance with visual features like autocomplete, inline errors, and lineage. Includes- [LSP features](/docs/about-dbt-lsp)and suitable for users with dbt platform projects or running self-hosted dbt without a dbt platform project.- *Recommended for self-hosted development.*
 - [Install the Fusion CLI](/docs/local/install-dbt?version=2)— The dbt Fusion engine from the command line, but doesn't include LSP features.
 - [Install the dbt CLI](/docs/platform/dbt-cli-installation)— The dbt platform CLI, which allows you to run dbt commands against your dbt platform development environment from your local command line.
 - [Install dbt Core](/docs/local/install-dbt)— The open-source, Python-based CLI that uses the dbt Core v1 engine. Doesn't include LSP features.

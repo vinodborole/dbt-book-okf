@@ -4,7 +4,7 @@ title: Setting up dbt State | dbt Developer Hub
 description: Learn how to install and configure dbt State across dbt Core, dbt platform,
   and Fusion.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-setup
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # Setting up dbt State [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -17,7 +17,7 @@ Before you set up dbt State, make sure you have:
 
 - **A supported dbt version**: dbt State is natively available in dbt platform and the dbt Fusion engine. It's also available as a plugin for dbt Core v1.7–1.12.
 - **A supported data platform**: Snowflake, Databricks, BigQuery, or Redshift. More warehouses are on the roadmap.
-- **A dbt State account**: Authenticate through a dbt platform account or a- [standalone dbt State account](https://app.state.dbt.com). Refer to- [About dbt State](/docs/deploy/dbt-state-about#signing-up-for-dbt-state)to choose the right option, and- [dbt State usage and pricing](/docs/platform/billing#dbt-state-usage)for pricing details. Note that dbt State isn't available on- [legacy Starter](/docs/platform/billing#legacy-plans)plan. Please- [contact dbt Labs](https://www.getdbt.com/contact)if that applies to you.
+- **A dbt State account**: Authenticate through a dbt platform account or a- [standalone dbt State account](https://app.state.dbt.com). Refer to- [About dbt State](/docs/deploy/dbt-state-about#signing-up-for-dbt-state)to choose the right option, and- [dbt State usage and pricing](/docs/platform/billing/dbt-state-usage)for pricing details. Note that dbt State isn't available on- [legacy Starter](/docs/platform/billing/plans-and-billing#legacy-plans)plan. Please- [contact dbt Labs](https://www.getdbt.com/contact)if that applies to you.
 
 ## Setting up dbt State
 
@@ -36,9 +36,9 @@ To enable dbt State:
 - 
 In your dbt platform account, click your account name in the lower-left corner above your username and click **Account settings**.
 - 
-Under **Settings**, go to**State**.
+Under **Settings**, go to**Billing & Usage**>**Usage-based features**.
 - 
-Click **Start your 30-day free trial**.Once started, you cannot pause the trial. After 30 days, you must add a credit card or enterprise contract to continue. For more information, refer to [dbt State usage and pricing](/docs/platform/billing#dbt-state-usage).Extended trial for state-aware orchestration usersIf you're using state-aware orchestration prior to June 1, 2026, your dbt State trial will be extended until the billing period begins on September 1, 2026. If the extension isn’t applied to your account, contact your account team. 
+Under the **State**tab, click**Start free trial**.Once started, you cannot pause the trial. After 30 days, you must add a credit card or enterprise contract to continue. For information about how the trial period and billing work, refer to [dbt State trial and billing](/docs/deploy/dbt-state-trial).Extended trial for state-aware orchestration usersIf you're using state-aware orchestration prior to June 1, 2026, your dbt State trial will be extended until the billing period begins on September 1, 2026. If the extension isn’t applied to your account, contact your account team. 
 - 
 Review and agree to the terms of service. 
 - 
@@ -46,17 +46,11 @@ Click **Start 30-day trial**.
 - 
 Click **Enable dbt State**.
 - 
-In the **Upgrade to dbt State**page, select the jobs to enable dbt State for. You can either enable:- **By environment**: Enables dbt State on all existing jobs within the selected environment at once. New deploy jobs created in that environment will have dbt State enabled automatically.
+Select the jobs to enable dbt State for. You can either enable: - **By environment**: Enables dbt State on all existing jobs within the selected environment at once. New deploy jobs created in that environment will have dbt State enabled automatically.
 - **By specific jobs**: Enables dbt State on individual jobs. To enable it on additional jobs later, refer to- [Enabling dbt State on individual jobs](/docs/deploy/dbt-state-enable-jobs).
  
 - 
 Click **Enable dbt State**.
-
-The **dbt State** page where you started your trial in step 3 displays how many days remain in your trial period alongside the following monthly data:
-
-- Number of models reused
-- Total % build reduction
-- Total query run time reduction
 
 For next steps, see:
 
@@ -91,6 +85,21 @@ dbt State is now enabled. The first time you execute `dbt run` or `dbt build`, a
 
 The CLI flags `--manage-state` and `--no-manage-state` are not available in older dbt Core versions. Use the environment variable (`DBT_ENGINE_ENABLE_STATE`) or project flag (`enable_state`) to enable or disable dbt State.
 
+To see how dbt State optimizes your runs, refer to [dbt State usage examples](/docs/deploy/dbt-state-examples).
+
+## Configuring lag tolerance
+
+Lag tolerance allows you to set a tolerance level for older data at the project, environment, or model level. We recommend starting with the following Jinja expression:
+
+```
+models:
+  +state:
+    lag_tolerance: "{{ '4h' if target.name == 'prod' else '7d' }}"
+```
+In this example, models in the `prod` target rebuild only when upstream data is more than 4 hours old. In all other environments, models wait 7 days before rebuilding.
+
+For more details, refer to the [ lag_tolerance config reference](/reference/resource-configs/lag-tolerance).
+
 ## Inviting team members
 
 The more team members you have using dbt State, the better it gets; more team members means more opportunities to clone existing nodes rather than rebuilding them.
@@ -103,14 +112,13 @@ The more team members you have using dbt State, the better it gets; more team me
 If dbt State is behaving unexpectedly, you can prepend your run command with the `DBT_ENGINE_MANAGE_STATE` environment variable to isolate the issue:
 
 ```
-DBT_ENGINE_MANAGE_STATE=1 dbt run --target dev --select "customers"
+DBT_ENGINE_MANAGE_STATE=0 dbt run --target dev --select "customers"
 ```
 ## Next steps
 
 - [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration)
 - `dbt login`with dbt State
 - [Configure deferral](/docs/deploy/dbt-state-deferral)
-- [Configure lag tolerance](/docs/deploy/dbt-state-lag-tolerance)
 - [Non-interactive environment setup](/docs/deploy/dbt-state-cicd)
 - [dbt State configs](/reference/resource-configs/dbt-state-configs)
 

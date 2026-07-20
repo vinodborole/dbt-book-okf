@@ -4,7 +4,7 @@ title: Overview of dbt Wizard | dbt Developer Hub
 description: dbt Wizard is an AI agent purpose-built for governed data development
   in dbt — available in the dbt platform and from your terminal.
 resource: https://docs.getdbt.com/docs/platform/wizard-overview
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # About dbt Wizard
@@ -25,7 +25,7 @@ dbt Wizard comes with the following capabilities:
 
 ## Use dbt Wizard
 
-dbt Wizard is for anyone doing dbt development — from analytics engineers working locally in the terminal to teams building in the dbt platform. You can use it in the platform with managed or bring-your-own-key (BYOK) credentials, or in the terminal with your own key, with or without a dbt platform account.
+dbt Wizard is for anyone doing dbt development — from analytics engineers working in a self-hosted setup in the terminal to teams building in the dbt platform. You can use it in the platform with managed or bring-your-own-key (BYOK) credentials, or in the terminal with your own key, with or without a dbt platform account.
 
 dbt Wizard is data warehouse agnostic and works with both the [dbt Fusion engine](/docs/fusion) and [dbt Core](/docs/local/install-dbt) — no specific engine is required.
 
@@ -33,7 +33,7 @@ The following table shows where dbt Wizard is available, the AI keys each surfac
 
 | Where | Status | AI provider keys | Availability and cost | 
 |---|---|---|---|
-| [dbt platform — Studio IDE](/docs/dbt-ai/wizard-ide) | Public preview | Managed keys, or BYOK | Managed usage is included with [dbt AI](/docs/platform/billing#dbt-ai-usage-metering-and-limiting)by plan (not available on Developer). BYOK is available on Enterprise and Enterprise+. | 
+| [dbt platform — Studio IDE](/docs/dbt-ai/wizard-ide) | Public preview | Managed keys, or BYOK | Managed usage is included with [dbt AI](/docs/platform/billing/dbt-ai-usage)by plan (not available on Developer). BYOK is available on Enterprise and Enterprise+. | 
 | [dbt platform — dbt Wizard home tab](/docs/platform/wizard-home) | Public beta | Managed keys, or BYOK | Same as Studio IDE. | 
 | [Terminal (CLI)](/docs/dbt-ai/wizard-cli) | Public beta | BYOK, or OpenAI subscription | You pay your AI provider directly. Works with or without a dbt platform account. | 
 
@@ -59,7 +59,7 @@ dbt Wizard supports different AI providers depending on where you use it.
 
 Refer to the following pages for more information:
 
-- [Configure dbt platform](/docs/platform/enable-dbt-ai#enable-ai-features)integrations in account settings.
+- [Configure dbt platform](/docs/platform/wizard-byok-platform)integrations in account settings.
 - [Configure BYOK for the CLI](/docs/dbt-ai/wizard-byok)by running- `wizard providers configure PROVIDER_NAME`and follow the prompts.
 
 ## Choose a dbt Wizard experience
@@ -115,7 +115,7 @@ Refer to [Use cases and examples](/docs/dbt-ai/wizard-use-cases) for more prompt
 
 .)## Next steps
 
-Now that you know where to start, continue with ** Use dbt Wizard locally** for local installation and onboarding, or 
+Now that you know where to start, continue with ** Use self-hosted dbt Wizard** for installation and onboarding, or 
 
 **for the platform setup flow.**
 

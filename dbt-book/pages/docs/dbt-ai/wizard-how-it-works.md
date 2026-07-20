@@ -4,7 +4,7 @@ title: How dbt Wizard works | dbt Developer Hub
 description: Understand the dbt Wizard agent loop, tools, project context, and approval
   workflow.
 resource: https://docs.getdbt.com/docs/dbt-ai/wizard-how-it-works
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # How dbt Wizard works
@@ -137,7 +137,7 @@ The dbt MCP server reads its connection settings — such as `DBT_HOST`, `DBT_TO
 
 If dbt Wizard can't reach the server, confirm these values are set, then restart `wizard` so it picks up the changes.
 
-For the full list of variables and an example `.env` file, refer to [Set up local MCP](/docs/dbt-ai/setup-local-mcp) and the [Environment variables reference](/docs/dbt-ai/mcp-environment-variables).
+For the full list of variables and an example `.env` file, refer to [Set up self-hosted MCP](/docs/dbt-ai/setup-local-mcp) and the [Environment variables reference](/docs/dbt-ai/mcp-environment-variables).
 
 ### Deferral and state
 

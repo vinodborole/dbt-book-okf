@@ -4,7 +4,7 @@ title: Enable AI in dbt platform | dbt Developer Hub
 description: Enable AI features in the dbt platform, including dbt Wizard and dbt
   Copilot, to speed up your development.
 resource: https://docs.getdbt.com/docs/platform/enable-dbt-ai
-timestamp: '2026-07-13T08:44:58.294552+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # Enable AI features in dbt platform [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
@@ -25,6 +25,7 @@ Both experiences are controlled by a single AI toggle in **Account settings**.
 - Certain features like 
 - Development environment is on a supported [release track](/docs/dbt-versions/dbt-release-tracks)to receive ongoing updates.
 - Opt-in to AI features by following the steps in the next section in your **Account settings**.
+- Use a supported AI provider
 
 ## Enable AI features
 
@@ -38,56 +39,9 @@ To opt in to AI features, a dbt admin can follow these steps:
 
 Note: To disable (only after enabled), repeat steps 1 to 3, toggle off in step 4, and repeat step 5.
 
-## Try your first prompt
-
-After AI features are enabled, open dbt Wizard from the left sidebar in the dbt platform. You can use it from the home tab for an agent-native workflow, or from Studio IDE when you want to work alongside the file editor.
-
-Try a prompt such as:
-
-- `summarize what this project does`
-- `which models in this project have no tests?`
-- `add not_null and unique tests to the primary key of stg_customers`
-
-Use the home tab to investigate, generate, review diffs, and run validations. Use Studio IDE when you want direct file control with the editor, console, and file explorer.
-
-## Next steps
-
-## Supported AI providers
-
-#### dbt Wizard
-
-dbt Wizard supports different AI providers depending on where you use it.
-
-| Provider | dbt Wizard in dbt platform | dbt Wizard CLI | 
-|---|---|---|
-| [OpenAI](https://openai.com/policies/row-terms-of-use/) | ✓ (managed or BYOK) | ✓ (OpenAI subscription or BYOK) | 
-| [Anthropic](https://www.anthropic.com/legal/consumer-terms)† | ✓ (BYOK) | ✓ (BYOK) | 
-| [Azure AI Foundry](https://www.microsoft.com/licensing/terms)/ Azure OpenAI | ✓ (BYOK) | ✓ (BYOK) | 
-| [AWS Bedrock](https://aws.amazon.com/service-terms/) | - | ✓ (BYOK) | 
-| [Google Gemini](https://ai.google.dev/gemini-api/terms) | - | ✓ (BYOK) | 
-| [Snowflake Cortex](https://www.snowflake.com/en/legal/terms-of-service/) | - | ✓ (BYOK) | 
-| [Databricks Unity AI Gateway](https://www.databricks.com/legal/mcsa) | - | ✓ (BYOK) | 
-
-† *Anthropic enterprise and subscription licenses (such as Claude Enterprise) aren't supported per Anthropic's  terms of service. BYOK requires an Anthropic API key.*
-
-Refer to the following pages for more information:
-
-- [Configure dbt platform](/docs/platform/enable-dbt-ai#enable-ai-features)integrations in account settings.
-- [Configure BYOK for the CLI](/docs/dbt-ai/wizard-byok)by running- `wizard providers configure PROVIDER_NAME`and follow the prompts.
-
-#### dbt Copilot
-
-dbt Copilot supports different AI providers, including bring your own key (BYOK) for Enterprise and Enterprise+ plans:
-
-- dbt Labs-managed OpenAI API key
-- BYOK OpenAI API key
-- BYOK Azure OpenAI API key
-
-Snowflake Cortex, AWS Bedrock, Azure AI Foundry, and Anthropic aren't supported for dbt Copilot.
-
 ## Configure AI provider [Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
 
-Once AI features have been [enabled](#enable-ai-features), Enterprise and Enterprise+ accounts can configure a custom AI provider. If you bring your own provider, you will incur API calls and associated charges from that provider.
+Once AI features have been [enabled](/docs/platform/enable-dbt-ai#enable-ai-features), Enterprise and Enterprise+ accounts can configure a custom AI provider. If you bring your own provider, you will incur API calls and associated charges from that provider.
 
 * *Managed (or Managed by dbt Labs): dbt Labs manages the AI provider connection; no user provider key is required. Refer to  Billing for more information.*
 
@@ -104,7 +58,7 @@ To configure your AI provider for dbt Wizard:
 - Azure AI Foundry
 - Anthropic
 
-**Managed* by dbt Labs** (default, no setup required). Refer to [Billing](/docs/platform/billing?version=2.0&name=Fusion#temporary-dbt-copilot-actions-bridge-through-july-13-2026) for more information.*
+**Managed by dbt Labs** (default, no setup required). Refer to [Billing](/docs/platform/billing?version=2.0&name=Fusion#temporary-dbt-copilot-actions-bridge-through-july-1) for more information.*
 
 - Select the toggle for **dbt Labs**to use dbt Labs' managed* OpenAI key.
 - Click **Save**.
@@ -138,7 +92,7 @@ Supported formats include:
 - `https://<resource>.openai.azure.com/openai/deployments/<deployment>/chat/completions?api-version=<version>`
 - `https://<resource>.openai.azure.com/openai/responses?api-version=<version>`
 
-**Managed* by dbt Labs** (default, no setup required). Refer to [Billing](/docs/platform/billing?version=2.0&name=Fusion#temporary-dbt-copilot-actions-bridge-through-july-13-2026) for more information.*
+**Managed by dbt Labs** (default, no setup required). Refer to [Billing](/docs/platform/billing?version=2.0&name=Fusion#temporary-dbt-copilot-actions-bridge-through-july-1) for more information.*
 
 - Select **dbt Labs**from the list to use dbt Labs' managed* Anthropic key.
 - Click **Save**.
@@ -195,6 +149,22 @@ Supported formats include:
 
 - For BYOK, enable the latest text generation models as well as the `text-embedding-3-small`model.
 - Ensure your project doesn't have data residency controls enabled.
+
+To bring your own key instead of using dbt Labs' managed infrastructure, refer to [Configure BYOK for dbt Wizard in dbt platform](/docs/platform/wizard-byok-platform).
+
+## Try your first prompt
+
+After AI features are enabled, open dbt Wizard from the left sidebar in the dbt platform. You can use it from the home tab for an agent-native workflow, or from Studio IDE when you want to work alongside the file editor.
+
+Try a prompt such as:
+
+- `summarize what this project does`
+- `which models in this project have no tests?`
+- `add not_null and unique tests to the primary key of stg_customers`
+
+Use the home tab to investigate, generate, review diffs, and run validations. Use Studio IDE when you want direct file control with the editor, console, and file explorer.
+
+## Related docs
 
 *dbt Wizard is available in Studio IDE as a public preview feature, and as a standalone beta feature across the managed dbt platform. However, certain customers may have disabled experimental features, in which case, they can use Wizard CLI via terminal-access and will continue to have access to dbt Copilot until dbt Wizard is released as generally available to all customers.  Contact dbt Support with any questions.*
 

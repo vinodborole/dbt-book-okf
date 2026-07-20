@@ -4,7 +4,7 @@ title: About dbt State | dbt Developer Hub
 description: Learn about dbt State, its benefits, and key concepts for running only
   what has changed in your dbt project.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-about
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # About dbt State [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -15,7 +15,7 @@ With dbt State, dbt first compares the logic and data of each node to previous b
 
 dbt State can reuse all node types that create relations in the database (such as models, snapshots, seeds) and data tests.
 
-dbt State works with dbt Core, the dbt platform, and dbt Fusion engine, across all environments and orchestrators, making it a flexible approach regardless of how you run dbt. It requires authentication either through a dbt platform account or a [standalone dbt State account](https://app.state.dbt.com). For pricing details, refer to [dbt State usage and pricing](/docs/platform/billing#dbt-state-usage).
+dbt State works with dbt Core, the dbt platform, and dbt Fusion engine, across all environments and orchestrators, making it a flexible approach regardless of how you run dbt. It requires authentication either through a dbt platform account or a [standalone dbt State account](https://app.state.dbt.com). For pricing details, refer to [dbt State usage and pricing](/docs/platform/billing/dbt-state-usage).
 
 ## Benefits
 
@@ -58,7 +58,8 @@ A standalone account makes sense if you:
 - [Non-interactive environment setup](/docs/deploy/dbt-state-cicd)
 - [dbt State configs](/reference/resource-configs/dbt-state-configs)
 - [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration)
-- [dbt State usage and pricing](/docs/platform/billing#dbt-state-usage)
+- [dbt State trial and billing](/docs/deploy/dbt-state-trial)
+- [dbt State usage and pricing](/docs/platform/billing/dbt-state-usage)
 
 ## Was this page helpful?
 

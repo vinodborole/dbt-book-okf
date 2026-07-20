@@ -3,7 +3,7 @@ type: Web Page
 title: 2025 dbt platform release notes | dbt Developer Hub
 description: 2025 dbt platform release notes
 resource: https://docs.getdbt.com/docs/dbt-versions/2025-release-notes
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-20T08:36:39.138771+00:00'
 ---
 
 # 2025 dbt platform release notes
@@ -77,7 +77,7 @@ The following features are new or enhanced as part of [dbt's Coalesce analytics 
 **Behavior change**: dbt platform[access URLs](/docs/platform/about-platform/access-regions-ip-addresses)for accounts in the US multi-tenant (US MT) region are transitioning from`cloud.getdbt.com`to dedicated domains on`dbt.com`(for example,`us1.dbt.com`). Users will be automatically redirected, which means no action is required. EMEA and APAC MT accounts are not impacted by this change and will be updated by the end of November 2025.Organizations that use network allow-listing should add `YOUR_ACCESS_URL.dbt.com`to their allow list (for example, if your access URL is`ab123.us1.dbt.com`, add the entire domain`ab123.us1.dbt.com`to your allow list).All OAuth, Git, and public API integrations will continue to work with the previous domain. View the updated access URL in dbt platform's **Account settings**page.For questions, contact [support@getdbt.com](mailto:support@getdbt.com).
 - 
 **Enhancement**:- **Fusion MCP tools**— Added Fusion tools that support- `compile_sql`and- `get_column_lineage`(Fusion-exclusive) for both- [Remote](/docs/dbt-ai/mcp-available-tools#fusion-tools-remote)and- [Local](/docs/dbt-ai/mcp-available-tools#fusion-tools-local)usage. Remote Fusion tools defer to your prod environment by default (set with- `x-dbt-prod-environment-id`); you can disable deferral with- `x-dbt-fusion-disable-defer=true`. Refer to- [set up remote MCP](/docs/dbt-ai/setup-remote-mcp)for more info.
-- **Local MCP OAuth**— You can now authenticate the local dbt MCP server to the dbt platform with OAuth (supported docs for- [Claude](/docs/dbt-ai/integrate-mcp-claude),- [Cursor](/docs/dbt-ai/integrate-mcp-cursor), and- [VS Code](/docs/dbt-ai/integrate-mcp-vscode)), reducing local secret management and standardizing setup. Refer to- [dbt platform authentication](/docs/dbt-ai/setup-local-mcp#dbt-platform-authentication)for more information.
+- **Self-hosted MCP server OAuth**— You can now authenticate the self-hosted dbt MCP server to the dbt platform with OAuth (supported docs for- [Claude](/docs/dbt-ai/integrate-mcp-claude),- [Cursor](/docs/dbt-ai/integrate-mcp-cursor), and- [VS Code](/docs/dbt-ai/integrate-mcp-vscode)), reducing local secret management and standardizing setup. Refer to- [dbt platform authentication](/docs/dbt-ai/setup-local-mcp#dbt-platform-authentication)for more information.
  
 - 
 **Behavior change**: The CodeGenCodeLens feature for creating models from your sources with a click of a button has been temporarily removed from the Studio IDE due to compatibility issues. We plan to reintroduce this feature in the near future for both the IDE and the VS Code extension.
@@ -137,7 +137,7 @@ The following features are new or enhanced as part of our [dbt Launch Showcase](
 - **New**:- [System for Cross-Domain Identity Management (SCIM)](/docs/platform/manage-access/scim)through Okta is now GA.
 - **New**: dbt now acts as a- [Model Context Protocol](/docs/dbt-ai/about-mcp)(MCP) server, allowing seamless integration of AI tools with data warehouses through a standardized framework.
 - **New**: The- [quickstart guide for data analysts](/guides/analyze-your-data)is now available. With dbt, data analysts can use built-in, AI-powered tools to build governed data models, explore how they’re built, and run their own analysis.
-- **New**: You can view your- [usage metering and limiting in dbt Copilot](/docs/platform/billing#dbt-copilot-usage-metering-and-limiting)on the billing page of your dbt Cloud account.
+- **New**: You can view your- [usage metering and limiting in dbt Copilot](/docs/platform/billing/dbt-ai-usage)on the billing page of your dbt Cloud account.
 - **New**: You can use Copilot to create a- `dbt-styleguide.md`for dbt projects. The generated style guide template includes SQL style guidelines, model organization and naming conventions, model configurations and testing practices, and recommendations to enforce style rules. For more information, see- [dbt Wizard skills](/docs/dbt-ai/wizard-skills).
 - **New**: Copilot chat is an interactive interface within the Studio IDE where you can generate SQL code from natural language prompts and ask analytics-related questions. It integrates contextual understanding of your dbt project and assists in streamlining SQL development. For more information, see- [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide).
 - **New**: Leverage dbt Copilot to generate SQL queries in- [Insights](/docs/explore/dbt-insights)from natural language prompts, enabling efficient data exploration within a context-aware interface.
