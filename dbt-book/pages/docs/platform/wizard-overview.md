@@ -4,7 +4,7 @@ title: Overview of dbt Wizard | dbt Developer Hub
 description: dbt Wizard is an AI agent purpose-built for governed data development
   in dbt — available in the dbt platform and from your terminal.
 resource: https://docs.getdbt.com/docs/platform/wizard-overview
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # About dbt Wizard
@@ -23,11 +23,13 @@ dbt Wizard comes with the following capabilities:
 - **Complete workflow:**Investigate, change, validate, and review in one place
 - **Setup and governance:**Works out of the box with dbt governance built in
 
+For recommended workflows on real project tasks — understanding a project, validating changes, debugging a failed job, and more — refer to [How to use dbt Wizard in your dbt project](/best-practices/how-to-use-wizard/wizard-1-intro).
+
 ## Use dbt Wizard
 
 dbt Wizard is for anyone doing dbt development — from analytics engineers working in a self-hosted setup in the terminal to teams building in the dbt platform. You can use it in the platform with managed or bring-your-own-key (BYOK) credentials, or in the terminal with your own key, with or without a dbt platform account.
 
-dbt Wizard is data warehouse agnostic and works with both the [dbt Fusion engine](/docs/fusion) and [dbt Core](/docs/local/install-dbt) — no specific engine is required.
+dbt Wizard is data warehouse agnostic and works with both the [dbt Fusion engine](/docs/fusion/about-fusion) and [dbt Core](/docs/local/install-dbt) — no specific engine is required.
 
 The following table shows where dbt Wizard is available, the AI keys each surface uses, and how usage is billed:
 

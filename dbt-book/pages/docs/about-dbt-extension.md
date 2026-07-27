@@ -4,7 +4,7 @@ title: About the dbt VS Code extension | dbt Developer Hub
 description: Bring all the speed and power of the self-hosted dbt Fusion engine to
   your local dbt development workflow.
 resource: https://docs.getdbt.com/docs/about-dbt-extension
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # About the dbt VS Code extension [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -16,7 +16,7 @@ The dbt VS Code extension brings a hyper-fast, intelligent, and cost-efficient d
 
 The dbt VS Code extension is available in the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dbtLabsInc.dbt). *Note, this is a public preview release. Behavior may change ahead of the broader generally available (GA) release.*
 
-The dbt VS Code extension is only compatible with the dbt Fusion engine, but not with dbt Core.
+The dbt VS Code extension works with Fusion, the default free-to-use product you get when you install dbt.
 
 Check out the [Fusion quickstart guide](/guides/fusion?step=1) to try the dbt VS Code extension in action.
 
@@ -28,15 +28,15 @@ Check out the following video to see the features and functionality of the dbt V
 
 ### Sign in and feature access
 
-After you install the dbt VS Code extension, all [features](/docs/dbt-extension-features) are available for 14 days with no registration! After that, [register](/docs/sign-in-dbt-extension) for a free dbt platform account to keep using advanced features. Previously only registered users had access to the dbt VS Code extension.
+After you install the dbt VS Code extension, all [features](/docs/dbt-extension-features) are available for 14 days with no registration. After that, most features continue to work without registration. To keep using advanced features, [register](/docs/sign-in-dbt-extension) for a free dbt platform account. Previously only registered users had access to the dbt VS Code extension.
 
-Without registration, the vast majority of features continue to work. Only advanced features prompt you to register or sign-in to an existing account after the trial period ends.
+Without registration, the vast majority of features continue to work. Only advanced features prompt you to register or sign in to an existing account after the trial period ends.
 
 If your project uses `static_analysis: strict` in `dbt_project.yml` or you pass `--static-analysis strict` at runtime, registration for a dbt platform account is required regardless of the trial status.
 
-Refer to [VS Code extension features](/docs/fusion/fusion-availability?version=1.13#dbt-vs-code-extension-features) for the full list of features and their availability.
+Refer to [VS Code extension features](/docs/dbt-extension-features#feature-availability) for the full list of features and their availability.
 
-Authentication is handled by [ dbt login](/reference/commands/login), so your login state is shared across the CLI, dbt VS Code extension, dbt State (if you log in using dbt platform). Go through the 
+When you register or sign in for advanced features, authentication is handled by [ dbt login](/reference/commands/login). Your login state is shared across the CLI, dbt VS Code extension, and dbt State (if you log in using dbt platform). You can use the 
 
 [get started wizard](/docs/install-dbt-extension#getting-started)or run
 
@@ -58,7 +58,7 @@ The dbt extension caches important schema information from your data warehouse t
 
 ## Using the extension
 
-Your dbt environment must be using the dbt Fusion engine in order to use this extension. See [the Fusion documentation](/docs/fusion) for more on eligibility and upgrading.
+Your dbt environment must be using the dbt Fusion engine in order to use this extension. See [the Fusion documentation](/docs/fusion/about-fusion) for more on eligibility and upgrading.
 
 Once installed, the dbt extension automatically activates when you open any `.sql` or `.yml` file inside of a dbt project directory.
 
@@ -125,15 +125,9 @@ See the [Hybrid development with dbt platform  and Fusion](/guides/fusion-platfo
 
 ## More information about Fusion
 
-Fusion marks a significant update to dbt. While many of the workflows you've grown accustomed to remain unchanged, there are a lot of new ideas, and a lot of old ones going away. The following is a list of the full scope of our current release of the Fusion engine, including implementation, installation, deprecations, and limitations:
-
-- [About the dbt Fusion engine](/docs/fusion/about-fusion)
 - [About the dbt extension](/docs/about-dbt-extension)
-- [New concepts in Fusion](/docs/fusion/new-concepts)
 - [Supported features matrix](/docs/fusion/supported-features)
-- [Installing Fusion CLI](/docs/local/install-dbt?version=2)
-- [Installing VS Code extension](/docs/install-dbt-extension)
-- [Fusion release track](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-fusion-engine)
+- [Install dbt](/docs/local/install-dbt)
 - [Quickstart for Fusion](/guides/fusion?step=1)
 - [Upgrade guide](/docs/dbt-versions/core-upgrade/upgrading-to-v2)
 - [Fusion license agreement](https://www.getdbt.com/dbt-fusion-engine-license-agreement)

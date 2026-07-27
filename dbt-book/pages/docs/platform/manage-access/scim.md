@@ -3,10 +3,10 @@ type: Web Page
 title: Set up SCIM | dbt Developer Hub
 description: Configure SCIM for SSO
 resource: https://docs.getdbt.com/docs/platform/manage-access/scim
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# Set up SCIM [Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# Set up SCIM
 
 The System for Cross-Domain Identity Management (SCIM) makes user data more secure and simplifies the admin and end-user lifecycle experience by automating user identities and groups. You can create or disable user identities in your Identity Provider (IdP), and SCIM will automatically make those changes in near real-time downstream in dbt.
 

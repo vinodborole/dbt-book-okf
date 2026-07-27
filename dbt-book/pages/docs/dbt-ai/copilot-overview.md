@@ -4,10 +4,10 @@ title: dbt Copilot | dbt Developer Hub
 description: dbt Copilot is dbt's inline AI assistance experience, providing single-click
   generation of SQL, documentation, tests, and semantic models.
 resource: https://docs.getdbt.com/docs/dbt-ai/copilot-overview
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# dbt Copilot [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# dbt Copilot
 
 dbt Copilot helps you generate SQL, documentation, tests, and semantic models in the dbt platform.
 

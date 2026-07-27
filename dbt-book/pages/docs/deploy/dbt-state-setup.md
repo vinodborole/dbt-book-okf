@@ -4,7 +4,7 @@ title: Setting up dbt State | dbt Developer Hub
 description: Learn how to install and configure dbt State across dbt Core, dbt platform,
   and Fusion.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-setup
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # Setting up dbt State [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -89,7 +89,7 @@ To see how dbt State optimizes your runs, refer to [dbt State usage examples](/d
 
 ## Configuring lag tolerance
 
-Lag tolerance allows you to set a tolerance level for older data at the project, environment, or model level. We recommend starting with the following Jinja expression:
+Lag tolerance allows you to set a tolerance level for older data at the project, environment, or model level. If not configured, `lag_tolerance` defaults to `45m`. We recommend starting with the following Jinja expression:
 
 ```
 models:

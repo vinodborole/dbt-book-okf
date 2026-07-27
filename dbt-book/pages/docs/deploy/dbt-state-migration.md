@@ -4,7 +4,7 @@ title: Migrating from state-aware orchestration to dbt State | dbt Developer Hub
 description: Step-by-step guide for migrating from state-aware orchestration to dbt
   State.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-migration
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # Migrating from state-aware orchestration to dbt State [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -104,7 +104,8 @@ State-aware orchestration and dbt State differ in a few ways:
 - 
 **More models rebuilding than expected**: If you notice more rebuilds after you migrate, the most common causes are:- **Views with**: dbt State can't determine which columns- `select *`- `select *`resolves to without querying the upstream schema, so it always rebuilds these views rather than risk reusing a stale result.
 - **Non-determinism in Jinja-templated SQL**: Macros like- `dbt_utils.get_relations_by_pattern`with- `dbt_utils.union_relations`can return relations in a different order on each run, which produces different compiled SQL. dbt State detects a new hash and rebuilds the model. If that model has downstream dependencies, those models rebuild, too.
- Refer to [Why is my model being rebuilt instead of reused?](/faqs/State/views-rebuilt)for details on each cause and how to diagnose them.
+- **Models with external sources on BigQuery**: Models that use external sources (such as Google Sheets) always rebuild because BigQuery doesn't expose modification timestamps for external sources, so dbt State can't determine freshness.
+ To avoid this, configure `loaded_at_field``loaded_at_query`Refer to [Why is my model being rebuilt instead of reused?](/faqs/State/views-rebuilt)for details on each cause and how to diagnose them.
 - 
 `build_after`vs`lag_tolerance`- `freshness.build_after`(for example,- `{count: 4, period: hour}`) skips the model unless the configured interval has elapsed- *and*upstream sources have new data since the last run. A SQL change alone does not trigger a rebuild; both conditions must be met.
 - `state.lag_tolerance`(for example,- `4h`) skips the model unless upstream data is newer than the model's last run by at least the configured interval. Unlike- `build_after`, a detected SQL change triggers a rebuild.

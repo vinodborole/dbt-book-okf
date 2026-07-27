@@ -4,10 +4,10 @@ title: Cost Insights in the dbt platform | dbt Developer Hub
 description: Track warehouse compute costs and understand the impact of optimizations
   across your dbt projects and models.
 resource: https://docs.getdbt.com/docs/explore/cost-insights
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# Cost Insights [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# Cost Insights [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
 Cost Insights shows estimated costs and compute time for your dbt projects and models directly in the dbt platform, so you can measure and share the impact of optimizations like [dbt State](/docs/deploy/dbt-state-about) and [state-aware orchestration](/docs/deploy/state-aware-about).
 

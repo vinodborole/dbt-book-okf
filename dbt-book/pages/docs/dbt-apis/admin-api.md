@@ -4,10 +4,10 @@ title: dbt Administrative API | dbt Developer Hub
 description: 'The  Administrative API is enabled by default for Starter, Enterprise,
   and Enterprise+ plans. It can be used to:'
 resource: https://docs.getdbt.com/docs/dbt-apis/admin-api
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# dbt Administrative API [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# dbt Administrative API
 
 The dbt Administrative API is enabled by default for [Starter, Enterprise, and Enterprise+ plans](https://www.getdbt.com/pricing/). It can be used to:
 

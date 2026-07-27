@@ -7,10 +7,10 @@ description: Every time  runs a project, it generates and stores information abo
   can query this comprehensive information to gain a better understanding of your
   DAG and the data it produces.
 resource: https://docs.getdbt.com/docs/dbt-apis/discovery-api
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# About the Discovery API [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# About the Discovery API
 
 Every time dbt runs a project, it generates and stores information about the project. The metadata includes details about your project’s models, sources, and other nodes along with their execution results. With the dbt Discovery API, you can query this comprehensive information to gain a better understanding of your DAG and the data it produces.
 

@@ -4,10 +4,10 @@ title: API rate limits | dbt Developer Hub
 description: Learn how request limits apply when you use the dbt platform Administrative
   API, Discovery (GraphQL) API, SCIM provisioning, and remote MCP.
 resource: https://docs.getdbt.com/docs/dbt-apis/rate-limits
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# API rate limits [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# API rate limits
 
 dbt applies request limits across the dbt platform APIs so integrations stay reliable and predictable.
 

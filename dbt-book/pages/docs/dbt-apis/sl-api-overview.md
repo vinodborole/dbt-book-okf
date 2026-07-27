@@ -4,10 +4,10 @@ title: Semantic Layer APIs | dbt Developer Hub
 description: Integrate and query metrics and dimensions in downstream tools using
   the Semantic Layer APIs
 resource: https://docs.getdbt.com/docs/dbt-apis/sl-api-overview
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# Semantic Layer APIs [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# Semantic Layer APIs
 
 The rapid growth of different tools in the modern data stack has helped data professionals address the diverse needs of different teams. The downside of this growth is the fragmentation of business logic across teams, tools, and workloads.
 

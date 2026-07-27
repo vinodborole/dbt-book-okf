@@ -1,16 +1,16 @@
 ---
 type: Web Page
 title: Deploy dbt | dbt Developer Hub
-description: Use 's capabilities to seamlessly run a dbt job in production or staging
-  environments. Rather than run dbt commands manually from the command line, you can
-  leverage the 's in-app scheduling to automate how and when you execute dbt.
+description: Use the 's capabilities to seamlessly run a dbt job in production or
+  staging environments. Rather than run dbt commands manually from the command line,
+  you can leverage the 's in-app scheduling to automate how and when you execute dbt.
 resource: https://docs.getdbt.com/docs/deploy/deployments
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # Deploy dbt
 
-Use dbt's capabilities to seamlessly run a dbt job in production or staging environments. Rather than run dbt commands manually from the command line, you can leverage the [dbt's in-app scheduling](/docs/deploy/job-scheduler) to automate how and when you execute dbt.
+Use the dbt platform's capabilities to seamlessly run a dbt job in production or staging environments. Rather than run dbt commands manually from the command line, you can leverage the [dbt platform's in-app scheduling](/docs/deploy/job-scheduler) to automate how and when you execute dbt.
 
 The dbt platform offers the easiest and most reliable way to run your dbt project in production. Effortlessly promote high quality code from development to production and build fresh data assets that your business intelligence tools and end users query to make business decisions. Deploying with dbt lets you:
 

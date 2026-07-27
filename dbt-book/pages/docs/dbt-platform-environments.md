@@ -4,7 +4,7 @@ title: dbt environments | dbt Developer Hub
 description: Learn about dbt's development environment to execute your project in
   the IDE
 resource: https://docs.getdbt.com/docs/dbt-platform-environments
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # dbt environments
@@ -115,7 +115,7 @@ To create a new dbt development environment:
 
 ### Set user credentials
 
-To use the dbt Studio IDE or dbt CLI, each developer will need to set up [personal user credentials](/docs/platform/studio-ide/develop-in-studio#get-started-with-the-studio-ide) to your warehouse connection in their **Profile Settings**. This allows you to set separate target information and maintain individual credentials to connect to your warehouse.
+To use the dbt Studio IDE or dbt CLI, each developer will need to set up [personal user credentials](/docs/platform/studio-ide/develop-in-studio#get-started-with-the-studio-ide) to your warehouse connection. Click your account name in the bottom left, select **Your profile**, then go to **Credentials**. This allows you to set separate target information and maintain individual credentials to connect to your warehouse.
 
 ## Deployment environment
 

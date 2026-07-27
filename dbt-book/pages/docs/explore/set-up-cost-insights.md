@@ -5,10 +5,10 @@ description: Learn how to set up Cost Insights to track warehouse compute costs 
   view realized savings from state-aware orchestration across your dbt projects and
   models.
 resource: https://docs.getdbt.com/docs/explore/set-up-cost-insights
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# Set up Cost Insights [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# Set up Cost Insights [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
 This guide walks you through setting up Cost Insights to track warehouse compute costs and cost reductions from dbt State and state-aware orchestration across your dbt projects and models.
 

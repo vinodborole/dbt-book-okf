@@ -4,7 +4,7 @@ title: Release tracks in dbt platform | dbt Developer Hub
 description: Learn how to get automatic upgrades to dbt in the dbt platform. Access
   new features and enhancements as soon as they become available.
 resource: https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks?version=2.0
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # Release tracks in dbt platform
@@ -55,7 +55,7 @@ Choose **Fusion Fallback** as an emergency measure only. This is a temporary rol
 
 Account admins can set the org-wide default release track for new projects via a toggle in **Account Settings**. Individual project owners can then override that default per environment.
 
-### Mantle (dbt Core–based) release tracks
+### dbt release tracks
 
 Choose the **Latest** release track to continuously receive new features, fixes, performance improvements — latest & greatest dbt. This is the default for all customers on dbt.
 
@@ -63,7 +63,7 @@ Choose the **Compatible** and **Extended** release tracks if you need a less-fre
 
 ### Using the Fallback release track
 
-The **Fallback** release track (for both Fusion and Mantle) provides an emergency rollback option for account admins if you suspect a regression in the "Extended" track. This is available only for dbt Fusion engine in Enterprise+ accounts.
+The **Fallback** release track provides an emergency rollback option for account admins if you suspect a regression in the "Extended" track. This is available only for dbt Fusion engine in Enterprise+ accounts.
 
 - Go to **Account settings**
 - Click the **Fallback**release track button in the dbt platform interface. This is not accessible through environment settings.
@@ -91,7 +91,7 @@ Switching to **Fallback** alerts the dbt Support team, who may reach out to help
 - Configure production environments to use **Fusion Extended**(one month behind Stable)
 - Configure development environments to use **Fusion Stable**so developers get access to upcoming changes before they reach production
 
-#### Mantle (dbt Core–based) release tracks
+#### dbt release tracks
 
 **Default** — Majority of customers on all plans
 

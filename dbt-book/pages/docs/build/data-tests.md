@@ -4,12 +4,12 @@ title: Add data tests to your DAG | dbt Developer Hub
 description: Configure dbt data tests to assess the quality of your input data and
   ensure accuracy in resulting datasets.
 resource: https://docs.getdbt.com/docs/build/data-tests
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # Add data tests to your DAG
 
-[dbt Wizard](/docs/platform/wizard-platform), available for dbt Enterprise and Enterprise+ accounts, to generate data tests in the Studio IDE only.
+[dbt Wizard](/docs/platform/wizard-overview)to generate data tests in the dbt platform or locally in the CLI.
 
 ## Related reference docs
 

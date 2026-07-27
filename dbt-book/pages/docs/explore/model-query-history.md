@@ -4,10 +4,10 @@ title: Model query history | dbt Developer Hub
 description: Import and auto-generate exposures from dashboards and understand how
   models are used in downstream tools for a richer lineage.
 resource: https://docs.getdbt.com/docs/explore/model-query-history
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# Model query history [Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# Model query history
 
 Model query history helps data teams track model usage by analyzing query logs.
 

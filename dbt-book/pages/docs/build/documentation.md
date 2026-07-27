@@ -4,14 +4,14 @@ title: About documentation | dbt Developer Hub
 description: Learn how good documentation for your dbt models helps stakeholders discover
   and understand your datasets.
 resource: https://docs.getdbt.com/docs/build/documentation
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # About documentation
 
 Good documentation for your dbt models will help downstream consumers discover and understand the datasets you curate for them. dbt provides a way to generate documentation for your dbt project and render it as a website.
 
-[dbt Wizard](/docs/platform/wizard-platform), available for dbt Enterprise and Enterprise+ accounts, to generate documentation in the Studio IDE only.
+[dbt Wizard](/docs/platform/wizard-overview)to generate documentation in the dbt platform or locally in the CLI.
 
 ## Related documentation
 

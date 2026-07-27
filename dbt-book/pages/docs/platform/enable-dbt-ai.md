@@ -4,10 +4,10 @@ title: Enable AI in dbt platform | dbt Developer Hub
 description: Enable AI features in the dbt platform, including dbt Wizard and dbt
   Copilot, to speed up your development.
 resource: https://docs.getdbt.com/docs/platform/enable-dbt-ai
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# Enable AI features in dbt platform [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# Enable AI features in dbt platform
 
 Enable AI features in dbt platform to speed up your development and focus on delivering quality data.
 

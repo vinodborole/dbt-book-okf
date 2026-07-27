@@ -4,10 +4,10 @@ title: APIs Overview | dbt Developer Hub
 description: Learn how dbt accounts on the Enterprise-tier plans can query the dbt
   APIs.
 resource: https://docs.getdbt.com/docs/dbt-apis/overview
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# APIs overview [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# APIs overview
 
 Accounts on the Starter, Enterprise, and Enterprise+ plans can query the dbt APIs.
 

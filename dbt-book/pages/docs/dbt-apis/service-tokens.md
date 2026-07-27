@@ -4,10 +4,10 @@ title: Service account tokens | dbt Developer Hub
 description: Service account tokens help you define permissions for securing access
   to your dbt account and its projects.
 resource: https://docs.getdbt.com/docs/dbt-apis/service-tokens
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# Service account tokens [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# Service account tokens
 
 Service account tokens enable you to securely authenticate with the dbt API by assigning each token a narrow set of permissions that more precisely manages access to the API. While similar to [personal access tokens](/docs/dbt-apis/user-tokens), service account tokens belong to an account rather than a user.
 

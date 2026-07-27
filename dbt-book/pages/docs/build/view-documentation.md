@@ -4,7 +4,7 @@ title: View documentation | dbt Developer Hub
 description: Learn how robust documentation for your dbt models helps stakeholders
   discover and understand your datasets.
 resource: https://docs.getdbt.com/docs/build/view-documentation
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # View documentation
@@ -38,7 +38,7 @@ For additional details and instructions on how to explore your lineage, navigate
 
 ### dbt Docs v2 alpha
 
-dbt Docs v2 is the next-generation open-source catalog experience, available when using the dbt Fusion engine and dbt Core v2. It is designed for data consumers (analysts, BI users, data scientists, and stakeholders) who need to understand what data exists, how it was built, and whether they can trust it.
+dbt Docs v2 is the next-generation open-source catalog experience, available when using the dbt Fusion engine and dbt Core 2.0. It is designed for data consumers (analysts, BI users, data scientists, and stakeholders) who need to understand what data exists, how it was built, and whether they can trust it.
 
 Key improvements over dbt Docs:
 
@@ -48,7 +48,7 @@ Key improvements over dbt Docs:
 - **Column-level lineage:**Available when using the dbt Fusion engine.
 - **REST API:**Exposes a- `/api/v1/`interface so AI agents and external tooling can query metadata without a browser. This makes dbt Docs v2 a context source for MCP servers and coding agents.
 
-To generate and serve dbt Docs v2, use the dbt Fusion engine or dbt Core v2 to build your project with `--write-index` (for example, `dbt compile --write-index`). Then, run `dbt docs serve`. Add [ --static-analysis strict](https://docs.getdbt.com/docs/fusion/new-concepts?version=1.13) to also pull column lineage and richer column type metadata from your warehouse.
+To generate and serve dbt Docs v2, use the dbt Fusion engine or dbt Core 2.0 to build your project with `--write-index` (for example, `dbt compile --write-index`). Then, run `dbt docs serve`. Add [ --static-analysis strict](https://docs.getdbt.com/docs/build/about-static-analysis?version=1.13) to also pull column lineage and richer column type metadata from your warehouse.
 
 Refer to [dbt docs commands](/reference/commands/cmd-docs) for full usage.
 

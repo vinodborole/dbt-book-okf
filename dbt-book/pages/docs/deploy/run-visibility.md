@@ -3,7 +3,7 @@ type: Web Page
 title: Run visibility | dbt Developer Hub
 description: Monitor your jobs to make performance improvements.
 resource: https://docs.getdbt.com/docs/deploy/run-visibility
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # Run visibility
@@ -50,7 +50,7 @@ You can download OpenTelemetry (OTel) logs for Fusion job command steps as a Par
 
 To download it, go to the **Run summary** tab in the job, select a step and click **Download** > **Download OTel log** to export a Parquet file
 
-This option only appears when the step emitted an OTel log artifact.  Some steps, such as `dbt deps`, don't produce one. For analysis examples, refer to [Querying telemetry data](/docs/fusion/telemetry?version=2.0&name=Fusion#querying-telemetry-data).
+This option only appears when the step emitted an OTel log artifact. Some steps, such as `dbt deps`, don't produce one. For analysis examples, refer to [Querying telemetry data](/reference/telemetry-observability#querying-telemetry-data).
 
 #### Log size limits
 

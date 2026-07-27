@@ -4,7 +4,7 @@ title: About dbt State | dbt Developer Hub
 description: Learn about dbt State, its benefits, and key concepts for running only
   what has changed in your dbt project.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-about
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # About dbt State [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -24,13 +24,14 @@ dbt State delivers efficiency gains across both production and development envir
 - **Fresher data, lower costs**: Nodes only rebuild when the result would be different (new data or code changes), reducing warehouse compute while keeping production data fresh.
 - **Faster iteration cycles**: In development, dbt automatically clones selected nodes from production whenever possible, so you spend less time waiting for builds and more time writing code.
 - **Smarter than standard deferral**: Unlike standard deferral, which always builds selected nodes and only defers unselected upstream references, dbt State decides whether transformations need to run at all, or whether an existing table can simply be cloned.
+- **Model-level freshness threshold**: The- `lag_tolerance`- [Service Level Agreement (SLA)](https://www.getdbt.com/blog/data-slas-best-practices).
 
 ## How dbt State works
 
 When you run a command like `dbt build --select +my_model`, dbt State evaluates each selected node and applies the most efficient approach it can:
 
 - **Reuse node from same schema (skip)**— dbt checks whether the object already exists in the target schema, its logic hasn't changed, and its upstream parents haven't received fresh data beyond the configured- `lag_tolerance`
-- **Reuse node from different schema (clone)**— If the same object exists with matching logic and fresh data, dbt State clones it. The node is marked as- **Reused**at a fraction of the compute cost.
+- **Reuse node from different schema (clone)**— dbt State looks across all environments and jobs for a matching object with identical logic and fresh data. This includes schemas where a model was built before it ever ran in production. When multiple candidates exist, dbt State clones from the one with the freshest data, regardless of which environment it came from. For example, if a CI schema has fresher data than production and identical logic, dbt State clones from there. The node is marked as- **Reused**at a fraction of the compute cost.
 - **Normal build**— If reuse is not possible, dbt builds the node as normal, automatically deferring any unselected upstream nodes.
 
 Without dbt State, every selected node rebuilds on every run regardless of whether anything has changed.

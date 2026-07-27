@@ -3,10 +3,10 @@ type: Web Page
 title: Webhooks for your jobs | dbt Developer Hub
 description: Get real-time notifications about your dbt jobs with webhooks.
 resource: https://docs.getdbt.com/docs/deploy/webhooks
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# Webhooks for your jobs [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# Webhooks for your jobs
 
 With dbt, you can create outbound webhooks to send events (notifications) about your dbt jobs to your other systems. Your other systems can listen for (subscribe to) these events to further automate your workflows or to help trigger automation flows you have set up.
 

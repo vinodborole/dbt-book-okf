@@ -1,4 +1,5 @@
 # /pages/docs/fusion — directory listing
 
-- [Get started with Fusion | dbt Developer Hub](/pages/docs/fusion/get-started-fusion.md)
-- [Supported features | dbt Developer Hub](/pages/docs/fusion/supported-features.md)
+- [About dbt Core | dbt Developer Hub](/pages/docs/fusion/about-core.md)
+- [Fusion availability | dbt Developer Hub](/pages/docs/fusion/fusion-availability-q-92ffbeeb.md)
+- [Fusion availability | dbt Developer Hub](/pages/docs/fusion/fusion-availability.md)

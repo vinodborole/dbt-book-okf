@@ -3,7 +3,7 @@ type: Web Page
 title: 2025 dbt platform release notes | dbt Developer Hub
 description: 2025 dbt platform release notes
 resource: https://docs.getdbt.com/docs/dbt-versions/2025-release-notes
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # 2025 dbt platform release notes
@@ -67,7 +67,7 @@ The following features are new or enhanced as part of [dbt's Coalesce analytics 
  
 - **New**:- [dbt Insights](/docs/explore/dbt-insights)is now generally available (GA)!- **Private beta**: The- [Analyst agent](/docs/explore/navigate-dbt-insights#dbt-copilot)is now available in dbt Insights. The Analyst agent is a conversational AI feature where you can ask natural language prompts and receive analysis in real-time. For more information, see- [Analyze data with the Analyst agent](/docs/dbt-ai/analyst-agent).
 - **Beta**: The- [Semantic Layer querying](/docs/explore/navigate-dbt-insights#semantic-layer-querying)within dbt Insights is now available in beta. With this feature, you can build SQL queries against the Semantic Layer without writing SQL code. It guides you in creating queries based on available metrics, dimensions, and entities.
-- **Enhancement**: In- [dbt Insights](/docs/explore/dbt-insights), projects upgraded to the- [dbt Fusion engine](/docs/fusion)get- [Language Server Protocol (LSP) features](/docs/explore/navigate-dbt-insights#lsp-features)and their compilation running on Fusion.
+- **Enhancement**: In- [dbt Insights](/docs/explore/dbt-insights), projects upgraded to the- [dbt Fusion engine](/docs/fusion/about-fusion)get- [Language Server Protocol (LSP) features](/docs/explore/navigate-dbt-insights#lsp-features)and their compilation running on Fusion.
  
 - **New**:- [MetricFlow](/docs/build/about-metricflow)is now developed and maintained as part of the- [Open Semantic Interchange (OSI)](https://www.snowflake.com/en/blog/open-semantic-interchange-ai-standard/)initiative, and is distributed under the- [Apache 2.0 license](https://github.com/dbt-labs/metricflow/blob/main/LICENSE). For more information, see the blog post about- [Open sourcing MetricFlow](https://www.getdbt.com/blog/open-source-metricflow-governed-metrics).
 
@@ -121,7 +121,7 @@ The following features are new or enhanced as part of [dbt's Coalesce analytics 
 
 The following features are new or enhanced as part of our [dbt Launch Showcase](https://www.getdbt.com/resources/webinars/2025-dbt-cloud-launch-showcase) on May 28th, 2025:
 
-- **New**: The dbt Fusion engine is the brand new dbt engine re-written from the ground up to provide incredible speed, cost-savings tools, and comprehensive SQL language tools. The dbt Fusion engine is now available in beta for Snowflake users.- Read more [about Fusion](/docs/fusion).
+- **New**: The dbt Fusion engine is the brand new dbt engine re-written from the ground up to provide incredible speed, cost-savings tools, and comprehensive SQL language tools. The dbt Fusion engine is now available in beta for Snowflake users.- Read more [about Fusion](/docs/fusion/about-fusion).
 - Understand what actions you need to take to get your projects Fusion-ready with the [upgrade guide](/docs/dbt-versions/core-upgrade/upgrading-to-v2).
 - Begin testing today with the [quickstart guide](/guides/fusion).
 - Know [where we're headed with the dbt Fusion engine](https://getdbt.com/blog/where-we-re-headed-with-the-dbt-fusion-engine).

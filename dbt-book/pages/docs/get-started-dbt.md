@@ -3,16 +3,16 @@ type: Web Page
 title: dbt Quickstarts | dbt Developer Hub
 description: 'Begin your dbt journey by choosing how you want to develop:'
 resource: https://docs.getdbt.com/docs/get-started-dbt
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
 # dbt Quickstarts
 
 Begin your dbt journey by choosing how you want to develop:
 
-- **dbt platform**- [dbt Fusion engine](/docs/fusion)and- [dbt Core](/docs/local/install-dbt)engines.
-- **Self-hosted only**- [VS Code extension](/docs/about-dbt-extension),- [Fusion CLI](/docs/local/install-dbt?version=2), or- [dbt Core](/docs/local/install-dbt)) to develop and run dbt on your own infrastructure.
-- **Self-hosted + dbt platform**— Use the VS Code extension or dbt CLI with a dbt platform account to develop with a self-hosted installation while leveraging platform features like CI/CD, documentation hosting, Insights, Canvas, and more.
+- **dbt platform**- [dbt Fusion engine](/docs/fusion/about-fusion)and- [dbt Core](/docs/local/install-dbt)engines.
+- **Self-hosted only**- [dbt VS Code extension](/docs/about-dbt-extension)or- [install dbt](/docs/local/install-dbt)locally, to develop and run dbt on your own infrastructure. You can use local tools with or without a dbt platform account.
+- **Local + dbt platform**— Use the VS Code extension or dbt CLI with a dbt platform account to develop locally while leveraging platform features like CI/CD, documentation hosting, Insights, Canvas, and more.
 - **dbt Wizard**
 
 ## The dbt platform

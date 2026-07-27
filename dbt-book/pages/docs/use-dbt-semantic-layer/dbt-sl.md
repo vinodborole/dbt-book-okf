@@ -4,10 +4,10 @@ title: dbt Semantic Layer | dbt Developer Hub
 description: Learn how the dbt Semantic Layer enables data teams to centrally define
   and query metrics.
 resource: https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# dbt Semantic Layer [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# dbt Semantic Layer
 
 The dbt Semantic Layer eliminates duplicate coding by allowing data teams to define metrics on top of existing models and automatically handling data joins.
 

@@ -3,10 +3,10 @@ type: Web Page
 title: Enterprise permissions | dbt Developer Hub
 description: Permission sets for Enterprise plans.
 resource: https://docs.getdbt.com/docs/platform/manage-access/enterprise-permissions
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-07-27T09:26:00.902932+00:00'
 ---
 
-# Enterprise permissions [Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
+# Enterprise permissions
 
 This feature is available to the dbt Enterprise and Enterprise+ plans. If you're interested in learning more, contact us at [sales@getdbt.com](mailto:sales@getdbt.com).
 
