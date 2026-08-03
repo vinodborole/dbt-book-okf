@@ -4,7 +4,7 @@ title: Service account tokens | dbt Developer Hub
 description: Service account tokens help you define permissions for securing access
   to your dbt account and its projects.
 resource: https://docs.getdbt.com/docs/dbt-apis/service-tokens
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Service account tokens
@@ -23,10 +23,10 @@ You can assign as many permission sets as needed to one token. For more on permi
 
 You can generate service tokens if you have a Developer [license](/docs/platform/manage-access/seats-and-users) and account admin [permissions](/docs/platform/manage-access/about-user-access#permission-sets). To create a service token in dbt, follow these steps:
 
-- From dbt, click on your account name in the left side menu and select **Account settings**.
-- On the left sidebar, click on **Service Tokens**.
-- Click the **+ New Token**button to generate a new token.
-- Once the token is generated, you won't be able to view this token again so make sure to save it somewhere safe.
+1. From dbt, click on your account name in the left side menu and select **Account settings** .
+2. On the left sidebar, click on **Service Tokens** .
+3. Click the **+ New Token** button to generate a new token.
+4. Once the token is generated, you won't be able to view this token again so make sure to save it somewhere safe.
 
 ## Permissions for service account tokens
 
@@ -36,7 +36,7 @@ You can assign service account tokens to any permission set available in dbt. Wh
 
 The following permissions can be assigned to a service account token on a Team plan. Refer to [Enterprise permissions](/docs/platform/manage-access/enterprise-permissions) for more information about these roles.
 
-- Account Admin — Account Admin service tokens have full `read + write`access to an account, so please use them with caution. A Team plan refers to this permission set as an "Owner role."
+- Account Admin — Account Admin service tokens have full `read + write` access to an account, so please use them with caution.  A Team plan refers to this permission set as an "Owner role."
 - Billing Admin
 - Job Admin
 - Metadata Only
@@ -48,7 +48,7 @@ The following permissions can be assigned to a service account token on a Team p
 
 Refer to [Enterprise permissions](/docs/platform/manage-access/enterprise-permissions) for more information about these roles.
 
-- Account Admin — Account Admin service tokens have full `read + write`access to an account, so please use them with caution.
+- Account Admin — Account Admin service tokens have full `read + write` access to an account, so please use them with caution.
 - Account Viewer
 - Admin
 - Analyst
@@ -75,11 +75,11 @@ Old tokens remain valid, but if they are used in high-frequency API invocations,
 
 To rotate your token:
 
-- Navigate to **Account settings**and click**Service tokens**on the left side pane.
-- Verify the **Created**date for the token is*on or before*July 18, 2023.
-- Click **+ New Token**on the top right side of the screen. Ensure the new token has the same permissions as the old one.
-- Copy the new token and replace the old one in your systems. Store it in a safe place, as it will not be available again once the creation screen is closed.
-- Delete the old token in dbt by clicking the **trash can icon**.*Only take this action after the new token is in place to avoid service disruptions*.
+1. Navigate to **Account settings** and click**Service tokens** on the left side pane.
+2. Verify the **Created** date for the token is*on or before* July 18, 2023.
+3. Click **+ New Token** on the top right side of the screen. Ensure the new token has the same permissions as the old one.
+4. Copy the new token and replace the old one in your systems. Store it in a safe place, as it will not be available again once the creation screen is closed.
+5. Delete the old token in dbt by clicking the **trash can icon** .*Only take this action after the new token is in place to avoid service disruptions* .
 
 ## FAQs
 

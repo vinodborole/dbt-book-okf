@@ -3,7 +3,7 @@ type: Web Page
 title: dbt Model Context Protocol server | dbt Developer Hub
 description: Learn about the dbt MCP server
 resource: https://docs.getdbt.com/docs/dbt-ai/about-mcp
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # About dbt Model Context Protocol (MCP) server
@@ -18,8 +18,8 @@ For more information on MCP, have a look at [Get started with the Model Context 
 
 The dbt MCP server comes in two flavors: self-hosted and remote.
 
-- [Self-hosted MCP server](#local-mcp-server): runs on your machine and requires installing- `uvx`(which installs dbt-mcp locally).
-- [Remote MCP server](#remote-mcp-server): uses an HTTP connection and makes calls to dbt-mcp remotely on the managed dbt platform. This is a dbt-hosted solution and is ideal for data consumption use cases.
+- [Self-hosted MCP server](#local-mcp-server) : runs on your machine and requires installing`uvx` (which installs dbt-mcp locally).
+- [Remote MCP server](#remote-mcp-server) : uses an HTTP connection and makes calls to dbt-mcp remotely on the managed dbt platform. This is a dbt-hosted solution and is ideal for data consumption use cases.
 
 For more details on the server types, refer to [Server access](#server-access).
 
@@ -29,9 +29,9 @@ To get started, choose the quickstart that matches your setup:
 
 | I want to... | Quickstart | Tool access | 
 |---|---|---|
-| Query data and run dbt CLI commands locally while connected to my dbt platform account (Semantic Layer, Discovery API, Admin API, SQL, Codegen). | [Connect to dbt platform](/docs/dbt-ai/mcp-quickstart-oauth) | Uses [self-hosted MCP server](#local-mcp-server). | 
-| Run dbt CLI commands locally, with or without a dbt platform account; with an account, also query data and explore metadata through the same server. | [Run dbt locally](/docs/dbt-ai/mcp-quickstart-cli) | Uses [self-hosted MCP server](#local-mcp-server). | 
-| Use MCP with zero installation (query data only through dbt-hosted tools; no dbt CLI commands). | [Connect to the remote dbt MCP server](/docs/dbt-ai/mcp-quickstart-remote) | Uses [remote MCP server](#remote-mcp-server). | 
+| Query data and run dbt CLI commands locally while connected to my dbt platform account (Semantic Layer, Discovery API, Admin API, SQL, Codegen). | [Connect to dbt platform](/docs/dbt-ai/mcp-quickstart-oauth) | Uses [self-hosted MCP server](#local-mcp-server) . | 
+| Run dbt CLI commands locally, with or without a dbt platform account; with an account, also query data and explore metadata through the same server. | [Run dbt locally](/docs/dbt-ai/mcp-quickstart-cli) | Uses [self-hosted MCP server](#local-mcp-server) . | 
+| Use MCP with zero installation (query data only through dbt-hosted tools; no dbt CLI commands). | [Connect to the remote dbt MCP server](/docs/dbt-ai/mcp-quickstart-remote) | Uses [remote MCP server](#remote-mcp-server) . | 
 
 To configure or disable specific tools (self-hosted MCP), see the [Environment variables reference](/docs/dbt-ai/mcp-environment-variables).
 
@@ -39,8 +39,8 @@ To configure or disable specific tools (self-hosted MCP), see the [Environment v
 
 You can use the dbt MCP server in the following ways:
 
-- [Self-hosted MCP server](#local-mcp-server)— runs on your machine and requires installing- `uvx`(which installs dbt-mcp locally) and then running- `uvx dbt-mcp`to start the server. No need to clone the repo unless you want to contribute to- [dbt MCP server](https://github.com/dbt-labs/dbt-mcp).
-- [Remote MCP server](#remote-mcp-server)— uses an HTTP connection and makes calls to dbt-mcp hosted on the managed dbt platform. This setup requires no self-hosted installation and is ideal for data consumption use cases.
+- [Self-hosted MCP server](#local-mcp-server) — runs on your machine and requires installing`uvx` (which installs dbt-mcp locally) and then running`uvx dbt-mcp` to start the server. No need to clone the repo unless you want to contribute to[dbt MCP server](https://github.com/dbt-labs/dbt-mcp) .
+- [Remote MCP server](#remote-mcp-server) — uses an HTTP connection and makes calls to dbt-mcp hosted on the managed dbt platform. This setup requires no self-hosted installation and is ideal for data consumption use cases.
 
 ### Self-hosted MCP server
 
@@ -48,7 +48,7 @@ The self-hosted MCP server provides the best experience for development workflow
 
 The [self-hosted MCP server](/docs/dbt-ai/setup-local-mcp) runs on your machine and requires installing `uvx` (which installs dbt-mcp locally) and then running `uvx dbt-mcp` to start the server. You don't need to clone the repository unless you want to contribute to dbt MCP. The self-hosted MCP server provides:
 
-- Full access to dbt commands (`dbt run`,`dbt build`,`dbt test`, and more)
+- Full access to dbt commands (`dbt run` ,`dbt build` ,`dbt test` , and more)
 - Support for dbt Core, dbt CLI, and dbt Fusion engine
 - Ability to work with local dbt projects with or without a dbt platform account
 - Optional integration with dbt platform APIs for metadata discovery and Semantic Layer access
@@ -66,7 +66,7 @@ The remote MCP server is available on all dbt platform [plans](https://www.getdb
 
 Remote MCP uses the same default global API rate limit as other dbt APIs (5,000 requests per minute per IP). Self-hosted MCP is subject to the public Administrative and Discovery API limits. Refer to [API rate limits](/docs/dbt-apis/rate-limits) for details.
 
-Only [ text_to_sql](/docs/dbt-ai/mcp-available-tools) consumes your dbt Copilot action allotment. Other MCP tools do not.
+Only [`text_to_sql`](/docs/dbt-ai/mcp-available-tools) consumes your dbt Copilot action allotment. Other MCP tools do not.
 
 When your account runs out of dbt Copilot actions, the remote MCP server blocks every tool that runs through it, including tools invoked from a self-hosted MCP server and [proxied](https://github.com/dbt-labs/dbt-mcp/blob/main/src/dbt_mcp/tools/toolsets.py#L24) to remote MCP, such as SQL and remote Fusion tools.
 
@@ -112,8 +112,8 @@ Your [dbt platform data retention policy](https://www.getdbt.com/security) deter
 
 ## Resources
 
-- [Environment variables reference](/docs/dbt-ai/mcp-environment-variables)— full list of variables and tool configuration for self-hosted MCP
-- For more information, refer to our blog on [Introducing the dbt MCP Server](/blog/introducing-dbt-mcp-server#getting-started).
+- [Environment variables reference](/docs/dbt-ai/mcp-environment-variables) — full list of variables and tool configuration for self-hosted MCP
+- For more information, refer to our blog on [Introducing the dbt MCP Server](/blog/introducing-dbt-mcp-server#getting-started) .
 
 ## Was this page helpful?
 

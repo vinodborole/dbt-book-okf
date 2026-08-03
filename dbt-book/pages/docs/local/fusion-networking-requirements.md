@@ -4,7 +4,7 @@ title: Fusion networking requirements | dbt Developer Hub
 description: Outbound network access requirements for the dbt Fusion engine, including
   adapter drivers, telemetry, and manifest downloads.
 resource: https://docs.getdbt.com/docs/local/fusion-networking-requirements
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Fusion networking requirements [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -13,7 +13,7 @@ Fusion requires outbound HTTPS access to several endpoints depending on your usa
 
 The following table summarizes all endpoints. See each section below for details.
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 ## Adapter drivers
 
@@ -21,7 +21,7 @@ The Fusion binary does *not* bundle database drivers. Instead, Fusion automatica
 
 Adapter driver downloads require outbound HTTPS access to the dbt CDN:
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 Fusion handles driver download automatically on first use. The `dbt system install-drivers` command downloads **all** supported drivers (Snowflake, BigQuery, Postgres, Databricks, Redshift, DuckDB, and Salesforce) at once. This is useful if you work across multiple data platforms and want to pre-cache every driver before going offline or switching projects.
 
@@ -31,8 +31,8 @@ Adapter drivers are native shared libraries (`.dylib` on macOS, `.so` on Linux, 
 
 If your organization's proxy blocks adapter driver downloads, work with your IT team to ensure both:
 
-- You allowlist the domain `public.cdn.getdbt.com`.
-- Content inspection rules permit downloading native library file types (`.dylib`,`.so`,`.dll`) from that domain.
+1. You allowlist the domain `public.cdn.getdbt.com` .
+2. Content inspection rules permit downloading native library file types (`.dylib` ,`.so` ,`.dll` ) from that domain.
 
 If you cannot change your proxy configuration, see [Restricted network installation](#restricted-network-installation).
 
@@ -40,13 +40,19 @@ If you cannot change your proxy configuration, see [Restricted network installat
 
 If your environment cannot access `public.cdn.getdbt.com` for adapter driver downloads, you can pre-build a bundle of the Fusion binary and the adapter drivers into a single `.tar.gz` or Docker image and host it on an internally approved fileshare.
 
+When you assemble a bundle for air-gapped or firewall-restricted machines:
+
+1. Use the [version compatibility matrix](/docs/dbt-versions/fusion-version-compatibility#compatibility-matrix) to choose a Fusion version that matches the dbt VS Code extension your users run.
+2. Verify the binary against its published SHA-256 checksum before distributing it. Refer to [Verify binaries for manual and air-gapped installs](/docs/dbt-versions/fusion-version-compatibility#verify-binaries-for-manual-and-air-gapped-installs) .
+3. Point the dbt VS Code extension at the bundled binary with the `dbt.fusionPath` setting. Refer to[dbt extension settings](/docs/configure-dbt-extension#dbt-extension-settings) .
+
 For supported adapters, refer to [Fusion requirements](/docs/fusion/supported-features#requirements).
 
 ## Telemetry
 
 Fusion sends anonymous usage statistics to help improve the product. If the telemetry endpoint is unreachable (for example, blocked by a firewall or proxy), Fusion logs errors on each invocation.
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 To suppress these errors without allowlisting the URL, disable telemetry using the options described in [Anonymous usage stats](/reference/global-configs/usage-stats).
 
@@ -56,13 +62,13 @@ For [dbt platform](/docs/platform/about-platform/dbt-platform-features) customer
 
 The specific hostnames depend on your dbt platform deployment region and the underlying cloud provider. To ensure Fusion can download manifests, allowlist the appropriate storage domain for your region:
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 Because pre-signed URLs contain region and account-specific hostnames that may change over time, we recommend allowlisting the **base storage domain** for your cloud provider rather than individual URLs:
 
-- **AWS**—- `s3.*.amazonaws.com`
-- **Azure**—- `*.blob.core.windows.net`
-- **GCP**—- `storage.googleapis.com`
+- **AWS** —`s3.*.amazonaws.com`
+- **Azure** —`*.blob.core.windows.net`
+- **GCP** —`storage.googleapis.com`
 
 ## Was this page helpful?
 

@@ -4,7 +4,7 @@ title: Configure incremental models | dbt Developer Hub
 description: Learn how to configure and optimize incremental models when developing
   in dbt.
 resource: https://docs.getdbt.com/docs/build/incremental-models
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Configure incremental models
@@ -41,7 +41,7 @@ To use incremental models, you also need to tell dbt:
 The `is_incremental()` macro powers incremental materializations. It will return `True` if *all* of the following conditions are met:
 
 - The model must already exist as a table in the database
-- The `full-refresh`flag*is not*passed
+- The `full-refresh` flag*is not* passed
 - The running model is configured with `materialized='incremental'`
 
 Note that the SQL in your model needs to be valid whether `is_incremental()` evaluates to `True` or `False`.
@@ -149,15 +149,13 @@ with large_source_table as (
 ```
 ### Defining a unique key
 
-Defining the optional [ unique_key parameter](/reference/resource-configs/unique_key) enables updating existing rows instead of just appending new rows. If new information arrives for an existing 
-
-`unique_key`, that new information can replace the current information instead of being appended to the table. If a duplicate row arrives, it can be ignored. Refer to [strategy specific configs](/docs/build/incremental-strategy#strategy-specific-configs)for more options on managing this update behavior, like choosing only specific columns to update.
+Defining the optional [`unique_key` parameter](/reference/resource-configs/unique_key) enables updating existing rows instead of just appending new rows. If new information arrives for an existing `unique_key`, that new information can replace the current information instead of being appended to the table. If a duplicate row arrives, it can be ignored. Refer to [strategy specific configs](/docs/build/incremental-strategy#strategy-specific-configs) for more options on managing this update behavior, like choosing only specific columns to update.
 
 If you don't specify a `unique_key`, most adapters will result in `append`-only behavior, which means dbt inserts all rows returned by the model's SQL into the preexisting target table without regard for whether the rows represent duplicates.
 
 The optional `unique_key` parameter specifies a field (or combination of fields) that defines the grain of your model. That is, the field(s) identify a single unique row. You can define `unique_key` in a configuration block at the top of your model, and it can be a single column name or a list of column names.
 
-The `unique_key` should be supplied in your model definition as a string representing a single column or a list of single-quoted column names that can be used together, for example, `['col1', 'col2', …])`. Columns used in this way should not contain any nulls, or the incremental model may fail to match rows and generate duplicate rows. Either ensure that each column has no nulls (for example with `coalesce(COLUMN_NAME, 'VALUE_IF_NULL')`) or define a single-column [surrogate key](https://www.getdbt.com/blog/guide-to-surrogate-key) (for example with [ dbt_utils.generate_surrogate_key](https://github.com/dbt-labs/dbt-utils#generate_surrogate_key-source)).
+The `unique_key` should be supplied in your model definition as a string representing a single column or a list of single-quoted column names that can be used together, for example, `['col1', 'col2', …])`. Columns used in this way should not contain any nulls, or the incremental model may fail to match rows and generate duplicate rows. Either ensure that each column has no nulls (for example with `coalesce(COLUMN_NAME, 'VALUE_IF_NULL')`) or define a single-column [surrogate key](https://www.getdbt.com/blog/guide-to-surrogate-key) (for example with [`dbt_utils.generate_surrogate_key`](https://github.com/dbt-labs/dbt-utils#generate_surrogate_key-source)).
 
 In cases where you need multiple columns in combination to uniquely identify each row, we recommend you pass these columns as a list (`unique_key = ['user_id', 'session_number']`), rather than a string expression (`unique_key = 'concat(user_id, session_number)'`).
 
@@ -165,18 +163,18 @@ By using the first syntax, which is more universal, dbt can ensure that the colu
 
 When you pass a list in this way, please ensure that each column does not contain any nulls, or the incremental model run may fail.
 
-Alternatively, you can define a single-column [surrogate key](https://www.getdbt.com/blog/guide-to-surrogate-key), for example with [ dbt_utils.generate_surrogate_key](https://github.com/dbt-labs/dbt-utils#generate_surrogate_key-source).
+Alternatively, you can define a single-column [surrogate key](https://www.getdbt.com/blog/guide-to-surrogate-key), for example with [`dbt_utils.generate_surrogate_key`](https://github.com/dbt-labs/dbt-utils#generate_surrogate_key-source).
 
 When you define a `unique_key`, you'll see this behavior for each row of "new" data returned by your dbt model:
 
-- If the same `unique_key`is present in the "new" and "old" model data, dbt will update/replace the old row with the new row of data. The exact mechanics of how that update/replace takes place will vary depending on your database,[incremental strategy](/docs/build/incremental-strategy), and[strategy specific configs](/docs/build/incremental-strategy#strategy-specific-configs).
-- If the `unique_key`is*not*present in the "old" data, dbt will insert the entire row into the table.
+- If the same `unique_key` is present in the "new" and "old" model data, dbt will update/replace the old row with the new row of data. The exact mechanics of how that update/replace takes place will vary depending on your database,[incremental strategy](/docs/build/incremental-strategy) , and[strategy specific configs](/docs/build/incremental-strategy#strategy-specific-configs) .
+- If the `unique_key` is*not* present in the "old" data, dbt will insert the entire row into the table.
 
 Please note that if there's a unique_key with more than one row in either the existing target table or the new incremental rows, the incremental model may fail depending on your database and [incremental strategy](/docs/build/incremental-strategy). If you're having issues running an incremental model, it's a good idea to double check that the unique key is truly unique in both your existing database table and your new incremental rows. You can [learn more about surrogate keys here](https://www.getdbt.com/blog/guide-to-surrogate-key).
 
 While common incremental strategies, such as `delete+insert` + `merge`, might use `unique_key`, others don't. For example, the `insert_overwrite` strategy does not use `unique_key`, because it operates on partitions of data rather than individual rows. For more information, see [About incremental_strategy](/docs/build/incremental-strategy).
 
-`unique_key` example
+#### `unique_key` example
 
 Consider a model that calculates the number of daily active users (DAUs), based on an event stream. As source data arrives, you will want to recalculate the number of DAUs for both the day that dbt last ran, and any days since then. The model would look as follows:
 
@@ -211,9 +209,9 @@ $ dbt run --full-refresh --select my_incremental_model+
 ```
 The trailing `+` in the command above will also run all downstream models that depend on `my_incremental_model`. If any of those downstream dependencies are also incremental models, they will be fully refreshed as well.
 
-You can optionally use the [ full_refresh config](/reference/resource-configs/full_refresh) to set a resource to always or never full-refresh at the project or resource level. If specified as true or false, the 
+You can optionally use the [`full_refresh config`](/reference/resource-configs/full_refresh) to set a resource to always or never full-refresh at the project or resource level. If specified as true or false, the `full_refresh` config will take precedence over the presence or absence of the `--full-refresh` flag.
 
-`full_refresh` config will take precedence over the presence or absence of the `--full-refresh` flag.For detailed usage instructions, check out the [dbt run](/reference/commands/run) documentation.
+For detailed usage instructions, check out the [dbt run](/reference/commands/run) documentation.
 
 ## What if the columns of my incremental model change?
 
@@ -236,14 +234,15 @@ models:
 ```
 The possible values for `on_schema_change` are:
 
-- `ignore`: Default behavior (see below).
-- `fail`: Triggers an error message when the source and target schemas diverge
-- `append_new_columns`: Append new columns to the existing table. Note that this setting does- *not*remove columns from the existing table that are not present in the new data.
-- `sync_all_columns`: Adds any new columns to the existing table, and removes any columns that are now missing. Note that this is- *inclusive*of data type changes. On BigQuery, changing column types requires a full table scan; be mindful of the trade-offs when implementing.
+- `ignore` : Default behavior (see below).
+- `fail` : Triggers an error message when the source and target schemas diverge
+- `append_new_columns` : Append new columns to the existing table. Note that this setting does*not* remove columns from the existing table that are not present in the new data.
+- `sync_all_columns` : Adds any new columns to the existing table, and removes any columns that are now missing. Note that this is*inclusive* of data type changes. On BigQuery, changing column types requires a full table scan; be mindful of the trade-offs when implementing.
 
 **Note**: None of the `on_schema_change` behaviors backfill values in old records for newly added columns. If you need to populate those values, we recommend running manual updates, or triggering a `--full-refresh`.
 
-`on_schema_change` tracks top-level changesCurrently, `on_schema_change` only tracks top-level column changes. It does not track nested column changes. For example, on BigQuery, adding, removing, or modifying a nested column will not trigger a schema change, even if `on_schema_change` is set appropriately.
+`on_schema_change` tracks top-level changes
+Currently, `on_schema_change` only tracks top-level column changes. It does not track nested column changes. For example, on BigQuery, adding, removing, or modifying a nested column will not trigger a schema change, even if `on_schema_change` is set appropriately.
 
 ### Default behavior
 

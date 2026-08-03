@@ -4,7 +4,7 @@ title: Preview new and experimental features in the dbt platform | dbt Developer
 description: Gain early access to many new dbt Labs experimental features by enabling
   this in your profile.
 resource: https://docs.getdbt.com/docs/dbt-versions/experimental-features
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Preview new and experimental features in the dbt platform
@@ -21,9 +21,9 @@ You can access experimental features to preview beta features that haven’t yet
 
 To enable or disable experimental features:
 
-- Click your account name in the bottom left and select **Your profile**.
-- Under **User profile**, find**Experimental features**.
-- Click **Beta**to toggle the features on or off as shown in the following image.
+1. Click your account name in the bottom left and select **Your profile** .
+2. Under **User profile** , find**Experimental features** .
+3. Click **Beta** to toggle the features on or off as shown in the following image.
 
 ## Beta terms and conditions
 

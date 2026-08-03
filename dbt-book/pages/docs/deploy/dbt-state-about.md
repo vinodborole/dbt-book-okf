@@ -4,7 +4,7 @@ title: About dbt State | dbt Developer Hub
 description: Learn about dbt State, its benefits, and key concepts for running only
   what has changed in your dbt project.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-about
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # About dbt State [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -21,18 +21,18 @@ dbt State works with dbt Core, the dbt platform, and dbt Fusion engine, across a
 
 dbt State delivers efficiency gains across both production and development environments:
 
-- **Fresher data, lower costs**: Nodes only rebuild when the result would be different (new data or code changes), reducing warehouse compute while keeping production data fresh.
-- **Faster iteration cycles**: In development, dbt automatically clones selected nodes from production whenever possible, so you spend less time waiting for builds and more time writing code.
-- **Smarter than standard deferral**: Unlike standard deferral, which always builds selected nodes and only defers unselected upstream references, dbt State decides whether transformations need to run at all, or whether an existing table can simply be cloned.
-- **Model-level freshness threshold**: The- `lag_tolerance`- [Service Level Agreement (SLA)](https://www.getdbt.com/blog/data-slas-best-practices).
+- **Fresher data, lower costs** : Nodes only rebuild when the result would be different (new data or code changes), reducing warehouse compute while keeping production data fresh.
+- **Faster iteration cycles** : In development, dbt automatically clones selected nodes from production whenever possible, so you spend less time waiting for builds and more time writing code.
+- **Smarter than standard deferral** : Unlike standard deferral, which always builds selected nodes and only defers unselected upstream references, dbt State decides whether transformations need to run at all, or whether an existing table can simply be cloned.
+- **Model-level freshness threshold** : The[`lag_tolerance`](/reference/resource-configs/lag-tolerance) config sets how much time must pass since the last upstream data change before dbt triggers a rebuild. It decouples downstream models from high-frequency upstream changes, and prevents costly rebuilds on stagnant data when an upstream dependency misses its freshness[Service Level Agreement (SLA)](https://www.getdbt.com/blog/data-slas-best-practices) .
 
 ## How dbt State works
 
 When you run a command like `dbt build --select +my_model`, dbt State evaluates each selected node and applies the most efficient approach it can:
 
-- **Reuse node from same schema (skip)**— dbt checks whether the object already exists in the target schema, its logic hasn't changed, and its upstream parents haven't received fresh data beyond the configured- `lag_tolerance`
-- **Reuse node from different schema (clone)**— dbt State looks across all environments and jobs for a matching object with identical logic and fresh data. This includes schemas where a model was built before it ever ran in production. When multiple candidates exist, dbt State clones from the one with the freshest data, regardless of which environment it came from. For example, if a CI schema has fresher data than production and identical logic, dbt State clones from there. The node is marked as- **Reused**at a fraction of the compute cost.
-- **Normal build**— If reuse is not possible, dbt builds the node as normal, automatically deferring any unselected upstream nodes.
+- **Reuse node from same schema (skip)** — dbt checks whether the object already exists in the target schema, its logic hasn't changed, and its upstream parents haven't received fresh data beyond the configured[`lag_tolerance`](/reference/resource-configs/lag-tolerance) . If all conditions are met, dbt skips the node entirely, as if it was never selected. For data tests, if the nodes being tested haven't changed since the last run, the previous test result is reused without re-executing the test query.
+- **Reuse node from different schema (clone)** — dbt State looks across all environments and jobs for a matching object with identical logic and fresh data. This includes schemas where a model was built before it ever ran in production. When multiple candidates exist, dbt State clones from the one with the freshest data, regardless of which environment it came from. For example, if a CI schema has fresher data than production and identical logic, dbt State clones from there. The node is marked as**Reused** at a fraction of the compute cost.
+- **Normal build** — If reuse is not possible, dbt builds the node as normal, automatically deferring any unselected upstream nodes.
 
 Without dbt State, every selected node rebuilds on every run regardless of whether anything has changed.
 
@@ -42,8 +42,8 @@ For the full list of available configs, see [dbt State configs](/reference/resou
 
 When you sign up for dbt State, you'll choose one of two paths:
 
-- **dbt platform account**— dbt State is connected to your existing dbt platform account. Your dbt State credentials are the same as your platform credentials, and dbt State has access to your platform environments and jobs.
-- **Standalone account (**— A standalone dbt State account is independent of any dbt platform account. You manage dbt State credentials separately, and dbt State has no visibility into your platform environments or jobs.- [app.state.dbt.com](https://app.state.dbt.com))
+- **dbt platform account** — dbt State is connected to your existing dbt platform account. Your dbt State credentials are the same as your platform credentials, and dbt State has access to your platform environments and jobs.
+- **Standalone account ([app.state.dbt.com](https://app.state.dbt.com))** — A standalone dbt State account is independent of any dbt platform account. You manage dbt State credentials separately, and dbt State has no visibility into your platform environments or jobs.
 
 A standalone account makes sense if you:
 
@@ -54,13 +54,6 @@ A standalone account makes sense if you:
 ## FAQs
 
 ## Related docs
-
-- [Set up dbt State](/docs/deploy/dbt-state-setup)
-- [Non-interactive environment setup](/docs/deploy/dbt-state-cicd)
-- [dbt State configs](/reference/resource-configs/dbt-state-configs)
-- [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration)
-- [dbt State trial and billing](/docs/deploy/dbt-state-trial)
-- [dbt State usage and pricing](/docs/platform/billing/dbt-state-usage)
 
 ## Was this page helpful?
 

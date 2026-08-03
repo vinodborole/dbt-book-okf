@@ -3,7 +3,7 @@ type: Web Page
 title: dbt support | dbt Developer Hub
 description: 'Support for dbt is available to all users through the following channels:'
 resource: https://docs.getdbt.com/docs/dbt-support
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # dbt support
@@ -11,8 +11,8 @@ timestamp: '2026-07-09T12:17:13.936187+00:00'
 Support for dbt is available to all users through the following channels:
 
 - Dedicated dbt Support team (dbt users).
-- [The Community Forum](https://discourse.getdbt.com/).
-- [dbt Community slack](https://www.getdbt.com/community/join-the-community/).
+- [The Community Forum](https://discourse.getdbt.com/) .
+- [dbt Community slack](https://www.getdbt.com/community/join-the-community/) .
 
 ## dbt Core support
 
@@ -26,10 +26,10 @@ The global dbt Support team is available to dbt customers by [email](mailto:supp
 
 To create a support ticket in dbt:
 
-- In the dbt navigation, click on **Get resources**.
-- Click **Create a support ticket**.
-- Fill out the form and click **Create Ticket**.
-- A dbt Support team member will respond to your ticket through email.
+1. In the dbt navigation, click on **Get resources** .
+2. Click **Create a support ticket** .
+3. Fill out the form and click **Create Ticket** .
+4. A dbt Support team member will respond to your ticket through email.
 
 ### Ask dbt Support Assistant
 
@@ -43,10 +43,10 @@ We recommend validating information received in AI responses for any scenario us
 
 We want to help you work through implementing and utilizing dbt platform at your organization. Have a question you can't find an answer to in [our docs](https://docs.getdbt.com/) or [the Community Forum](https://discourse.getdbt.com/)? Our Support team is here to `dbt help` you!
 
-- **Enterprise and Enterprise+ plans**— Priority- [support](#severity-level-for-enterprise-support), optional premium plans, enhanced SLAs, implementation assistance, dedicated management, and dbt Labs security reviews depending on price point.
-- **Developer and Starter plans**— 24x5 support (no service level agreement (SLA);- [contact Sales](https://www.getdbt.com/pricing/)for Enterprise plan inquiries).
-- **Support team help**— Assistance with- [common dbt questions](/category/troubleshooting), like project setup, login issues, error understanding, setup private packages, link to a new GitHub account,- [how to generate a har file](/faqs/Troubleshooting/generate-har-file), and so on.
-- **Resource guide**— Check the- [guide](/community/resources/getting-help)for effective help-seeking strategies.
+- **Enterprise and Enterprise+ plans** — Priority[support](#severity-level-for-enterprise-support) , optional premium plans, enhanced SLAs, implementation assistance, dedicated management, and dbt Labs security reviews depending on price point.
+- **Developer and Starter plans** — 24x5 support (no service level agreement (SLA);[contact Sales](https://www.getdbt.com/pricing/) for Enterprise plan inquiries).
+- **Support team help** — Assistance with[common dbt questions](/category/troubleshooting) , like project setup, login issues, error understanding, setup private packages, link to a new GitHub account,[how to generate a har file](/faqs/Troubleshooting/generate-har-file) , and so on.
+- **Resource guide** — Check the[guide](/community/resources/getting-help) for effective help-seeking strategies.
 
 ## Example of common support questions
 
@@ -73,14 +73,12 @@ Basic assistance with dbt project troubleshooting. Help with errors and issues i
 
 For customers on a dbt Enterprise-tier plan, we **also** offer basic assistance in troubleshooting issues with your dbt project:
 
-- **Something isn't working the way I would expect it to...**- in a macro I created...
-- in an incremental model I'm building...
-- in one of dbt Labs' packages like dbt_utils or audit_helper...
- 
-- **I need help understanding and troubleshooting this error...**- `Server error: Compilation Error in rpc request (from remote system) 'dbt_utils' is undefined`
-- `SQL compilation error: syntax error line 1 at position 38 unexpected '<EOF>'.`
-- `Compilation Error Error reading name_of_folder/name_of_file.yml - Runtime Error Syntax error near line 9`
- 
+- **Something isn't working the way I would expect it to...**  - in a macro I created...
+  - in an incremental model I'm building...
+  - in one of dbt Labs' packages like dbt_utils or audit_helper...
+- **I need help understanding and troubleshooting this error...**  - `Server error: Compilation Error in rpc request (from remote system)   'dbt_utils' is undefined`
+  - `SQL compilation error: syntax error line 1 at position 38 unexpected '<EOF>'.`
+  - `Compilation Error Error reading name_of_folder/name_of_file.yml - Runtime Error Syntax   error near line 9`
 
 Types of questions you should ask your Account team:
 
@@ -93,7 +91,7 @@ Types of questions you should ask your Account team:
 
 Support tickets are assigned a severity level based on the impact of the issue on your business. The severity level is assigned by dbt Labs, and the level assigned determines the priority level of support you will receive. For specific ticket response time or other questions that relate to your Enterprise or Enterprise+ account’s SLA, please refer to your Enterprise contract.
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 ## Leave feedback
 
@@ -101,11 +99,11 @@ Leave feedback or submit a feature request for dbt or dbt Core.
 
 #### Share feedback or feature request for the dbt platform
 
-- In the dbt navigation, click **Leave feedback**.
-- In the **Leave feedback**pop up, fill out the form.
-- Upload any relevant files to the feedback form (optional).
-- Confirm if you'd like dbt Labs to contact you about the feedback (optional).
-- Click **Send Feedback**.
+1. In the dbt navigation, click **Leave feedback** .
+2. In the **Leave feedback** pop up, fill out the form.
+3. Upload any relevant files to the feedback form (optional).
+4. Confirm if you'd like dbt Labs to contact you about the feedback (optional).
+5. Click **Send Feedback** .
 
 #### Share feedback or feature request for dbt Core
 
@@ -113,8 +111,8 @@ Leave feedback or submit a feature request for dbt or dbt Core.
 
 For SQL writing, project performance review, or project building, refer to dbt Preferred Consulting Providers and dbt Labs' Services. For help writing SQL, reviewing the overall performance of your project, or want someone to actually help build your dbt project, refer to the following pages:
 
-- List of [dbt Consulting Partners](https://www.getdbt.com/partner-directory).
-- dbt Labs' [Services](https://www.getdbt.com/dbt-labs/services/).
+- List of [dbt Consulting Partners](https://www.getdbt.com/partner-directory) .
+- dbt Labs' [Services](https://www.getdbt.com/dbt-labs/services/) .
 
 ## Was this page helpful?
 

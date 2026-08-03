@@ -4,7 +4,7 @@ title: API rate limits | dbt Developer Hub
 description: Learn how request limits apply when you use the dbt platform Administrative
   API, Discovery (GraphQL) API, SCIM provisioning, and remote MCP.
 resource: https://docs.getdbt.com/docs/dbt-apis/rate-limits
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # API rate limits
@@ -17,11 +17,11 @@ You use the same credentials for both APIs: [personal access tokens](/docs/dbt-a
 
 This page summarizes the default rate limits across the main API and integration surfaces:
 
-- [Administrative API](/docs/dbt-apis/admin-api): 5,000 requests per minute per account (- `/api/`).
-- [Discovery API](/docs/dbt-apis/discovery-api)(GraphQL): 500 requests per minute (- `/graphql/`).
-- [SCIM and IdP provisioning](#scim-and-idp-provisioning): 20 requests every 5 seconds per account.
-- [Remote MCP](#remote-mcp): 5,000 requests per minute per IP (global API rate limit).
-- [Self-hosted MCP](#local-mcp): Uses the Administrative and Discovery API limits above.
+- [Administrative API](/docs/dbt-apis/admin-api) : 5,000 requests per minute per account (`/api/` ).
+- [Discovery API](/docs/dbt-apis/discovery-api) (GraphQL): 500 requests per minute (`/graphql/` ).
+- [SCIM and IdP provisioning](#scim-and-idp-provisioning) : 20 requests every 5 seconds per account.
+- [Remote MCP](#remote-mcp) : 5,000 requests per minute per IP (global API rate limit).
+- [Self-hosted MCP](#local-mcp) : Uses the Administrative and Discovery API limits above.
 
 For SCIM scope, throttling responses, and identity provider behavior, see [SCIM and IdP provisioning](#scim-and-idp-provisioning) and [Set up SCIM](/docs/platform/manage-access/scim). For MCP integration and usage patterns, see [Remote MCP](#remote-mcp) and [Self-hosted MCP](#local-mcp).
 

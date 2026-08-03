@@ -4,7 +4,7 @@ title: About dbt versions | dbt Developer Hub
 description: Learn about semantic versioning for dbt engines, and how long those versions
   are supported.
 resource: https://docs.getdbt.com/docs/dbt-versions
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # About dbt versions
@@ -21,15 +21,15 @@ The dbt Fusion engine uses semantic versioning starting with version 2.0. To ins
 
 Fusion follows [semantic versioning](https://semver.org/):
 
-- **Major versions**(for example, v2 to v3) may include breaking changes. Deprecated functionality will stop working.
-- **Minor versions**(for example, v2.0 to v2.1) add features and are backwards compatible. They will not break project code that relies on documented functionality.
-- **Patch versions**(for example, v2.0.0 to v2.0.1) include fixes only: bug fixes, security fixes, or installation fixes.
+- **Major versions** (for example, v2 to v3) may include breaking changes. Deprecated functionality will stop working.
+- **Minor versions** (for example, v2.0 to v2.1) add features and are backwards compatible. They will not break project code that relies on documented functionality.
+- **Patch versions** (for example, v2.0.0 to v2.0.1) include fixes only: bug fixes, security fixes, or installation fixes.
 
 ### Release channels
 
 Fusion is distributed through release channels during the preview period:
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 Run `dbt system update` to get the latest stable release, or specify a channel with `dbt system update --version canary`.
 
@@ -45,43 +45,43 @@ dbt Fusion 2.0.0-preview.126
 ```
 ### Further reading
 
-- [Install Fusion](/docs/local/install-dbt?version=2): Install or update the dbt Fusion engine.
-- [Fusion releases](/docs/fusion/fusion-releases): View current versions and release history.
-- [Get started with Fusion](/docs/fusion/get-started-fusion): Learn about Fusion features and migration.
+- [Install Fusion](/docs/local/install-dbt?version=2) : Install or update the dbt Fusion engine.
+- [Fusion releases](/docs/fusion/fusion-releases) : View current versions and release history.
+- [Get started with Fusion](/docs/fusion/get-started-fusion) : Learn about Fusion features and migration.
 
 ## dbt Core versioning
 
 The dbt Core engine uses semantic versioning for the 1.x release series. To install or update dbt Core, see [Install dbt](/docs/local/install-dbt?version=1).
 
-- [Active](/docs/dbt-versions#current-version-support)
-- [Critical](/docs/dbt-versions#current-version-support)
-- [End of Life](/docs/dbt-versions#end-of-life-versions)
-- **Deprecated**: dbt Core versions that are no longer maintained by dbt Labs, nor supported in the dbt platform.
+- **[Active](/docs/dbt-versions#current-version-support)** : In the first few months after a minor version's initial release, we patch it with bugfix releases. These include fixes for regressions, new bugs, and older bugs / quality-of-life improvements. We implement these changes when we have high confidence that they're narrowly scoped and won't cause unintended side effects.
+- **[Critical](/docs/dbt-versions#current-version-support)** : When a newer minor version ships, the previous one transitions to "Critical Support" for the remainder of its one-year window. Patches during this period are limited to critical security and installation fixes. After the one-year window ends, the version reaches end of life.
+- **[End of Life](/docs/dbt-versions#end-of-life-versions)** : Minor versions that have reached EOL no longer receive new patch releases.
+- **Deprecated** : dbt Core versions that are no longer maintained by dbt Labs, nor supported in the dbt platform.
 
 ### Latest releases
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 All functionality in dbt Core since the v1.7 release is available in [dbt release tracks](/docs/dbt-versions/dbt-release-tracks), which provide automated upgrades at a cadence appropriate for your team.
 
-1 Release tracks are required for the Developer and Starter plans on dbt. Accounts using older dbt versions will be migrated to the **Latest** release track.
+<sup>1</sup> Release tracks are required for the Developer and Starter plans on dbt. Accounts using older dbt versions will be migrated to the **Latest** release track.
 
-For customers of dbt: dbt Labs strongly recommends migrating environments on older and unsupported versions to [release tracks](/docs/dbt-versions/dbt-release-tracks) or a supported version. In 2025, dbt Labs will remove the oldest dbt Core versions from availability in dbt platform, starting with v1.0 -- v1.2.
+For customers of dbt: dbt Labs strongly recommends migrating environments on older and unsupported versions to [release tracks](/docs/dbt-versions/dbt-release-tracks) or a supported version.
 
 ### How dbt Core uses semantic versioning
 
 dbt follows [semantic versioning](https://semver.org/):
 
-- **Major versions**(for example, v1 to v2) may include breaking changes. Deprecated functionality will stop working.
-- **Minor versions**(for example, v1.8 to v1.9) add features and are backwards compatible. They will not break project code that relies on documented functionality.
-- **Patch versions**(for example, v1.8.0 to v1.8.1) include fixes only: bug fixes, security fixes, or installation fixes.
+- **Major versions** (for example, v1 to v2) may include breaking changes. Deprecated functionality will stop working.
+- **Minor versions** (for example, v1.8 to v1.9) add features and are backwards compatible. They will not break project code that relies on documented functionality.
+- **Patch versions** (for example, v1.8.0 to v1.8.1) include fixes only: bug fixes, security fixes, or installation fixes.
 
 We are committed to avoiding breaking changes in minor versions for end users of dbt. There are two types of breaking changes that may be included in minor versions:
 
 - 
-Changes to the Python interface for adapter plugins. These changes are relevant only to adapter maintainers, and they will be clearly communicated in documentation and release notes. For more information, refer to [Build, test, document, and promote adapters guide](/guides/adapter-creation).
+Changes to the Python interface for adapter plugins. These changes are relevant only to adapter maintainers, and they will be clearly communicated in documentation and release notes. For more information, refer to [Build, test, document, and promote adapters guide](/guides/adapter-creation) .
 - 
-Changes to metadata interfaces, including [artifacts](/docs/deploy/artifacts)and[logging](/reference/events-logging), signalled by a version bump. Those version upgrades may require you to update external code that depends on these interfaces, or to coordinate upgrades between dbt orchestrations that share metadata, such as[state-powered selection](/reference/node-selection/syntax#about-node-selection).
+Changes to metadata interfaces, including [artifacts](/docs/deploy/artifacts) and[logging](/reference/events-logging) , signalled by a version bump. Those version upgrades may require you to update external code that depends on these interfaces, or to coordinate upgrades between dbt orchestrations that share metadata, such as[state-powered selection](/reference/node-selection/syntax#about-node-selection) .
 
 ### Adapter plugin versions
 
@@ -108,9 +108,9 @@ Refer to [Supported data platforms](/docs/supported-data-platforms) for the full
 
 ### Further reading
 
-- [Choosing a dbt Core version in dbt](/docs/dbt-versions/upgrade-dbt-platform-version): Learn how to use dbt Core versions in dbt.
-- [Install dbt Core](/docs/local/install-dbt?version=1): Install or update dbt Core.
-- `require-dbt-version`- `dbt_version`
+- [Choosing a dbt Core version in dbt](/docs/dbt-versions/upgrade-dbt-platform-version) : Learn how to use dbt Core versions in dbt.
+- [Install dbt Core](/docs/local/install-dbt?version=1) : Install or update dbt Core.
+- [`require-dbt-version`](/reference/project-configs/require-dbt-version) and[`dbt_version`](/reference/dbt-jinja-functions/dbt_version) : Restrict your project to work with a specific range of versions.
 
 ## End-of-life versions
 
@@ -124,14 +124,14 @@ After a newer minor version ships, the previous one transitions to **critical su
 
 While a minor version is officially supported:
 
-- You can use it in dbt. For more on dbt versioning, see [Choosing a dbt version](/docs/dbt-versions/upgrade-dbt-platform-version).
+- You can use it in dbt. For more on dbt versioning, see [Choosing a dbt version](/docs/dbt-versions/upgrade-dbt-platform-version) .
 - You can select it from the version dropdown on this website to see documentation that is accurate for use with that minor version.
 
 ## Upgrading
 
 Upgrade to new patch versions as soon as they're available. Upgrade to new minor versions when you're ready because you can only get some features and fixes on the latest minor version.
 
-dbt makes all versions available as prereleases before the final release. For minor versions, we aim to release one or more betas 4+ weeks before the final release so you can try new features and share feedback. Release candidates are available about two weeks before the final release for testing in production-like environments. Refer to the [ dbt-core milestones](https://github.com/dbt-labs/dbt-core/milestones) for details.
+dbt makes all versions available as prereleases before the final release. For minor versions, we aim to release one or more betas 4+ weeks before the final release so you can try new features and share feedback. Release candidates are available about two weeks before the final release for testing in production-like environments. Refer to the [`dbt-core` milestones](https://github.com/dbt-labs/dbt-core/milestones) for details.
 
 ## Was this page helpful?
 

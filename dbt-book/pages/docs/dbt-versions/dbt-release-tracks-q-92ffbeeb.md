@@ -4,7 +4,7 @@ title: Release tracks in dbt platform | dbt Developer Hub
 description: Learn how to get automatic upgrades to dbt in the dbt platform. Access
   new features and enhancements as soon as they become available.
 resource: https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks?version=2.0
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Release tracks in dbt platform
@@ -25,16 +25,16 @@ The dbt platform has four Fusion release tracks available to give you control ov
 
 `Fusion Stable` is the default for all new Fusion-powered projects.
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 ### dbt Core release tracks
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 To configure an environment in the [dbt Admin API](/docs/dbt-apis/admin-api) or [Terraform](https://registry.terraform.io/providers/dbt-labs/dbtcloud/latest) to use a release track, set `dbt_version` to the release track name:
 
 - `fusion-nightly`
-- `fusion-stable`(formerly- `latest-fusion`)
+- `fusion-stable` (formerly`latest-fusion` )
 - `fusion-extended`
 - `fusion-fallback`
 - `latest`
@@ -65,9 +65,9 @@ Choose the **Compatible** and **Extended** release tracks if you need a less-fre
 
 The **Fallback** release track provides an emergency rollback option for account admins if you suspect a regression in the "Extended" track. This is available only for dbt Fusion engine in Enterprise+ accounts.
 
-- Go to **Account settings**
-- Click the **Fallback**release track button in the dbt platform interface. This is not accessible through environment settings.
-- Fill in the details in the **Revert to Fallback**pop-up to confirm and share information with dbt Support.
+1. Go to **Account settings**
+2. Click the **Fallback** release track button in the dbt platform interface. This is not accessible through environment settings.
+3. Fill in the details in the **Revert to Fallback** pop-up to confirm and share information with dbt Support.
 
 Switching to **Fallback** alerts the dbt Support team, who may reach out to help resolve the issue. This track is meant only as a temporary safety option to unblock you and not for ongoing use. Return to "Extended" or "Stable" (Fusion) / "Compatible" (dbt Core) once the issue is resolved.
 
@@ -78,38 +78,38 @@ Switching to **Fallback** alerts the dbt Support team, who may reach out to help
 **Default** — All plans
 
 - Prioritize a weekly release cadence that balances stability and new features
-- Leave all environments on the **Fusion Stable**release track (default for new projects at GA)
+- Leave all environments on the **Fusion Stable** release track (default for new projects at GA)
 
 **Velocity-focused** — All plans
 
 - Prioritize immediate access to the latest Fusion features and fixes
-- Configure all environments to use the **Fusion Nightly**release track
+- Configure all environments to use the **Fusion Nightly** release track
 
 **Cautious** — Enterprise, Enterprise+
 
 - Prioritize maximum stability and additional testing time
-- Configure production environments to use **Fusion Extended**(one month behind Stable)
-- Configure development environments to use **Fusion Stable**so developers get access to upcoming changes before they reach production
+- Configure production environments to use **Fusion Extended** (one month behind Stable)
+- Configure development environments to use **Fusion Stable** so developers get access to upcoming changes before they reach production
 
 #### dbt release tracks
 
 **Default** — Majority of customers on all plans
 
 - Prioritize immediate access to fixes and features
-- Leave all environments on the **Latest**release track (default configuration)
+- Leave all environments on the **Latest** release track (default configuration)
 
 **Hybrid** — Starter, Enterprise, Enterprise+
 
 - Prioritize ongoing compatibility between dbt and dbt Core for development & deployment using both products in the same dbt projects
-- Configure all environments to use the **Compatible**release track
-- Understand that new features will not be available until they are first released in dbt Core OSS (several months after the **Latest**release track)
+- Configure all environments to use the **Compatible** release track
+- Understand that new features will not be available until they are first released in dbt Core OSS (several months after the **Latest** release track)
 
 **Cautious** — Enterprise, Enterprise+, Business Critical
 
 - Prioritize "bake in" time for new features & fixes
-- Configure development & test environments to use the **Compatible**release track
-- Configure pre-production & production environments to use the **Extended**release track
-- Understand that new features will not be available until *a month after*they are first released in dbt Core OSS and the Compatible track. Developers (on**Compatible**) will get access to new features before they can leverage those capabilities in production (on**Extended**), and must be mindful of the additional delay.
+- Configure development & test environments to use the **Compatible** release track
+- Configure pre-production & production environments to use the **Extended** release track
+- Understand that new features will not be available until *a month after* they are first released in dbt Core OSS and the Compatible track. Developers (on**Compatible** ) will get access to new features before they can leverage those capabilities in production (on**Extended** ), and must be mindful of the additional delay.
 
 **Virtual Private dbt or Single Tenant**
 

@@ -4,7 +4,7 @@ title: Deployment environments | dbt Developer Hub
 description: Learn about dbt's deployment environment to seamlessly schedule jobs
   or enable CI.
 resource: https://docs.getdbt.com/docs/deploy/deploy-environments
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Deployment environments
@@ -23,9 +23,9 @@ Learn more about development vs. deployment environments in [dbt Environments](/
 
 There are three types of deployment environments:
 
-- **Production**: Environment for transforming data and building pipelines for production use.
-- **Staging**: Environment for working with production tools while limiting access to production data.
-- **General**: General use environment for deployment development.
+- **Production** : Environment for transforming data and building pipelines for production use.
+- **Staging** : Environment for working with production tools while limiting access to production data.
+- **General** : General use environment for deployment development.
 
 We highly recommend using the `Production` environment type for the final, source of truth deployment data. There can be only one environment marked for final production workflows and we don't recommend using a `General` environment for this purpose.
 
@@ -59,9 +59,9 @@ Some customers prefer to connect Development and Staging to their `main` branch 
 
 These are the primary motivations for using a staging environment:
 
-- An additional validation layer before changes are deployed into production. You can deploy, test, and explore your dbt models in staging.
-- Clear isolation between development workflows and production data. It enables developers to work in metadata-powered ways, using features like deferral and cross-project references, without accessing data in production deployments.
-- Provide developers with the ability to create, edit, and trigger ad hoc jobs in the staging environment, while keeping the production environment locked down using [environment-level permissions](/docs/platform/manage-access/environment-permissions).
+1. An additional validation layer before changes are deployed into production. You can deploy, test, and explore your dbt models in staging.
+2. Clear isolation between development workflows and production data. It enables developers to work in metadata-powered ways, using features like deferral and cross-project references, without accessing data in production deployments.
+3. Provide developers with the ability to create, edit, and trigger ad hoc jobs in the staging environment, while keeping the production environment locked down using [environment-level permissions](/docs/platform/manage-access/environment-permissions) .
 
 **Conditional configuration of sources** enables you to point to "prod" or "non-prod" source data, depending on the environment you're running in. For example, this source will point to `<DATABASE>.sensitive_source.table_with_pii`, where `<DATABASE>` is dynamically resolved based on an environment variable.
 
@@ -109,9 +109,9 @@ This section will not appear if you are using Redshift, as all values are inferr
 
 #### Editable fields
 
-- **Role**: Snowflake role
-- **Database**: Target database
-- **Warehouse**: Snowflake warehouse
+- **Role** : Snowflake role
+- **Database** : Target database
+- **Warehouse** : Snowflake warehouse
 
 This section will not appear if you are using Bigquery, as all values are inferred from the project's connection. Use [extended attributes](/docs/dbt-platform-environments#extended-attributes) to override these values.
 
@@ -119,7 +119,7 @@ This section will not appear if you are using Spark, as all values are inferred 
 
 #### Editable fields
 
-- **Catalog**(optional):- [Unity Catalog namespace](/docs/local/connect-data-platform/databricks-setup)
+- **Catalog** (optional):[Unity Catalog namespace](/docs/local/connect-data-platform/databricks-setup)
 
 ### Connection profiles
 
@@ -133,13 +133,13 @@ Deleting an environment automatically deletes its associated job(s). If you want
 
 Follow these steps to delete an environment in dbt:
 
-- Navigate to **Orchestration**>**Environments**.
-- Select the environment you want to delete.
-- Click **Settings**on the top right of the page and then click**Edit**.
-- Scroll to the bottom of the page and click **Delete**to delete the environment.
+1. Navigate to **Orchestration** >**Environments** .
+2. Select the environment you want to delete.
+3. Click **Settings** on the top right of the page and then click**Edit** .
+4. Scroll to the bottom of the page and click **Delete** to delete the environment.
 
-- Confirm your action in the pop-up by clicking **Confirm delete**in the bottom right to delete the environment immediately. This action cannot be undone. However, you can create a new environment with the same information if the deletion was made in error.
-- Refresh your page and the deleted environment should now be gone. To delete multiple environments, you'll need to perform these steps to delete each one.
+1. Confirm your action in the pop-up by clicking **Confirm delete** in the bottom right to delete the environment immediately. This action cannot be undone. However, you can create a new environment with the same information if the deletion was made in error.
+2. Refresh your page and the deleted environment should now be gone. To delete multiple environments, you'll need to perform these steps to delete each one.
 
 If you're having any issues, feel free to [contact us](mailto:support@getdbt.com) for additional help.
 

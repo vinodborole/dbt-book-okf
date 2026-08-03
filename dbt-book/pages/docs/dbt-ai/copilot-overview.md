@@ -4,7 +4,7 @@ title: dbt Copilot | dbt Developer Hub
 description: dbt Copilot is dbt's inline AI assistance experience, providing single-click
   generation of SQL, documentation, tests, and semantic models.
 resource: https://docs.getdbt.com/docs/dbt-ai/copilot-overview
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # dbt Copilot
@@ -21,15 +21,15 @@ Refer to [dbt AI FAQs](/docs/dbt-ai/dbt-ai-faqs#is-dbt-wizard-the-same-as-dbt-co
 
 dbt Copilot is available across the following experiences in the dbt platform. Refer to the links for more info on how to use each experience.
 
-- [dbt Copilot in Studio IDE](/docs/platform/studio-ide/develop-studio-ai): Generate SQL, documentation, tests, and semantic models with single-click buttons directly in the Studio IDE
-- [dbt Copilot in Canvas](/docs/platform/build-canvas-copilot): Build visual models using natural language prompts in Canvas
-- [dbt Copilot in Insights](/docs/dbt-ai/analyst-agent): Chat with your data and get answers powered by the dbt Semantic Layer in Insights
+- [dbt Copilot in Studio IDE](/docs/platform/studio-ide/develop-studio-ai) : Generate SQL, documentation, tests, and semantic models with single-click buttons directly in the Studio IDE
+- [dbt Copilot in Canvas](/docs/platform/build-canvas-copilot) : Build visual models using natural language prompts in Canvas
+- [dbt Copilot in Insights](/docs/dbt-ai/analyst-agent) : Chat with your data and get answers powered by the dbt Semantic Layer in Insights
 
 ## Considerations
 
-- dbt Copilot is a separate experience from dbt Wizard. For agentic, full-lifecycle AI development, use [dbt Wizard](/docs/platform/wizard-overview).
-- dbt Copilot requires AI features to be [enabled](/docs/platform/enable-dbt-ai)for your account.
-- Certain features are only available on Enterprise and Enterprise+ plans. Refer to [Billing](/docs/platform/billing)for details.
+- dbt Copilot is a separate experience from dbt Wizard. For agentic, full-lifecycle AI development, use [dbt Wizard](/docs/platform/wizard-overview) .
+- dbt Copilot requires AI features to be [enabled](/docs/platform/enable-dbt-ai) for your account.
+- Certain features are only available on Enterprise and Enterprise+ plans. Refer to [Billing](/docs/platform/billing) for details.
 - dbt Copilot doesn't yet support generating semantic models with the latest YAML spec.
 
 ## Was this page helpful?

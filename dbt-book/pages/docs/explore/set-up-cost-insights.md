@@ -5,10 +5,10 @@ description: Learn how to set up Cost Insights to track warehouse compute costs 
   view realized savings from state-aware orchestration across your dbt projects and
   models.
 resource: https://docs.getdbt.com/docs/explore/set-up-cost-insights
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
-# Set up Cost Insights [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+# Set up Cost Insights
 
 This guide walks you through setting up Cost Insights to track warehouse compute costs and cost reductions from dbt State and state-aware orchestration across your dbt projects and models.
 
@@ -17,14 +17,18 @@ This guide walks you through setting up Cost Insights to track warehouse compute
 Before setting up Cost Insights, ensure you have:
 
 - An administrator role.
-- A supported data warehouse: Snowflake, BigQuery, Databricks, or Amazon Redshift.
+- A supported data warehouse:
+  - Snowflake
+  - BigQuery
+  - Databricks
+  - Amazon Redshift [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
 To set up Cost Insights, follow these steps:
 
-- [Assign required permissions.](#assign-required-permissions)
-- [Configure platform metadata credentials.](#configure-platform-metadata-credentials)
-- [(Optional) Configure Cost Insights settings.](#configure-cost-insights-settings-optional)
-- [(Optional) Enable dbt State or state-aware orchestration in your job settings.](#enable-dbt-state-or-state-aware-orchestration-optional)
+1. [Assign required permissions.](#assign-required-permissions)
+2. [Configure platform metadata credentials.](#configure-platform-metadata-credentials)
+3. [(Optional) Configure Cost Insights settings.](#configure-cost-insights-settings-optional)
+4. [(Optional) Enable dbt State or state-aware orchestration in your job settings.](#enable-dbt-state-or-state-aware-orchestration-optional)
 
 After completing these setup steps, you can view cost and optimization data across multiple areas of the dbt platform. Refer to [Explore cost data](/docs/explore/explore-cost-data) to learn more about the Cost Insights section and how to use it.
 
@@ -46,26 +50,26 @@ For more information on how to assign permissions to users, refer to [About user
 
 ## Configure platform metadata credentials
 
-- 
-Click your account name at the bottom of the left-side menu and click **Account settings**.
-- 
-Under **Settings**, go to**Connections**.
-- 
-Select an existing connection or create a new connection for the project where you want to enable Cost Insights. 
-- 
-Configure platform metadata credentials for your connection. - 
-Go to the **Platform metadata credentials**section. Depending on your current configuration, you may see one of the following:- If no platform metadata credentials are configured yet, the credentials form is immediately in edit mode.
-- If you previously canceled the form and see **Add credentials**, click the button to reopen the form.
-- If you have multiple connections that reference the same account identifier, you will only be prompted to add platform metadata credentials to one of them. Other connections using the same account identifier will display a message indicating that platform metadata credentials are already configured.
- 
-- 
-Add credentials with permissions to the warehouse tables. Expand each connection to see the permissions required. 
- 
-- 
-- 
-Verify that **Cost insights**is enabled under**Features**. This feature is enabled by default when you configure platform metadata credentials.
-- 
-Click **Save**.
+1. 
+Click your account name at the bottom of the left-side menu and click **Account settings** .
+2. 
+Under **Settings** , go to**Connections** .
+3. 
+Select an existing connection or create a new connection for the project where you want to enable Cost Insights.
+4. 
+Configure platform metadata credentials for your connection. 
+  1. 
+Go to the **Platform metadata credentials** section. Depending on your current configuration, you may see one of the following:
+    - If no platform metadata credentials are configured yet, the credentials form is immediately in edit mode.
+    - If you previously canceled the form and see **Add credentials** , click the button to reopen the form.
+    - If you have multiple connections that reference the same account identifier, you will only be prompted to add platform metadata credentials to one of them. Other connections using the same account identifier will display a message indicating that platform metadata credentials are already configured.
+  2. 
+Add credentials with permissions to the warehouse tables. Expand each connection to see the permissions required.
+5. 
+6. 
+Verify that **Cost insights** is enabled under**Features** . This feature is enabled by default when you configure platform metadata credentials.
+7. 
+Click **Save** .
 
 ## Configure Cost Insights settings (optional)
 
@@ -73,16 +77,16 @@ Click **Save**.
 
 By default, dbt uses standard warehouse pricing, which you can override if you have custom pricing agreements. Databricks and Amazon Redshift do not have default values. The default values vary by warehouse:
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 To change the default value:
 
-- Click your account name at the bottom of the left-side menu and click **Account settings**.
-- Under **Settings**, go to**Connections**.
-- Select the connection where you want to configure Cost Insights settings.
-- Go to the **Cost Insights settings**section.
-- Enter your custom value in the **Price per credit**field.
-- Click **Save**.
+1. Click your account name at the bottom of the left-side menu and click **Account settings** .
+2. Under **Settings** , go to**Connections** .
+3. Select the connection where you want to configure Cost Insights settings.
+4. Go to the **Cost Insights settings** section.
+5. Enter your custom value in the **Price per credit** field.
+6. Click **Save** .
 
 These custom values will apply to all future cost calculations for this connection. If you clear these values, they will reset to the default warehouse pricing.
 
@@ -102,12 +106,12 @@ For accounts already using dbt State or state-aware orchestration before Cost In
 
 To disable Cost Insights, you must have an administrator role.
 
-- Click your account name at the bottom of the left-side menu and click **Account settings**.
-- Under **Settings**, go to**Connections**.
-- Select the connection where you want to disable Cost Insights.
-- Go to **Platform metadata credentials**and click**Edit**.
-- Go to the **Features**section and clear the**Cost Insights**option.
-- Click **Save**.
+1. Click your account name at the bottom of the left-side menu and click **Account settings** .
+2. Under **Settings** , go to**Connections** .
+3. Select the connection where you want to disable Cost Insights.
+4. Go to **Platform metadata credentials** and click**Edit** .
+5. Go to the **Features** section and clear the**Cost Insights** option.
+6. Click **Save** .
 
 ## Was this page helpful?
 

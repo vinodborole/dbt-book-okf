@@ -3,7 +3,7 @@ type: Web Page
 title: 2022 dbt platform release notes | dbt Developer Hub
 description: dbt platform release notes for 2022
 resource: https://docs.getdbt.com/docs/dbt-versions/2022-release-notes
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # 2022 dbt platform release notes
@@ -58,15 +58,15 @@ The refreshed version of the Studio IDE has launched four brand-new additional f
 
 The new features are:
 
-- **Formatting**— Format your dbt SQL files to a single code style with a click of a button. This uses the tool- [sqlfmt](https://github.com/tconbeer/sqlfmt).
-- **Git diff view**— Highlights the changes in a file before opening a pull request.
-- **dbt autocomplete**— There are four new types of autocomplete features to help you develop faster:- Use `ref`to autocomplete your model names
-- Use `source`to autocomplete your source name + table name
-- Use `macro`to autocomplete your arguments
-- Use `env var`to autocomplete env var
- 
+- **Formatting** — Format your dbt SQL files to a single code style with a click of a button. This uses the tool[sqlfmt](https://github.com/tconbeer/sqlfmt) .
+- **Git diff view** — Highlights the changes in a file before opening a pull request.
+- **dbt autocomplete** — There are four new types of autocomplete features to help you develop faster:
+  - Use `ref` to autocomplete your model names
+  - Use `source` to autocomplete your source name + table name
+  - Use `macro` to autocomplete your arguments
+  - Use `env var` to autocomplete env var
 - Use 
-- **Dark mode**— Use dark mode in the Studio IDE for low-light environments.
+- **Dark mode** —  Use dark mode in the Studio IDE for low-light environments.
 
 Read more about all the [Cloud Studio IDE features](/docs/platform/studio-ide/develop-in-studio#studio-ide-features).
 
@@ -202,7 +202,7 @@ Service tokens can now be assigned granular permissions to enforce least privile
 
 #### New products and features
 
-- We are joining the [GitHub secret scanning partner program](https://docs.github.com/en/developers/overview/secret-scanning-partner-program)to better secure your token against accidental public exposure and potential fraudulent usage.
+- We are joining the [GitHub secret scanning partner program](https://docs.github.com/en/developers/overview/secret-scanning-partner-program) to better secure your token against accidental public exposure and potential fraudulent usage.
 
 #### Bug fixes
 

@@ -8,7 +8,7 @@ description: A dbt project informs dbt about the context of your project and how
   can organize your project in any way that meets the needs of your organization and
   data pipeline.
 resource: https://docs.getdbt.com/docs/build/projects
-timestamp: '2026-07-13T08:44:58.294552+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # About dbt projects
@@ -17,13 +17,13 @@ A dbt project informs dbt about the context of your project and how to transform
 
 At a minimum, all a project needs is the `dbt_project.yml` project configuration file. dbt supports a number of different resources, so a project may also include:
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 When building out the structure of your project, you should consider these impacts on your organization's workflow:
 
-- **How would people run dbt commands**— Selecting a path
-- **How would people navigate within the project**— Whether as developers in the Studio IDE or stakeholders from the docs
-- **How would people configure the models**— Some bulk configurations are easier done at the directory level so people don't have to remember to do everything in a config block with each new model
+- **How would people run dbt commands** — Selecting a path
+- **How would people navigate within the project** — Whether as developers in the Studio IDE or stakeholders from the docs
+- **How would people configure the models** — Some bulk configurations are easier done at the directory level so people don't have to remember to do everything in a config block with each new model
 
 ## Project configuration
 
@@ -31,7 +31,7 @@ Every dbt project includes a project configuration file called `dbt_project.yml`
 
 Edit `dbt_project.yml` to set up common project configurations such as:
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 For complete details on project configurations, see [dbt_project.yml](/reference/dbt_project.yml).
 
@@ -41,18 +41,18 @@ You can use the Project subdirectory option in dbt to specify a subdirectory in 
 
 To use the Project subdirectory option in dbt, follow these steps:
 
-- 
-Click your account name in the bottom left and select **Your profile**.
-- 
-Under **Projects**, select the project you want to configure as a project subdirectory.
-- 
-Select **Edit**on the lower right-hand corner of the page.
-- 
-In the **Project subdirectory**field, add the name of the subdirectory. For example, if your project YAML files are located in a subdirectory called`<repository>/finance`, you would enter`finance`as the subdirectory.- You can also reference nested subdirectories. For example, if your project YAML files are located in `<repository>/teams/finance`, you would enter`teams/finance`as the subdirectory.**Note**: You do not need a leading or trailing`/`in the Project subdirectory field.
- 
-- You can also reference nested subdirectories. For example, if your project YAML files are located in 
-- 
-Click **Save**when you've finished.
+1. 
+Click your account name in the bottom left and select **Your profile** .
+2. 
+Under **Projects** , select the project you want to configure as a project subdirectory.
+3. 
+Select **Edit** on the lower right-hand corner of the page.
+4. 
+In the **Project subdirectory** field, add the name of the subdirectory. For example, if your project YAML files are located in a subdirectory called`<repository>/finance` , you would enter`finance` as the subdirectory.
+  - You can also reference nested subdirectories. For example, if your project YAML files are located in `<repository>/teams/finance` , you would enter`teams/finance` as the subdirectory.**Note** : You do not need a leading or trailing`/` in the Project subdirectory field.
+5. You can also reference nested subdirectories. For example, if your project YAML files are located in 
+6. 
+Click **Save** when you've finished.
 
 After configuring the Project subdirectory option, dbt will use it as the root directory for your dbt project. This means that dbt commands, such as `dbt run` or `dbt test`, will operate on files within the specified subdirectory. If there is no `dbt_project.yml` file in the Project subdirectory, you will be prompted to initialize the dbt project.
 

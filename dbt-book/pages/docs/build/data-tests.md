@@ -4,7 +4,7 @@ title: Add data tests to your DAG | dbt Developer Hub
 description: Configure dbt data tests to assess the quality of your input data and
   ensure accuracy in resulting datasets.
 resource: https://docs.getdbt.com/docs/build/data-tests
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Add data tests to your DAG
@@ -13,7 +13,7 @@ timestamp: '2026-07-27T09:26:00.902932+00:00'
 
 ## Related reference docs
 
-Tests are now called data tests to disambiguate from [unit tests](/docs/build/unit-tests). The YAML key `tests:` is still supported as an alias for `data_tests:`. Refer to [New  data_tests: syntax](#new-data_tests-syntax) for more information.
+Tests are now called data tests to disambiguate from [unit tests](/docs/build/unit-tests). The YAML key `tests:` is still supported as an alias for `data_tests:`. Refer to [New `data_tests:` syntax](#new-data_tests-syntax) for more information.
 
 ## Overview
 
@@ -27,8 +27,8 @@ Like almost everything in dbt, data tests are SQL queries. In particular, they a
 
 There are two ways of defining data tests in dbt:
 
-- A **singular**data test, in its simplest form, is when you write a SQL query that returns failing rows, you can save that query in a`.sql`file within your[test directory](/reference/project-configs/test-paths). It's now a data test, and it will be executed by the`dbt test`command.
-- A **generic**data test is a parameterized query that accepts arguments. The test query is defined in a special`test`block (like a[macro](/docs/build/jinja-macros)). Once defined, you can reference the generic test by name throughout your`.yml`files—define it on models, columns, sources, snapshots, and seeds. dbt ships with four generic data tests built in, and we think you should use them!
+- A **singular** data test, in its simplest form, is when you write a SQL query that returns failing rows, you can save that query in a`.sql` file within your[test directory](/reference/project-configs/test-paths) . It's now a data test, and it will be executed by the`dbt test` command.
+- A **generic** data test is a parameterized query that accepts arguments. The test query is defined in a special`test` block (like a[macro](/docs/build/jinja-macros) ). Once defined, you can reference the generic test by name throughout your`.yml` files—define it on models, columns, sources, snapshots, and seeds. dbt ships with four generic data tests built in, and we think you should use them!
 
 Defining data tests is a great way to confirm that your outputs and inputs are as expected, and helps prevent regressions when your code changes. Because you can use them over and over again, making similar assertions with minor variations, generic data tests tend to be much more common—they should make up the bulk of your dbt data testing suite. That said, both ways of defining data tests have their time and place.
 
@@ -55,7 +55,7 @@ The test name is the file name: `assert_total_payment_amount_is_positive`.
 Note:
 
 - Omit semicolons (;) at the end of the SQL statement in your singular test files, as they can cause your data test to fail.
-- Singular data tests placed in the tests directory are automatically executed when running `dbt test`. Don't reference singular tests in`model_name.yml`, as they are not treated as generic tests or macros, and doing so will result in an error.
+- Singular data tests placed in the tests directory are automatically executed when running `dbt test` . Don't reference singular tests in`model_name.yml` , as they are not treated as generic tests or macros, and doing so will result in an error.
 
 To add a description to a singular data test in your project, add a `.yml` file to your `tests` directory, for example, `tests/schema.yml` with the following content:
 
@@ -123,20 +123,14 @@ models:
 
 In plain English, these data tests translate to:
 
-- `unique`: the- `order_id`column in the- `orders`model should be unique
-- `not_null`: the- `order_id`column in the- `orders`model should not contain null values
-- `accepted_values`: the- `status`column in the- `orders`model should be one of- `'placed'`,- `'shipped'`,- `'completed'`, or- `'returned'`
-- `relationships`: each- `customer_id`in the- `orders`model exists as an- `id`in the- `customers`table (also known as referential integrity)
+- `unique` : the`order_id` column in the`orders` model should be unique
+- `not_null` : the`order_id` column in the`orders` model should not contain null values
+- `accepted_values` : the`status` column in the`orders` model should be one of`'placed'` ,`'shipped'` ,`'completed'` , or`'returned'`
+- `relationships` : each`customer_id` in the`orders` model exists as an`id` in the`customers` table (also known as referential integrity)
 
 Behind the scenes, dbt constructs a `select` query for each data test, using the parameterized query from the generic test block. These queries return the rows where your assertion is *not* true; if the test returns zero rows, your assertion passes.
 
-You can find more information about these data tests, and additional configurations (including [ severity](/reference/resource-configs/severity) and 
-
-[) in the](/reference/resource-configs/tags)
-
-`tags`[reference section](/reference/resource-properties/data-tests). You can also add descriptions to the Jinja macro that provides the core logic of a generic data test. Refer to the
-
-[Add description to generic data test logic](/best-practices/writing-custom-generic-tests#add-description-to-generic-data-test-logic)for more information.
+You can find more information about these data tests, and additional configurations (including [`severity`](/reference/resource-configs/severity) and [`tags`](/reference/resource-configs/tags)) in the [reference section](/reference/resource-properties/data-tests). You can also add descriptions to the Jinja macro that provides the core logic of a generic data test. Refer to the [Add description to generic data test logic](/best-practices/writing-custom-generic-tests#add-description-to-generic-data-test-logic) for more information.
 
 ### More generic data tests
 
@@ -148,7 +142,7 @@ There are generic data tests defined in some open-source packages, such as [dbt-
 
 To add a generic (or "schema") data test to your project:
 
-- Add a `.yml`file to your`models`directory, for example,`models/schema.yml`, with the following content (you may need to adjust the`name:`values for an existing model)
+1. Add a `.yml` file to your`models` directory, for example,`models/schema.yml` , with the following content (you may need to adjust the`name:` values for an existing model)
 
 models:
 
@@ -164,7 +158,7 @@ models:
 
           - not_null
 
-- Run the `dbt test`command
+1. Run the [`dbt test` command](/reference/commands/test) :
 
 ```
 $ dbt test
@@ -180,10 +174,9 @@ Found 3 models, 2 tests, 0 snapshots, 0 analyses, 130 macros, 0 operations, 0 se
 Completed successfully
 Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
 ```
-- Check out the SQL dbt is running by either:
-- **dbt:**checking the Details tab.
-- **dbt Core:**checking the- `target/compiled`directory
- 
+1. Check out the SQL dbt is running by either:
+  - **dbt:** checking the Details tab.
+  - **dbt Core:** checking the`target/compiled` directory
 
 **Unique test**
 
@@ -238,16 +231,14 @@ In dbt Core (v1.9+), you can also use `dbt test --resource-type test`. For more 
 
 ## Storing data test failures
 
-Normally, a data test query will calculate failures as part of its execution. If you set the optional `--store-failures` flag, the [ store_failures](/reference/resource-configs/store_failures), or the 
+Normally, a data test query will calculate failures as part of its execution. If you set the optional `--store-failures` flag, the [`store_failures`](/reference/resource-configs/store_failures), or the [`store_failures_as`](/reference/resource-configs/store_failures_as) configs, dbt will first save the results of a test query to a table in the database, and then query that table to calculate the number of failures.
 
-[configs, dbt will first save the results of a test query to a table in the database, and then query that table to calculate the number of failures.](/reference/resource-configs/store_failures_as)
-
-`store_failures_as`This workflow allows you to query and examine failing records much more quickly in development:
+This workflow allows you to query and examine failing records much more quickly in development:
 
 Note that, if you choose to store data test failures:
 
-- Test result tables are created in a schema suffixed or named `dbt_test__audit`, by default. It is possible to change this value by setting a`schema`config. (For more details on schema naming, see[using custom schemas](/docs/build/custom-schemas).)
-- A test's results will always **replace**previous failures for the same test.
+- Test result tables are created in a schema suffixed or named `dbt_test__audit` , by default. It is possible to change this value by setting a`schema` config. (For more details on schema naming, see[using custom schemas](/docs/build/custom-schemas) .)
+- A test's results will always **replace** previous failures for the same test.
 
 ## New `data_tests:` syntax
 

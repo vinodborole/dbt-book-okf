@@ -4,7 +4,7 @@ title: What is dbt? | dbt Developer Hub
 description: dbt transforms raw warehouse data into trusted data products and brings
   purpose-built AI to every stage of the analytics development lifecycle.
 resource: https://docs.getdbt.com/docs/introduction
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # What is dbt?
@@ -20,7 +20,7 @@ You can use dbt and its [framework](#dbt-framework) to:
 - Centralize and modularize your analytics code, while also providing your data team with guardrails typically found in software engineering workflows.
 - Collaborate on data models to safely deploy and monitor data transformations in production.
 - Apply software engineering best practices like version control, testing, modularity, CI/CD, and documentation to analytics workflows.
-- Build idempotent transformations that are safe to rerun and produce consistent results. Learn more about [Idempotence in dbt](/best-practices/idempotence).
+- Build idempotent transformations that are safe to rerun and produce consistent results. Learn more about [Idempotence in dbt](/best-practices/idempotence) .
 
 Backed by a 100,000+ member [community](/community/join), dbt helps teams build high-quality, trustworthy data pipelines faster.
 
@@ -35,9 +35,9 @@ Use the dbt framework to quickly and collaboratively transform data and deploy a
 The dbt framework is composed of a *language* and an *engine*:
 
 - 
-The *dbt language*is the code you write in your dbt project — SQL select statements, Jinja templating, YAML configs, tests, and more. It's the standard for the data industry and the foundation of the dbt framework.
+The *dbt language* is the code you write in your dbt project — SQL select statements, Jinja templating, YAML configs, tests, and more. It's the standard for the data industry and the foundation of the dbt framework.
 - 
-The *dbt engine*compiles your project, executes your transformation graph, and produces metadata. Today, the current Rust-based version generation is v2. By default, installing dbt gives you SQL comprehension, editor features, and richer development workflows.
+The *dbt engine* compiles your project, executes your transformation graph, and produces metadata. Today, the current Rust-based version generation is v2. By default, installing dbt gives you SQL comprehension, editor features, and richer development workflows.
 
 ### dbt versions
 
@@ -47,8 +47,8 @@ dbt has two major versions: v1 and v2.
 
 | Version | What it is | 
 |---|---|
-| v2Recommended | The current Rust-based generation of dbt, built for the full modern development experience and powered by an open-source runtime. Many features work right away. Some advanced capabilities unlock with a free sign-in — see [Fusion availability](/docs/fusion/fusion-availability)for the full breakdown or[upgrade to v2](/docs/dbt-versions/core-upgrade/upgrading-to-v2). | 
-| v1 | The original Python-based generation of dbt, still maintained as dbt Core v1.x. | 
+| **v2***Recommended* | The current Rust-based generation of dbt, built for the full modern development experience and powered by an open-source runtime. Many features work right away. Some advanced capabilities unlock with a free sign-in — see [Fusion availability](/docs/fusion/fusion-availability) for the full breakdown or[upgrade to v2](/docs/dbt-versions/core-upgrade/upgrading-to-v2) . | 
+| **v1** | The original Python-based generation of dbt, still maintained as dbt Core v1.x. | 
 
 Refer to the [Licensing FAQs](https://www.getdbt.com/licenses-faq) for more info.
 
@@ -56,7 +56,7 @@ Refer to the [Licensing FAQs](https://www.getdbt.com/licenses-faq) for more info
 
 You can use dbt in different ways depending on your needs:
 
-- [With the dbt platform](#dbt-platform)(recommended for most users)
+- [With the dbt platform](#dbt-platform) (recommended for most users)
 - [Locally from your command line or code editor](#dbt-local-development)
 
 ### dbt platform
@@ -71,23 +71,23 @@ Learn more about [dbt platform features](/docs/platform/about-platform/dbt-platf
 
 [Install dbt](/docs/local/install-dbt) to run v2 locally from the command line, powered by an open-source runtime.
 
-For the best development experience, we recommend pairing v2 with the [dbt VS Code extension](/docs/about-dbt-extension) for autocomplete, inline errors, and lineage as you work. You can also run [ dbt login](/reference/commands/login) to unlock additional capabilities and create a free dbt platform account.
+For the best development experience, we recommend pairing v2 with the [dbt VS Code extension](/docs/about-dbt-extension) for autocomplete, inline errors, and lineage as you work. You can also run [`dbt login`](/reference/commands/login) to unlock additional capabilities and create a free dbt platform account.
 
 Other ways to run self-hosted dbt:
 
-- [dbt Core v1.x](/docs/local/install-dbt?version=1.0): The original Python-based CLI.
-- [dbt Core v2.x](/docs/local/install-dbt-core-v2): dbt Core 2.0, the free, fully open-source (Apache 2.0) distribution of the new Rust-based dbt engine. Typically for organizations with a strict requirement to use this OSS runtime.
+- [dbt Core v1.x](/docs/local/install-dbt?version=1.0) : The original Python-based CLI.
+- [dbt Core v2.x](/docs/local/install-dbt-core-v2) : dbt Core 2.0, the free, fully open-source (Apache 2.0) distribution of the new Rust-based dbt engine. Typically for organizations with a strict requirement to use this OSS runtime.
 
 ## Why use dbt
 
 As a dbt user, your main focus will be on writing models (select queries) that reflect core business logic – there's no need to write boilerplate code to create tables and views, or to define the order of execution of your models. Instead, dbt handles turning these models into objects in your warehouse for you.
 
-- **No boilerplate**: Write business logic with just a SQL- `select`statement or a Python DataFrame. dbt handles materialization, transactions, DDL, and schema changes.
-- **Modular and reusable**: Build data models that can be referenced in subsequent work. Change a model once and the change propagates to all its dependencies, so you can publish canonical business logic without reimplementing it.
-- **Fast builds**: Use- [incremental models](/docs/build/incremental-models)and leverage metadata to optimize long-running models.
-- **Tested and documented**— Write- [data quality tests](/docs/build/data-tests)on your underlying data and auto-generate- [documentation](/docs/build/documentation)alongside your code.
-- **Software engineering workflows**: Version control, branching, pull requests, CI/CD, and- [package management](/docs/build/packages)for your data pipelines. Write DRYer code with- [macros](/docs/build/jinja-macros)and- [hooks](/docs/build/hooks-operations).
-- **AI-powered development**: Use- [dbt Wizard](/docs/platform/wizard-overview)to investigate, build, validate, and ship from natural language. dbt Wizard is grounded in your project's full context, validates its own work against lineage and tests, and includes governance and audit trails by default.
+- **No boilerplate** : Write business logic with just a SQL`select` statement or a Python DataFrame. dbt handles materialization, transactions, DDL, and schema changes.
+- **Modular and reusable** : Build data models that can be referenced in subsequent work. Change a model once and the change propagates to all its dependencies, so you can publish canonical business logic without reimplementing it.
+- **Fast builds** : Use[incremental models](/docs/build/incremental-models) and leverage metadata to optimize long-running models.
+- **Tested and documented** — Write[data quality tests](/docs/build/data-tests) on your underlying data and auto-generate[documentation](/docs/build/documentation) alongside your code.
+- **Software engineering workflows** : Version control, branching, pull requests, CI/CD, and[package management](/docs/build/packages) for your data pipelines. Write DRYer code with[macros](/docs/build/jinja-macros) and[hooks](/docs/build/hooks-operations) .
+- **AI-powered development** : Use[dbt Wizard](/docs/platform/wizard-overview) to investigate, build, validate, and ship from natural language. dbt Wizard is grounded in your project's full context, validates its own work against lineage and tests, and includes governance and audit trails by default.
 
 ## Related docs
 

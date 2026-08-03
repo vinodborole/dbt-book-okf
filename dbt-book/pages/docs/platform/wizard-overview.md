@@ -4,7 +4,7 @@ title: Overview of dbt Wizard | dbt Developer Hub
 description: dbt Wizard is an AI agent purpose-built for governed data development
   in dbt — available in the dbt platform and from your terminal.
 resource: https://docs.getdbt.com/docs/platform/wizard-overview
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # About dbt Wizard
@@ -17,11 +17,11 @@ Think of it like a map of your city: dbt Wizard knows how everything connects be
 
 dbt Wizard comes with the following capabilities:
 
-- **Project understanding:**A native dbt metadata engine for lineage, contracts, tests, and runtime context
-- **Impact awareness:**Checks upstream and downstream dependencies before you change code
-- **Safe validation:**Compiles and builds changes before review
-- **Complete workflow:**Investigate, change, validate, and review in one place
-- **Setup and governance:**Works out of the box with dbt governance built in
+- **Project understanding:** A native dbt metadata engine for lineage, contracts, tests, and runtime context
+- **Impact awareness:** Checks upstream and downstream dependencies before you change code
+- **Safe validation:** Compiles and builds changes before review
+- **Complete workflow:** Investigate, change, validate, and review in one place
+- **Setup and governance:** Works out of the box with dbt governance built in
 
 For recommended workflows on real project tasks — understanding a project, validating changes, debugging a failed job, and more — refer to [How to use dbt Wizard in your dbt project](/best-practices/how-to-use-wizard/wizard-1-intro).
 
@@ -35,7 +35,7 @@ The following table shows where dbt Wizard is available, the AI keys each surfac
 
 | Where | Status | AI provider keys | Availability and cost | 
 |---|---|---|---|
-| [dbt platform — Studio IDE](/docs/dbt-ai/wizard-ide) | Public preview | Managed keys, or BYOK | Managed usage is included with [dbt AI](/docs/platform/billing/dbt-ai-usage)by plan (not available on Developer). BYOK is available on Enterprise and Enterprise+. | 
+| [dbt platform — Studio IDE](/docs/dbt-ai/wizard-ide) | Public preview | Managed keys, or BYOK | Managed usage is included with [dbt AI](/docs/platform/billing/dbt-ai-usage) by plan (not available on Developer). BYOK is available on Enterprise and Enterprise+. | 
 | [dbt platform — dbt Wizard home tab](/docs/platform/wizard-home) | Public beta | Managed keys, or BYOK | Same as Studio IDE. | 
 | [Terminal (CLI)](/docs/dbt-ai/wizard-cli) | Public beta | BYOK, or OpenAI subscription | You pay your AI provider directly. Works with or without a dbt platform account. | 
 
@@ -50,19 +50,19 @@ dbt Wizard supports different AI providers depending on where you use it.
 | Provider | dbt Wizard in dbt platform | dbt Wizard CLI | 
 |---|---|---|
 | [OpenAI](https://openai.com/policies/row-terms-of-use/) | ✓ (managed or BYOK) | ✓ (OpenAI subscription or BYOK) | 
-| [Anthropic](https://www.anthropic.com/legal/consumer-terms)† | ✓ (BYOK) | ✓ (BYOK) | 
-| [Azure AI Foundry](https://www.microsoft.com/licensing/terms)/ Azure OpenAI | ✓ (BYOK) | ✓ (BYOK) | 
+| [Anthropic](https://www.anthropic.com/legal/consumer-terms)<sup>†</sup> | ✓ (BYOK) | ✓ (BYOK) | 
+| [Azure AI Foundry](https://www.microsoft.com/licensing/terms) / Azure OpenAI | ✓ (BYOK) | ✓ (BYOK) | 
 | [AWS Bedrock](https://aws.amazon.com/service-terms/) | - | ✓ (BYOK) | 
 | [Google Gemini](https://ai.google.dev/gemini-api/terms) | - | ✓ (BYOK) | 
 | [Snowflake Cortex](https://www.snowflake.com/en/legal/terms-of-service/) | - | ✓ (BYOK) | 
 | [Databricks Unity AI Gateway](https://www.databricks.com/legal/mcsa) | - | ✓ (BYOK) | 
 
-† *Anthropic enterprise and subscription licenses (such as Claude Enterprise) aren't supported per Anthropic's  terms of service. BYOK requires an Anthropic API key.*
+<sup>†</sup> *Anthropic enterprise and subscription licenses (such as Claude Enterprise) aren't supported per Anthropic's [terms of service](https://www.anthropic.com/legal/consumer-terms). BYOK requires an Anthropic API key.*
 
 Refer to the following pages for more information:
 
-- [Configure dbt platform](/docs/platform/wizard-byok-platform)integrations in account settings.
-- [Configure BYOK for the CLI](/docs/dbt-ai/wizard-byok)by running- `wizard providers configure PROVIDER_NAME`and follow the prompts.
+- [Configure dbt platform](/docs/platform/wizard-byok-platform) integrations in account settings.
+- [Configure BYOK for the CLI](/docs/dbt-ai/wizard-byok) by running`wizard providers configure PROVIDER_NAME` and follow the prompts.
 
 ## Choose a dbt Wizard experience
 
@@ -72,8 +72,8 @@ A terminal-based agent for governed data development in dbt, whether your team u
 
 If you've never used the terminal before, check out the [terminal guide](/guides/terminal-guide). Some tips include:
 
-- Enter `/`to see the available commands or try out`/overview`to get a quick summary of your project.
-- Press `Shift+Tab`to cycle through collaboration modes.
+- Enter `/` to see the available commands or try out`/overview` to get a quick summary of your project.
+- Press `Shift+Tab` to cycle through collaboration modes.
 
 Install dbt Wizard as `wizard` on your `PATH` using the curl script for your operating system:
 
@@ -102,32 +102,30 @@ Leverage agentic capabilities in the home app or [Studio IDE](/docs/dbt-ai/wizar
 
 To get started:
 
-- Make sure an admin has [enabled](/docs/platform/enable-dbt-ai)dbt Wizard.
-- Navigate to the dbt Wizard icon in the left sidebar of the dbt platform.
-- Open a project in [Studio IDE](/docs/dbt-ai/wizard-ide)or the home app.
-- Try a prompt, such as:
-- `summarize what this project does`
-- `list all models with no tests`
-- `add not_null and unique tests to the primary key of stg_customers`
- 
+1. Make sure an admin has [enabled](/docs/platform/enable-dbt-ai) dbt Wizard.
+2. Navigate to the dbt Wizard icon in the left sidebar of the dbt platform.
+3. Open a project in [Studio IDE](/docs/dbt-ai/wizard-ide) or the home app.
+4. Try a prompt, such as:
+  - `summarize what this project does`
+  - `list all models with no tests`
+  - `add not_null and unique tests to the primary key of stg_customers`
 
 Refer to [Use cases and examples](/docs/dbt-ai/wizard-use-cases) for more prompts.
 
 (Be warned, the wizard has been known to
 
-.)## Next steps
+.)
+## Next steps
 
-Now that you know where to start, continue with ** Use self-hosted dbt Wizard** for installation and onboarding, or 
+Now that you know where to start, continue with **[Use self-hosted dbt Wizard](/docs/dbt-ai/wizard-quickstart)** for installation and onboarding, or **[Enable AI features in dbt platform](/docs/platform/enable-dbt-ai)** for the platform setup flow.
 
-**for the platform setup flow.**
+## Related docs
 
-[Enable AI features in dbt platform](/docs/platform/enable-dbt-ai)## Related docs
-
-- [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide)— generate docs, tests, semantic models, SQL, and delegate end-to-end model work
-- [Use skills in the dbt platform](/docs/dbt-ai/wizard-platform-skills)— give dbt Wizard reusable instructions for your project
-- [Use MCP servers with dbt Wizard CLI](/docs/dbt-ai/wizard-mcp)— connect the dbt Wizard CLI to more tools and context
-- [Migrate to dbt Wizard](/docs/dbt-ai/wizard-migrate)— switch from Claude Code, Cursor, or another AI agent to dbt Wizard
-- [Data & Privacy in the dbt platform](/docs/dbt-ai/wizard-platform-privacy-data)— understand how dbt Wizard in the dbt platform handles privacy and data
+- [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide) — generate docs, tests, semantic models, SQL, and delegate end-to-end model work
+- [Use skills in the dbt platform](/docs/dbt-ai/wizard-platform-skills) — give dbt Wizard reusable instructions for your project
+- [Use MCP servers with dbt Wizard CLI](/docs/dbt-ai/wizard-mcp) — connect the dbt Wizard CLI to more tools and context
+- [Migrate to dbt Wizard](/docs/dbt-ai/wizard-migrate) — switch from Claude Code, Cursor, or another AI agent to dbt Wizard
+- [Data & Privacy in the dbt platform](/docs/dbt-ai/wizard-platform-privacy-data) — understand how dbt Wizard in the dbt platform handles privacy and data
 
 Want to see dbt Wizard in action? Check out the [demo video](https://www.youtube.com/watch?v=-lIzh1xQWMA).
 
@@ -135,7 +133,7 @@ We'd love to hear how dbt Wizard is working for you. Share your feedback by eith
 
 Thanks so much for your help in improving dbt Wizard and dbt data development!
 
-*dbt Wizard is available in Studio IDE as a public preview feature, and as a standalone beta feature across the managed dbt platform. However, certain customers may have disabled experimental features, in which case, they can use Wizard CLI via terminal-access and will continue to have access to dbt Copilot until dbt Wizard is released as generally available to all customers.  Contact dbt Support with any questions.*
+*dbt Wizard is available in Studio IDE as a public preview feature, and as a standalone beta feature across the managed dbt platform. However, certain customers may have disabled experimental features, in which case, they can use Wizard CLI via terminal-access and will continue to have access to dbt Copilot until dbt Wizard is released as generally available to all customers. [Contact dbt Support](mailto:support@getdbt.com) with any questions.*
 
 Please contact dbt Support with any questions
 

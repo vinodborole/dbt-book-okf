@@ -3,7 +3,7 @@ type: Web Page
 title: Account settings in dbt | dbt Developer Hub
 description: Learn how to enable account settings for your dbt users.
 resource: https://docs.getdbt.com/docs/platform/account-settings
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Account settings in dbt
@@ -24,10 +24,10 @@ dbt caches your project's Git repo after each successful run and retains it for 
 
 dbt will use the cached copy of your project's Git repo under these circumstances:
 
-- Outages from third-party services (for example, the [dbt package hub](https://hub.getdbt.com/)).
+- Outages from third-party services (for example, the [dbt package hub](https://hub.getdbt.com/) ).
 - Git authentication fails.
-- There are syntax errors in the `packages.yml`file. You can set up and use[continuous integration (CI)](/docs/deploy/continuous-integration)to find these errors sooner.
-- If a package doesn't work with the current dbt version. You can set up and use [continuous integration (CI)](/docs/deploy/continuous-integration)to identify this issue sooner.
+- There are syntax errors in the `packages.yml` file. You can set up and use[continuous integration (CI)](/docs/deploy/continuous-integration) to find these errors sooner.
+- If a package doesn't work with the current dbt version. You can set up and use [continuous integration (CI)](/docs/deploy/continuous-integration) to identify this issue sooner.
 - Note, Git repository caching should not be used for CI jobs. CI jobs are designed to test the latest code changes in a pull request and ensure your code is up to date. Using a cached copy of the repo in CI jobs could result in stale code being tested.
 
 To use, select the **Enable repository caching** option from your account settings.
@@ -72,7 +72,7 @@ When **Enable global account discovery** is on, users can discover all accounts 
 
 `login.dbt.com` is currently available for multi-tenant accounts with an account-specific domain (for example, `abc123.us1.dbt.com`). Support for single-tenant accounts is coming soon. In the meantime, single-tenant users can sign in directly using their account **Access URL** (like `MY_COMPANY.us1.dbt.com`).
 
-OAuth clients such as [dbt CLI](/docs/platform/dbt-cli-installation), the [dbt VS Code extension](/docs/about-dbt-extension?version=2.0), and [dbt MCP](/docs/dbt-ai/about-mcp) have not yet been updated to use `login.dbt.com` and continue to authenticate through their account [ Access URL](/docs/platform/about-platform/access-regions-ip-addresses).
+OAuth clients such as [dbt CLI](/docs/platform/dbt-cli-installation), the [dbt VS Code extension](/docs/about-dbt-extension?version=2.0), and [dbt MCP](/docs/dbt-ai/about-mcp) have not yet been updated to use `login.dbt.com` and continue to authenticate through their account [**Access URL**](/docs/platform/about-platform/access-regions-ip-addresses).
 
 Disabling this setting means users must know their [account URL](/docs/platform/about-platform/access-regions-ip-addresses#accessing-your-account) to log in; they will not see a list of accounts at login.
 
@@ -84,10 +84,10 @@ You can view historical project settings changes over the last 90 days.
 
 To view the change history:
 
-- Click your account name at the bottom of the left-side menu and click **Account settings**.
-- Click **Projects**.
-- Click a **project name**.
-- Click **History**.
+1. Click your account name at the bottom of the left-side menu and click **Account settings** .
+2. Click **Projects** .
+3. Click a **project name** .
+4. Click **History** .
 
 ## Was this page helpful?
 

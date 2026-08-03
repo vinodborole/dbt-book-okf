@@ -4,14 +4,14 @@ title: dbt AI FAQs | dbt Developer Hub
 description: Answers to common questions about dbt AI features, including dbt Wizard
   and dbt Copilot.
 resource: https://docs.getdbt.com/docs/dbt-ai/dbt-ai-faqs
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # dbt AI FAQs
 
 Answers to common questions about dbt AI features, including dbt Wizard and dbt Copilot.
 
-*dbt Wizard is available in Studio IDE as a public preview feature, and as a standalone beta feature across the managed dbt platform. However, certain customers may have disabled experimental features, in which case, they can use Wizard CLI via terminal-access and will continue to have access to dbt Copilot until dbt Wizard is released as generally available to all customers.  Contact dbt Support with any questions.*
+*dbt Wizard is available in Studio IDE as a public preview feature, and as a standalone beta feature across the managed dbt platform. However, certain customers may have disabled experimental features, in which case, they can use Wizard CLI via terminal-access and will continue to have access to dbt Copilot until dbt Wizard is released as generally available to all customers. [Contact dbt Support](mailto:support@getdbt.com) with any questions.*
 
 Please contact dbt Support with any questions
 
@@ -35,8 +35,8 @@ In the CLI, you can use dbt Wizard from your terminal for local development work
 
 dbt Wizard is available in the dbt platform and as a terminal CLI.
 
-- In the platform, you can use dbt Wizard in the [Studio IDE](/docs/dbt-ai/wizard-ide)for governed data development in dbt.
-- In the CLI, use the [dbt Wizard CLI](/docs/dbt-ai/about-dbt-wizard-cli)for local development and automation.
+- In the platform, you can use dbt Wizard in the [Studio IDE](/docs/dbt-ai/wizard-ide) for governed data development in dbt.
+- In the CLI, use the [dbt Wizard CLI](/docs/dbt-ai/about-dbt-wizard-cli) for local development and automation.
 
 To use dbt Wizard in the platform, you need a dbt [Starter, Enterprise, or Enterprise+ account](https://www.getdbt.com/contact), and an admin must [enable dbt Wizard](/docs/platform/enable-dbt-ai) for your account.
 

@@ -4,14 +4,14 @@ title: Jinja and macros | dbt Developer Hub
 description: Enhance your SQL with Jinja and macros when developing in dbt to create
   reusable, modular logic.
 resource: https://docs.getdbt.com/docs/build/jinja-macros
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Jinja and macros
 
 ## Related reference docs
 
-- [Jinja Template Designer Documentation](https://jinja.palletsprojects.com/page/templates/)(external link)
+- [Jinja Template Designer Documentation](https://jinja.palletsprojects.com/page/templates/) (external link)
 - [dbt Jinja context](/reference/dbt-jinja-functions-context-variables)
 - [Macro properties](/reference/macro-properties)
 
@@ -23,16 +23,15 @@ Using Jinja turns your dbt project into a programming environment for SQL, givin
 
 For example, with Jinja, you can:
 
-- Use control structures (for example, `if`statements and`for`loops) in SQL
-- Use [environment variables](/reference/dbt-jinja-functions/env_var)in your dbt project for production deployments
+- Use control structures (for example, `if` statements and`for` loops) in SQL
+- Use [environment variables](/reference/dbt-jinja-functions/env_var) in your dbt project for production deployments
 - Change the way your project builds based on the current target.
 - Operate on the results of one query to generate another query, for example:
-- Return a list of payment methods, to create a subtotal column per payment method (pivot)
-- Return a list of columns in two relations, and select them in the same order to make it easier to union them together
- 
-- Abstract snippets of SQL into reusable **macros**
+  - Return a list of payment methods, to create a subtotal column per payment method (pivot)
+  - Return a list of columns in two relations, and select them in the same order to make it easier to union them together
+- Abstract snippets of SQL into reusable [**macros**](#macros) — these are analogous to functions in most programming languages.
 
-If you've used the [ {{ ref() }} function](/reference/dbt-jinja-functions/ref), you're already using Jinja!
+If you've used the [`{{ ref() }}` function](/reference/dbt-jinja-functions/ref), you're already using Jinja!
 
 Jinja can be used in any SQL in a dbt project, including [models](/docs/build/sql-models), [analyses](/docs/build/analyses), [data tests](/docs/build/data-tests), and even [hooks](/docs/build/hooks-operations).
 
@@ -69,14 +68,14 @@ group by 1
 ```
 You can recognize Jinja based on the delimiters the language uses, which we refer to as "curlies":
 
-- **Expressions**: Expressions are used when you want to output a string. You can use expressions to reference- `{{ ... }}`- [variables](/reference/dbt-jinja-functions/var)and call- [macros](/docs/build/jinja-macros#macros).
-- **Statements**: Statements don't output a string. They are used for control flow, for example, to set up- `{% ... %}`- `for`loops and- `if`statements, to- [set](https://jinja.palletsprojects.com/en/3.1.x/templates/#assignments)or- [modify](https://jinja.palletsprojects.com/en/3.1.x/templates/#expression-statement)variables, or to define macros.
-- **Comments**: Jinja comments are used to prevent the text within the comment from executing or outputing a string. Don't use- `{# ... #}`- `--`for comment.
+- **Expressions `{{ ... }}`** : Expressions are used when you want to output a string. You can use expressions to reference[variables](/reference/dbt-jinja-functions/var) and call[macros](/docs/build/jinja-macros#macros) .
+- **Statements `{% ... %}`** : Statements don't output a string. They are used for control flow, for example, to set up`for` loops and`if` statements, to[set](https://jinja.palletsprojects.com/en/3.1.x/templates/#assignments) or[modify](https://jinja.palletsprojects.com/en/3.1.x/templates/#expression-statement) variables, or to define macros.
+- **Comments `{# ... #}`** : Jinja comments are used to prevent the text within the comment from executing or outputing a string. Don't use`--` for comment.
 
 When used in a dbt model, your Jinja needs to compile to a valid query. To check what SQL your Jinja compiles to:
 
-- **Using dbt:**Click the compile button to see the compiled SQL in the Compiled SQL pane
-- **Using dbt Core:**Run- `dbt compile`from the command line. Then open the compiled SQL file in the- `target/compiled/{project name}/`directory. Use a split screen in your code editor to keep both files open at once.
+- **Using dbt:** Click the compile button to see the compiled SQL in the Compiled SQL pane
+- **Using dbt Core:** Run`dbt compile` from the command line. Then open the compiled SQL file in the`target/compiled/{project name}/` directory. Use a split screen in your code editor to keep both files open at once.
 
 ### Macros
 

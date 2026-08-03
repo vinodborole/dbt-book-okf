@@ -3,7 +3,7 @@ type: Web Page
 title: Changelog 2021 | dbt Developer Hub
 description: 2021 Changelog for the dbt Cloud application
 resource: https://docs.getdbt.com/docs/dbt-versions/release-notes/dbt-cloud-changelog-2021
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Changelog 2021
@@ -30,7 +30,7 @@ We shipped environment variables in dbt. Environment variables create a way to s
 
 #### New products and features
 
-- You can now add environment variables to your dbt project. Why does this matter? Environment variables are a fundamental building block of a dbt project, which until now, we only enabled in dbt Core. They power many use cases such as cloning private packages, limiting the amount of data that is processed in development environments, changing your data sources depending on the environment, and more. Read about environment variables in our [blog post](https://blog.getdbt.com/introducing-environment-variables-in-dbt-cloud/)or[docs](/docs/build/environment-variables).
+- You can now add environment variables to your dbt project. Why does this matter? Environment variables are a fundamental building block of a dbt project, which until now, we only enabled in dbt Core. They power many use cases such as cloning private packages, limiting the amount of data that is processed in development environments, changing your data sources depending on the environment, and more. Read about environment variables in our [blog post](https://blog.getdbt.com/introducing-environment-variables-in-dbt-cloud/) or[docs](/docs/build/environment-variables) .
 
 ## dbt Cloud v1.1.38 (October 27, 2021)
 
@@ -87,9 +87,9 @@ We added a DAG in the Studio IDE, so that you can see your model dependencies as
 
 #### New products and features
 
-- [Dashboard Status Tiles](/docs/explore/data-tile)can now be embedded on dashboards (or anywhere you can embed an iFrame) to give immediate insight into data freshness and quality. This helps dbt project maintainers build trust internally about the data that end users are seeing.
+- [Dashboard Status Tiles](/docs/explore/data-tile) can now be embedded on dashboards (or anywhere you can embed an iFrame) to give immediate insight into data freshness and quality. This helps dbt project maintainers build trust internally about the data that end users are seeing.
 - We shipped DAG in the Studio IDE to GA!
-- Support for `dbt v0.20.1`in Cloud.
+- Support for `dbt v0.20.1` in Cloud.
 
 #### Bug fixes
 
@@ -102,7 +102,7 @@ The Metadata API is now in GA! When dbt invokes certain commands like run, test,
 
 #### New products and features
 
-- The Metadata API is the start of our metadata product suite. Learn more about how to use the Metadata API [here](/docs/dbt-apis/discovery-api).
+- The Metadata API is the start of our metadata product suite. Learn more about how to use the Metadata API [here](/docs/dbt-apis/discovery-api) .
 - dbt Enterprise customers using GitHub now get better fine-grained access control in their dbt projects. dbt will enforce git permissions for every developer to ensure that read / write policies in GitHub carry through to the IDE.
 
 ## dbt Cloud v1.1.31 (July 21, 2021)
@@ -111,17 +111,17 @@ We’ve improved the tabbing experience in the Studio IDE. Tabs now work much mo
 
 #### New products and features
 
-- We are working to release a DAG directly in the IDE, so that when you’re developing, you have a clear idea of where the model you’re working on sits in the dependency graph. If you’re interested in testing out the feature early, head over to the `#beta-feedback-for-ide-dag`channel in the dbt Slack, and we’ll get the new product feature-flagged on your account!
+- We are working to release a DAG directly in the IDE, so that when you’re developing, you have a clear idea of where the model you’re working on sits in the dependency graph. If you’re interested in testing out the feature early, head over to the `#beta-feedback-for-ide-dag` channel in the dbt Slack, and we’ll get the new product feature-flagged on your account!
 - Added dbt 0.20.0 to Cloud
 
 #### Bug fixes
 
-- Users will now be able to initialize any project that doesn't contain a `dbt_project.yml`file, regardless of whether or not there are pre-existing files and/or commits to that repo.
+- Users will now be able to initialize any project that doesn't contain a `dbt_project.yml` file, regardless of whether or not there are pre-existing files and/or commits to that repo.
 
 #### Performance improvements and enhancements
 
 - We've been working on some nice improvements to tabs in our Studio IDE. We’ve fixed deficiencies with tabs that caused users to lose work if they didn’t hit save regularly enough. Additionally, opening, closing, and the order of the tabs work much more smoothly.
-- You may have noticed that there is now a source freshness checkbox in your execution settings when you configure a job on dbt Cloud. Selecting this checkbox will run `dbt source freshness`as the first step in your job, but it will not break subsequent steps if it fails. Updated source freshness documentation available[here](/docs/deploy/source-freshness).
+- You may have noticed that there is now a source freshness checkbox in your execution settings when you configure a job on dbt Cloud. Selecting this checkbox will run `dbt source freshness` as the first step in your job, but it will not break subsequent steps if it fails. Updated source freshness documentation available[here](/docs/deploy/source-freshness) .
 - Added a new endpoint to allow API key rotation via `POST https://cloud.getdbt.com/api/v2/users/{user-id}/apikey`
 
 ## dbt Cloud v1.1.30 (July 7, 2021)
@@ -164,15 +164,15 @@ We shipped a far better experience for GitLab users. Be sure to check out new CI
 #### New products and features
 
 - 
-`Slim CI`: We’ve made Slim CI available for all our cloud customers! With Slim CI, you don't have to rebuild and test all your models; you can instruct dbt Cloud to run jobs on only modified or new resources. If you are a GitHub or GitLab user, try creating a new job that runs on pull requests and you can signal to dbt to run only on these modified resources by including the`state:modified+`argument. Read more about Slim CI[here](/docs/deploy/continuous-integration).
+`Slim CI` : We’ve made Slim CI available for all our cloud customers! With Slim CI, you don't have to rebuild and test all your models; you can instruct dbt Cloud to run jobs on only modified or new resources. If you are a GitHub or GitLab user, try creating a new job that runs on pull requests and you can signal to dbt to run only on these modified resources by including the`state:modified+` argument. Read more about Slim CI[here](/docs/deploy/continuous-integration) .
 - 
-Native GitLab authentication for dbt Developer and Team Tiers: We’ve shipped native GitLab auth into GA. You can now import new GitLab repos with a couple clicks, trigger CI builds when Merge Requests are opened in GitLab, and carry GitLab permissions through to Studio IDE's git actions. Read how to set up native GitLab auth [here](/docs/platform/git/connect-gitlab).
+Native GitLab authentication for dbt Developer and Team Tiers: We’ve shipped native GitLab auth into GA. You can now import new GitLab repos with a couple clicks, trigger CI builds when Merge Requests are opened in GitLab, and carry GitLab permissions through to Studio IDE's git actions. Read how to set up native GitLab auth [here](/docs/platform/git/connect-gitlab) .
 
 #### Bug fixes
 
-- Allow users to select artifacts from a job that runs source freshness on jobs with the source freshness execution settings set to `ON`.
-- Resolve `RUN ONLY ON CUSTOM BRANCH?`button to toggle on and off properly.
-- Retain information in a `Statement`tab when the page is refreshed.
+- Allow users to select artifacts from a job that runs source freshness on jobs with the source freshness execution settings set to `ON` .
+- Resolve `RUN ONLY ON CUSTOM BRANCH?` button to toggle on and off properly.
+- Retain information in a `Statement` tab when the page is refreshed.
 - Unsaved changes in the Studio IDE are now saved when committing work.
 - Drop temporary schemas in the data warehouse for closed or merged GitLab merge requests.
 

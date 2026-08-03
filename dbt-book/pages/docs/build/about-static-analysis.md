@@ -4,7 +4,7 @@ title: About static analysis | dbt Developer Hub
 description: New concepts and configurations you will encounter when you install the
   dbt Fusion engine.
 resource: https://docs.getdbt.com/docs/build/about-static-analysis
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # About static analysis
@@ -23,7 +23,7 @@ The most rigorous static analysis means you can trust that if the analysis succe
 
 Less strict static analysis also surfaces helpful information to developers as they work. There's no free lunch—what you gain in responsiveness you lose in correctness guarantees.
 
-The dbt Fusion engine uses the [ static_analysis](/reference/resource-configs/static-analysis) config to help you control how it performs static analysis for your models.
+The dbt Fusion engine uses the [`static_analysis`](/reference/resource-configs/static-analysis) config to help you control how it performs static analysis for your models.
 
 The dbt Fusion engine is unique in that it can statically analyze not just a single model in isolation, but every query from one end of your DAG to the other. Even your database can only validate the query in front of it! Concepts like [information flow theory](https://roundup.getdbt.com/i/156064124/beyond-cll-information-flow-theory-and-metadata-propagation) — although not incorporated into the dbt platform [yet](https://www.getdbt.com/blog/where-we-re-headed-with-the-dbt-fusion-engine) — rely on stable inputs and the ability to trace columns DAG-wide.
 
@@ -33,9 +33,9 @@ The dbt Fusion engine defaults to `static_analysis: baseline` mode, inspired by 
 
 The philosophy behind the above-mentioned tools and Fusion's baseline mode is:
 
-- **Smooth transition**: Provide a familiar first-time experience for users coming from dbt Core.
-- **Incremental opt-in**: Offer a clear pathway to adopt more Fusion features over time.
-- **Pragmatic validation**: Catch most SQL errors without requiring a complete project overhaul.
+- **Smooth transition** : Provide a familiar first-time experience for users coming from dbt Core.
+- **Incremental opt-in** : Offer a clear pathway to adopt more Fusion features over time.
+- **Pragmatic validation** : Catch most SQL errors without requiring a complete project overhaul.
 
 Use this style of gradual typing to start with lightweight validation, then incrementally adopt strict guarantees as your project is ready.
 
@@ -43,9 +43,9 @@ Use this style of gradual typing to start with lightweight validation, then incr
 
 Baseline mode introduces several fundamental behavior changes compared to the previous binary (off/on) approach:
 
-- **No downloading of remote schemas**— Baseline mode does not fetch schemas from the warehouse.
-- **Unit tests work without strict mode**— Previously, unit tests required static analysis to be fully on. In baseline mode, they work out of the box.
-- **No unsafe introspection warnings**— We no longer warn about unsafe introspection, though we'd still love to help you assess it in the future.
+- **No downloading of remote schemas** — Baseline mode does not fetch schemas from the warehouse.
+- **Unit tests work without strict mode** — Previously, unit tests required static analysis to be fully on. In baseline mode, they work out of the box.
+- **No unsafe introspection warnings** — We no longer warn about unsafe introspection, though we'd still love to help you assess it in the future.
 
 The following table shows how baseline mode expands what's available without requiring strict mode.
 
@@ -57,7 +57,7 @@ VS Code extension features by static analysis configuration:
 
 ✅ = Available | ❌ = Not available
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 - dbt VS Code extension features in this table are available to all users for 14 days.
 - After the 14-day period, sign in or register for a dbt platform account from the dbt VS Code extension to keep using advanced capabilities.
@@ -78,9 +78,9 @@ Previously, with `strict` mode, the system assumed local schemas of your compile
 
 The practical result is that the Fusion compiler may sometimes flag incorrect queries that result from introspective queries that come back empty. If you encounter this, you can:
 
-- Ignore the warning
-- Build the model locally
-- (Coming soon) Use `warn_error_options`to disable the warning
+1. Ignore the warning
+2. Build the model locally
+3. (Coming soon) Use `warn_error_options` to disable the warning
 
 For example, consider this query using the `dbt_utils.unpivot` macro:
 
@@ -115,10 +115,10 @@ dbt0101: no viable alternative at input '(
 
 Migrating to Fusion can involve more than moving YAML around. Some scenarios that can make migration more involved include:
 
-- **Limited access to sources**: You don't have access to all the sources and models of a large dbt project.
-- **Intricate Jinja workflows**: Your project uses post-hooks and introspection extensively.
-- **Package compatibility**: Your project depends on packages that aren't yet Fusion-compatible.
-- **Unsupported SQL features**: Your models or sources use advanced data types (- `STRUCT`,- `ARRAY`,- `GEOGRAPHY`) or built-in functions (- `AI.PREDICT`,- `JSON_FLATTEN`,- `st_pointfromgeohash`) not yet supported by the dbt Fusion engine.
+1. **Limited access to sources** : You don't have access to all the sources and models of a large dbt project.
+2. **Intricate Jinja workflows** : Your project uses post-hooks and introspection extensively.
+3. **Package compatibility** : Your project depends on packages that aren't yet Fusion-compatible.
+4. **Unsupported SQL features** : Your models or sources use advanced data types (`STRUCT` ,`ARRAY` ,`GEOGRAPHY` ) or built-in functions (`AI.PREDICT` ,`JSON_FLATTEN` ,`st_pointfromgeohash` ) not yet supported by the dbt Fusion engine.
 
 Setting `static_analysis` to `baseline` mode lets you start using Fusion immediately while you address these scenarios incrementally. As you resolve compatibility issues, you can opt specific models or your entire project into `strict` mode for maximum validation guarantees.
 
@@ -137,7 +137,7 @@ The dbt Fusion engine (strict mode):
 
 - Renders and statically analyzes all models before execution begins.
 - Guarantees nothing runs until the entire project is proven valid.
-- Parses `CREATE FUNCTION`in`sql_header``on-run-start``baseline`and`off`don't register UDFs this way. See[User-defined functions (UDFs) in](/reference/resource-configs/static-analysis#user-defined-functions-udfs-in-strict-mode).`strict`mode
+- Parses `CREATE FUNCTION` in[`sql_header`](/reference/resource-configs/sql_header) and in[`on-run-start`](/reference/project-configs/on-run-start-on-run-end) hooks, then registers those UDFs so strict compilation can resolve calls to them.`baseline` and`off` don't register UDFs this way. See[User-defined functions (UDFs) in `strict` mode](/reference/resource-configs/static-analysis#user-defined-functions-udfs-in-strict-mode) .
 
 ## Configuring `static_analysis`
 
@@ -145,19 +145,19 @@ You can modify the way static analysis is applied for specific models in your pr
 
 Setting `static_analysis: strict` on a model does not automatically set `strict` for downstream models; they keep the project default unless you set them explicitly. For rules and examples, refer to [strict mode inheritance](#strict-mode-inheritance) and [How static analysis modes cascade](/reference/resource-configs/static-analysis#how-static-analysis-modes-cascade).
 
-The [ static_analysis](/reference/resource-configs/static-analysis) config options are:
+The [`static_analysis`](/reference/resource-configs/static-analysis) config options are:
 
-- `baseline`(default): Statically analyze SQL. This is the recommended starting point for users transitioning from dbt Core, providing a smooth migration experience while still catching most SQL errors.
-- `strict`(previously- `on`): Statically analyze all SQL before execution begins. Use this for maximum validation guarantees — nothing runs until the entire project is proven valid.
-- `off`: Skip SQL analysis on this model and its descendants.
+- `baseline` (default): Statically analyze SQL. This is the recommended starting point for users transitioning from dbt Core, providing a smooth migration experience while still catching most SQL errors.
+- `strict` (previously`on` ): Statically analyze all SQL before execution begins. Use this for maximum validation guarantees — nothing runs until the entire project is proven valid.
+- `off` : Skip SQL analysis on this model and its descendants.
 
 The `on` and `unsafe` values are deprecated and will be removed in May 2026. Use `strict` instead.
 
 When you disable static analysis, features of the VS Code extension which depend on SQL comprehension will be unavailable.
 
-The best place to configure `static_analysis` is as a config on an individual model or group of models. As a debugging aid, you can also use the [ --static-analysis strict](/reference/global-configs/static-analysis-flag) or 
+The best place to configure `static_analysis` is as a config on an individual model or group of models. As a debugging aid, you can also use the [`--static-analysis strict`](/reference/global-configs/static-analysis-flag) or `--static-analysis off` CLI flags to override all model-level configuration.
 
-`--static-analysis off` CLI flags to override all model-level configuration.### Incrementally adopting strict mode
+### Incrementally adopting strict mode
 
 Once you're comfortable with Fusion in baseline mode, you can incrementally opt models or directories into `strict` mode:
 
@@ -249,13 +249,6 @@ With baseline mode enabled by default, static analysis is less likely to block y
 This is a very rare occurrence. If you encounter this situation, please [open an issue](https://github.com/dbt-labs/dbt-fusion/issues) with an example of the failing SQL so we can update our parsers.
 
 ## More information about Fusion
-
-- [About the dbt extension](/docs/about-dbt-extension)
-- [Supported features matrix](/docs/fusion/supported-features)
-- [Install dbt](/docs/local/install-dbt)
-- [Quickstart for Fusion](/guides/fusion?step=1)
-- [Upgrade guide](/docs/dbt-versions/core-upgrade/upgrading-to-v2)
-- [Fusion license agreement](https://www.getdbt.com/dbt-fusion-engine-license-agreement)
 
 ## Was this page helpful?
 

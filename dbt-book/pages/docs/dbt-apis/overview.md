@@ -4,7 +4,7 @@ title: APIs Overview | dbt Developer Hub
 description: Learn how dbt accounts on the Enterprise-tier plans can query the dbt
   APIs.
 resource: https://docs.getdbt.com/docs/dbt-apis/overview
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # APIs overview
@@ -13,9 +13,9 @@ Accounts on the Starter, Enterprise, and Enterprise+ plans can query the dbt API
 
 dbt provides the following APIs:
 
-- The [dbt Administrative API](/docs/dbt-apis/admin-api)can be used to administrate a dbt account. It can be called manually or with[the dbt Terraform provider](https://registry.terraform.io/providers/dbt-labs/dbtcloud/latest).
-- The [dbt Discovery API](/docs/dbt-apis/discovery-api)can be used to fetch metadata related to the state and health of your dbt project.
-- The [Semantic Layer APIs](/docs/dbt-apis/sl-api-overview)provides multiple API options which allow you to query your metrics defined in the Semantic Layer.
+- The [dbt Administrative API](/docs/dbt-apis/admin-api) can be used to administrate a dbt account. It can be called manually or with[the dbt Terraform provider](https://registry.terraform.io/providers/dbt-labs/dbtcloud/latest) .
+- The [dbt Discovery API](/docs/dbt-apis/discovery-api) can be used to fetch metadata related to the state and health of your dbt project.
+- The [Semantic Layer APIs](/docs/dbt-apis/sl-api-overview) provides multiple API options which allow you to query your metrics defined in the Semantic Layer.
 
 If you want to learn more about webhooks, refer to [Webhooks for your jobs](/docs/deploy/webhooks).
 

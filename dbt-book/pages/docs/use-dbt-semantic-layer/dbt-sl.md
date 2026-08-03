@@ -4,7 +4,7 @@ title: dbt Semantic Layer | dbt Developer Hub
 description: Learn how the dbt Semantic Layer enables data teams to centrally define
   and query metrics.
 resource: https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # dbt Semantic Layer
@@ -27,32 +27,32 @@ This page points to various resources available to help you understand, configur
 
 Refer to the following resources to get started with the Semantic Layer:
 
-- [Quickstart with the Semantic Layer](/guides/sl-snowflake-qs)— Build and define metrics, set up the Semantic Layer, and query them using our first-class integrations.
-- [Build your metrics](/docs/build/build-metrics-intro)— Use MetricFlow in dbt to centrally define your metrics.
-- [Semantic Layer FAQs](/docs/use-dbt-semantic-layer/sl-faqs)— Discover answers to frequently asked questions about the Semantic Layer, such as availability, integrations, and more.
+- [Quickstart with the Semantic Layer](/guides/sl-snowflake-qs) — Build and define metrics, set up the Semantic Layer, and query them using our first-class integrations.
+- [Build your metrics](/docs/build/build-metrics-intro) — Use MetricFlow in dbt to centrally define your metrics.
+- [Semantic Layer FAQs](/docs/use-dbt-semantic-layer/sl-faqs) — Discover answers to frequently asked questions about the Semantic Layer, such as availability, integrations, and more.
 
 ## Configure the dbt Semantic Layer
 
 The following resources provide information on how to configure the Semantic Layer:
 
-- [Administer the Semantic Layer](/docs/use-dbt-semantic-layer/setup-sl)— Seamlessly set up the credentials and tokens to start querying the Semantic Layer.
-- [Architecture](/docs/use-dbt-semantic-layer/sl-architecture)— Explore the powerful components that make up the Semantic Layer.
+- [Administer the Semantic Layer](/docs/use-dbt-semantic-layer/setup-sl) — Seamlessly set up the credentials and tokens to start querying the Semantic Layer.
+- [Architecture](/docs/use-dbt-semantic-layer/sl-architecture) — Explore the powerful components that make up the Semantic Layer.
 
 ## Deploy metrics
 
 This section provides information on how to deploy the Semantic Layer and materialize your metrics:
 
-- [Deploy your Semantic Layer](/docs/use-dbt-semantic-layer/deploy-sl)— Run a dbt job to deploy the Semantic Layer and materialize your metrics.
-- [Write queries with exports](/docs/use-dbt-semantic-layer/exports)— Use exports to write commonly used queries directly within your data platform, on a schedule.
-- [Cache common queries](/docs/use-dbt-semantic-layer/sl-cache)— Leverage result caching and declarative caching for common queries to speed up performance and reduce query computation.
+- [Deploy your Semantic Layer](/docs/use-dbt-semantic-layer/deploy-sl) — Run a dbt job to deploy the Semantic Layer and materialize your metrics.
+- [Write queries with exports](/docs/use-dbt-semantic-layer/exports) — Use exports to write commonly used queries directly within your data platform, on a schedule.
+- [Cache common queries](/docs/use-dbt-semantic-layer/sl-cache) — Leverage result caching and declarative caching for common queries to speed up performance and reduce query computation.
 
 ## Consume metrics and integrate
 
 Consume metrics and integrate the Semantic Layer with downstream tools and applications:
 
-- [Consume metrics](/docs/use-dbt-semantic-layer/consume-metrics)— Query and consume metrics in downstream tools and applications using the Semantic Layer.
-- [Available integrations](/docs/platform-integrations/avail-sl-integrations)— Review a wide range of partners you can integrate and query with the Semantic Layer.
-- [Semantic Layer APIs](/docs/dbt-apis/sl-api-overview)— Use the Semantic Layer APIs to query metrics in downstream tools for consistent, reliable data metrics.
+- [Consume metrics](/docs/use-dbt-semantic-layer/consume-metrics) — Query and consume metrics in downstream tools and applications using the Semantic Layer.
+- [Available integrations](/docs/platform-integrations/avail-sl-integrations) — Review a wide range of partners you can integrate and query with the Semantic Layer.
+- [Semantic Layer APIs](/docs/dbt-apis/sl-api-overview) — Use the Semantic Layer APIs to query metrics in downstream tools for consistent, reliable data metrics.
 
 ## Was this page helpful?
 

@@ -3,7 +3,7 @@ type: Web Page
 title: dbt State trial and billing | dbt Developer Hub
 description: Learn about dbt State trial and billing.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-trial
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # dbt State trial and billing [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -12,8 +12,8 @@ Start a dbt State trial and manage paid access from the dbt platform **Billing &
 
 ## How the trial works
 
-- Eligible new organizations receive 30 days of free use with no usage limit. After the free period, a credit card or enterprise contract (for dbt platform managed plans) is required to continue. For more information, refer to [Continuing after the trial ends](/docs/deploy/dbt-state-trial#continuing-after-the-trial-ends).
-- To start a dbt State trial, you need a dbt account so you can manage dbt State usage, billing, and spend limits from one dashboard. A paid dbt platform plan is *not*required to use dbt State locally.
+- Eligible new organizations receive 30 days of free use with no usage limit. After the free period, a credit card or enterprise contract (for dbt platform managed plans) is required to continue. For more information, refer to [Continuing after the trial ends](/docs/deploy/dbt-state-trial#continuing-after-the-trial-ends) .
+- To start a dbt State trial, you need a dbt account so you can manage dbt State usage, billing, and spend limits from one dashboard. A paid dbt platform plan is *not* required to use dbt State locally.
 - Once started, you cannot pause the trial.
 - If you're using state-aware orchestration prior to June 1, 2026, your trial is extended until the billing period begins on September 1, 2026. If the extension isn't applied to your account, contact your account team.
 
@@ -51,12 +51,12 @@ Usage is tracked through your cancellation date. You're billed at month end for 
 
 You can set a spend alert to get notified when your monthly dbt State costs reach a defined threshold.
 
-- In your dbt platform account, click your account name in the lower-left corner above your username and click **Account settings**.
-- Go to **Billing & Usage**>**Usage-based features**.
-- In the **Spend alert**section, click**Set a spend alert**.
-- Enable the toggle to receive email notifications when monthly spend reaches your threshold.
-- In the **Alert threshold**field, enter the amount in USD that triggers the alert.
-- Click **Save**.
+1. In your dbt platform account, click your account name in the lower-left corner above your username and click **Account settings** .
+2. Go to **Billing & Usage** >**Usage-based features** .
+3. In the **Spend alert** section, click**Set a spend alert** .
+4. Enable the toggle to receive email notifications when monthly spend reaches your threshold.
+5. In the **Alert threshold** field, enter the amount in USD that triggers the alert.
+6. Click **Save** .
 
 ## Related docs
 

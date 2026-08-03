@@ -12,6 +12,7 @@
 - [Release tracks in dbt platform | dbt Developer Hub](/pages/docs/dbt-versions/dbt-release-tracks-q-92ffbeeb.md)
 - [Release tracks in dbt platform | dbt Developer Hub](/pages/docs/dbt-versions/dbt-release-tracks.md)
 - [Preview new and experimental features in the dbt platform | dbt Developer Hub](/pages/docs/dbt-versions/experimental-features.md)
+- [Version compatibility | dbt Developer Hub](/pages/docs/dbt-versions/fusion-version-compatibility.md)
 - [Product lifecycles | dbt Developer Hub](/pages/docs/dbt-versions/product-lifecycles.md)
 - [dbt release notes | dbt Developer Hub](/pages/docs/dbt-versions/release-notes.md)
 - [Upgrade versions in dbt platform | dbt Developer Hub](/pages/docs/dbt-versions/upgrade-dbt-platform-version.md)

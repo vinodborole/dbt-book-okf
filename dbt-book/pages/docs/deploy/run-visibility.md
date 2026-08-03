@@ -3,7 +3,7 @@ type: Web Page
 title: Run visibility | dbt Developer Hub
 description: Monitor your jobs to make performance improvements.
 resource: https://docs.getdbt.com/docs/deploy/run-visibility
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Run visibility
@@ -42,11 +42,11 @@ For in-progress steps, dbt platform only displays the tail of the log output —
 #### Downloading logs
 
 - 
-To download logs for an individual step, select the step in the **Run summary**tab and click**Download**>**Download logs**.
+To download logs for an individual step, select the step in the **Run summary** tab and click**Download** >**Download logs** .
 - 
-Note that when viewing debug logs, the log output is truncated. To view and export all debug logs for an individual step, click **Download**>**Download all debug logs**.
+Note that when viewing debug logs, the log output is truncated. To view and export all debug logs for an individual step, click **Download** >**Download all debug logs** .
 - 
-You can download OpenTelemetry (OTel) logs for Fusion job command steps as a Parquet file. The file contains structured step-level log data that you can query or inspect outside dbt. 
+You can download OpenTelemetry (OTel) logs for Fusion job command steps as a Parquet file. The file contains structured step-level log data that you can query or inspect outside dbt.
 
 To download it, go to the **Run summary** tab in the job, select a step and click **Download** > **Download OTel log** to export a Parquet file
 
@@ -80,10 +80,10 @@ The **Compare** tab is shown for [CI job runs](/docs/deploy/ci-jobs) with the **
 
 From the **Modified** section, you can view the following:
 
-- **Overview**— High-level summary about the changes to the models such as the number of primary keys that were added or removed.
-- **Primary keys**— Details about the changes to the records.
-- **Modified rows**— Details about the modified rows. Click- **Show full preview**to display all columns.
-- **Columns**— Details about the changes to the columns.
+- **Overview** — High-level summary about the changes to the models such as the number of primary keys that were added or removed.
+- **Primary keys** — Details about the changes to the records.
+- **Modified rows** — Details about the modified rows. Click**Show full preview** to display all columns.
+- **Columns** — Details about the changes to the columns.
 
 To view the dependencies and relationships of the resources in your project more closely, click **View in Catalog** to launch [Catalog](/docs/explore/explore-projects).
 

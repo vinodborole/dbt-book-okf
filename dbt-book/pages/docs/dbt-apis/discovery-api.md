@@ -7,7 +7,7 @@ description: Every time  runs a project, it generates and stores information abo
   can query this comprehensive information to gain a better understanding of your
   DAG and the data it produces.
 resource: https://docs.getdbt.com/docs/dbt-apis/discovery-api
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # About the Discovery API
@@ -22,14 +22,14 @@ For request quotas and throttling behavior, refer to [API rate limits](/docs/dbt
 
 You can query the dbt metadata:
 
-- At the [environment](/docs/environments-in-dbt)level for both the latest state (use the`environment`endpoint) and historical run results (use`modelHistoricalRuns`) of a dbt project in production.
-- At the job level for results on a specific dbt job run for a given resource type, like `models`or`test`.
+- At the [environment](/docs/environments-in-dbt) level for both the latest state (use the`environment` endpoint) and historical run results (use`modelHistoricalRuns` ) of a dbt project in production.
+- At the job level for results on a specific dbt job run for a given resource type, like `models` or`test` .
 
 ## Prerequisites
 
-- You must have a dbt [multi-tenant](/docs/platform/about-platform/tenancy#multi-tenant)or[single tenant](/docs/platform/about-platform/tenancy#single-tenant)account.
-- You must be on a [Starter, Enterprise, or Enterprise+ plan](https://www.getdbt.com/pricing/).
-- Your projects must be on a dbt [release tracks](/docs/dbt-versions/dbt-release-tracks)or dbt version 1.0 or later. Refer to[Upgrade dbt version in Cloud](/docs/dbt-versions/upgrade-dbt-platform-version)to upgrade.
+- You must have a dbt [multi-tenant](/docs/platform/about-platform/tenancy#multi-tenant) or[single tenant](/docs/platform/about-platform/tenancy#single-tenant) account.
+- You must be on a [Starter, Enterprise, or Enterprise+ plan](https://www.getdbt.com/pricing/) .
+- Your projects must be on a dbt [release tracks](/docs/dbt-versions/dbt-release-tracks) or dbt version 1.0 or later. Refer to[Upgrade dbt version in Cloud](/docs/dbt-versions/upgrade-dbt-platform-version) to upgrade.
 
 ## What you can use the Discovery API for
 
@@ -63,8 +63,8 @@ Use the API to review dataset changes and uses by examining exposures, lineage, 
 
 You can query these two types of [project state](/docs/dbt-apis/project-state) at the environment level:
 
-- **Definition**— The logical state of a dbt project’s- [resources](/docs/build/projects)that update when the project is changed.
-- **Applied**— The output of successful dbt DAG execution that creates or describes the state of the database (for example:- `dbt run`,- `dbt test`, source freshness, and so on)
+- **Definition** — The logical state of a dbt project’s[resources](/docs/build/projects) that update when the project is changed.
+- **Applied** — The output of successful dbt DAG execution that creates or describes the state of the database (for example:`dbt run` ,`dbt test` , source freshness, and so on)
 
 These states allow you to easily examine the difference between a model’s definition and its applied state so you can get answers to questions like, did the model run? or did the run fail? Applied models exist as a table/view in the data platform given their most recent successful run.
 

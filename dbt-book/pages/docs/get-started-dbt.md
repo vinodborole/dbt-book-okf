@@ -3,17 +3,17 @@ type: Web Page
 title: dbt Quickstarts | dbt Developer Hub
 description: 'Begin your dbt journey by choosing how you want to develop:'
 resource: https://docs.getdbt.com/docs/get-started-dbt
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # dbt Quickstarts
 
 Begin your dbt journey by choosing how you want to develop:
 
-- **dbt platform**- [dbt Fusion engine](/docs/fusion/about-fusion)and- [dbt Core](/docs/local/install-dbt)engines.
-- **Self-hosted only**- [dbt VS Code extension](/docs/about-dbt-extension)or- [install dbt](/docs/local/install-dbt)locally, to develop and run dbt on your own infrastructure. You can use local tools with or without a dbt platform account.
-- **Local + dbt platform**— Use the VS Code extension or dbt CLI with a dbt platform account to develop locally while leveraging platform features like CI/CD, documentation hosting, Insights, Canvas, and more.
-- **dbt Wizard**
+- [**dbt platform**](#the-dbt-platform) — Develop in your browser (Studio IDE or Canvas) or use local tools (VS Code extension, dbt CLI) that connect to your platform account. The platform provides hosted CI/CD, documentation, and more. Supports both the[dbt Fusion engine](/docs/fusion/about-fusion) and[dbt Core](/docs/local/install-dbt) engines.
+- [**Self-hosted only**](#dbt-local-installations) — Use local tools like the[dbt VS Code extension](/docs/about-dbt-extension) or[install dbt](/docs/local/install-dbt) locally, to develop and run dbt on your own infrastructure. You can use local tools with or without a dbt platform account.
+- **Local + dbt platform** — Use the VS Code extension or dbt CLI with a dbt platform account to develop locally while leveraging platform features like CI/CD, documentation hosting, Insights, Canvas, and more.
+- [**dbt Wizard**](#dbt-wizard) — The AI agent for analytics engineering, available in the dbt platform and from your terminal. Grounded in your project's lineage, model health, and semantic definitions.
 
 ## The dbt platform
 
@@ -39,11 +39,11 @@ Develop with a self-hosted installation using the dbt Fusion engine or dbt Core 
 
 Expand your dbt knowledge and expertise with these additional resources:
 
-- [Join the monthly demos](https://www.getdbt.com/resources/webinars/dbt-cloud-demos-with-experts)to see dbt in action and ask questions.
-- [dbt AWS marketplace](https://aws.amazon.com/marketplace/pp/prodview-tjpcf42nbnhko)contains information on how to deploy dbt on AWS, user reviews, and more.
-- [Best practices](/best-practices)contains information on how dbt Labs approaches building projects through our current viewpoints on structure, style, and setup.
-- [dbt Learn](https://learn.getdbt.com)offers free online courses that cover dbt fundamentals, advanced topics, and more.
-- [Join the dbt Community](https://www.getdbt.com/community/join-the-community)to learn how other data practitioners globally are using dbt, share your own experiences, and get help with your dbt projects.
+- [Join the monthly demos](https://www.getdbt.com/resources/webinars/dbt-cloud-demos-with-experts) to see dbt in action and ask questions.
+- [dbt AWS marketplace](https://aws.amazon.com/marketplace/pp/prodview-tjpcf42nbnhko) contains information on how to deploy dbt on AWS, user reviews, and more.
+- [Best practices](/best-practices) contains information on how dbt Labs approaches building projects through our current viewpoints on structure, style, and setup.
+- [dbt Learn](https://learn.getdbt.com) offers free online courses that cover dbt fundamentals, advanced topics, and more.
+- [Join the dbt Community](https://www.getdbt.com/community/join-the-community) to learn how other data practitioners globally are using dbt, share your own experiences, and get help with your dbt projects.
 
 ## Was this page helpful?
 

@@ -3,7 +3,7 @@ type: Web Page
 title: Connect Salesforce Data 360 | dbt Developer Hub
 description: Configure Salesforce Data 360 connection.
 resource: https://docs.getdbt.com/docs/platform/connect-data-platform/connect-salesforce
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Connect Salesforce Data 360 [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles) Fusion compatible
@@ -15,9 +15,9 @@ The dbt Fusion engine in dbt platform supports connecting to Salesforce Data 360
 Before you can connect dbt to Salesforce Data 360, you need the following:
 
 - A Data 360 instance.
-- The `server.key`private key file. For more information, refer to[Generating a private key and certificate](#generating-a-private-key-and-certificate).
-- An external client app configured for JSON Web Token (JWT) Bearer token flow. For more information, refer to [Setting up the external client app](#setting-up-the-external-client-app).
-- `Data Cloud Architect`and- `Data Cloud User`permissions.
+- The `server.key` private key file. For more information, refer to[Generating a private key and certificate](#generating-a-private-key-and-certificate) .
+- An external client app configured for JSON Web Token (JWT) Bearer token flow. For more information, refer to [Setting up the external client app](#setting-up-the-external-client-app) .
+- `Data Cloud Architect` and`Data Cloud User` permissions.
 
 ### Generating a private key and certificate
 
@@ -33,20 +33,21 @@ Follow the steps in [Create a Local External Client App](https://help.salesforce
 
 Then, configure the OAuth settings for the app:
 
-- Under **API (Enable OAuth Settings)**, select**Enable OAuth**.
-- Set the **Callback URL**to`https://login.salesforce.com/services/oauth2/callback`.
-- Under **OAuth Scopes**, add the following to the**Selected OAuth Scopes**list:- `api`- To manage user data via APIs
-- `refresh_token`,- `offline_access`- To perform requests at any time, even when the user is offline or tokens have expired
-- `cdp_query_api`- To perform SQL queries on Data 360 data
- 
-- Under **Flow Enablement**, select**Enable JWT Bearer Flow**.
-- Click **Upload Files**and upload the`server.crt`file created in[Generating a private key and certificate](#generating-a-private-key-and-certificate).
-- Click **Create**.
-- On the **Policies**tab, select**Edit**.
-- Under **OAuth Policies**>**Plugin Policies**>**Permitted Users**, select**Admin approved users are pre-authorized**. A list of**Select Profiles and Select Permission Sets**appears.
-- Selct the profiles and permission sets that should have access to the external client app.
-- Under **App Authorization**, set**IP Relaxation**to**Relax IP Restrictions**.
-- Click **Save**.
+1. Under **API (Enable OAuth Settings)** , select**Enable OAuth** .
+2. Set the **Callback URL** to`https://login.salesforce.com/services/oauth2/callback` .
+3. Under **OAuth Scopes** , add the following to the**Selected OAuth Scopes** list:
+  - `api` - To manage user data via APIs
+  - `refresh_token` ,`offline_access` - To perform requests at any time, even when the user is offline or tokens have expired
+  - `cdp_query_api` - To perform SQL queries on Data 360 data
+4. Under **Flow Enablement** , select**Enable JWT Bearer Flow** .
+5. Click **Upload Files** and upload the`server.crt` file created in[Generating a private key and certificate](#generating-a-private-key-and-certificate) .
+6. Click **Create** .
+7. On the **Policies** tab, select**Edit** .
+8. Under **OAuth Policies** >**Plugin Policies** >**Permitted Users** , select**Admin approved users are pre-authorized** .
+A list of**Select Profiles and Select Permission Sets** appears.
+9. Selct the profiles and permission sets that should have access to the external client app.
+10. Under **App Authorization** , set**IP Relaxation** to**Relax IP Restrictions** .
+11. Click **Save** .
 
 ## Connection fields
 
@@ -56,7 +57,7 @@ To connect to Salesforce Data 360, configure the connection settings and provide
 
 Configure the following fields to set up your Salesforce Data 360 connection:
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 ### Credentials
 
@@ -65,12 +66,12 @@ Enter the following credentials to authenticate with Salesforce Data 360:
 | Field | Description | Example | 
 |---|---|---|
 | Username | Your Salesforce Data 360 username. | [user.name@example.com](mailto:user.name@example.com) | 
-| Client ID | The `Consumer Key`of the Salesforce Data 360 app. | |
-| Private Key | The private key for JWT bearer flow authentication. | 
+| Client ID | The `Consumer Key` of the Salesforce Data 360 app. |  | 
+| Private Key | The private key for JWT bearer flow authentication. |  | 
 
-- For **Username**, use your Salesforce account username. Authentication will only succeed if that username has one of the profiles or permission sets added to the external client app in[step 9](#creating-the-external-client-app).
-- For **Client ID**, get the Consumer Key from your external client app in Salesforce. Go to**Settings**>**OAuth Settings**>**Consumer Key and Secret**. Copy the**Consumer Key**and paste to the**Client ID**field.
-- The **Private Key**is the`server.key`file created in[Generating a private key and certificate](#generating-a-private-key-and-certificate).
+- For **Username** , use your Salesforce account username. Authentication will only succeed if that username has one of the profiles or permission sets added to the external client app in[step 9](#creating-the-external-client-app) .
+- For **Client ID** , get the Consumer Key from your external client app in Salesforce. Go to**Settings** >**OAuth Settings** >**Consumer Key and Secret** . Copy the**Consumer Key** and paste to the**Client ID** field.
+- The **Private Key** is the`server.key` file created in[Generating a private key and certificate](#generating-a-private-key-and-certificate) .
 
 ## Authentication method
 
@@ -84,8 +85,7 @@ To learn how to optimize performance with data platform-specific configurations 
 
 The following dbt features are not yet supported for Salesforce Data 360 connections in dbt platform:
 
-- [Seeds](/docs/build/seeds)- As a workaround, log in to Salesforce and upload the CSV file manually.
- 
+- [Seeds](/docs/build/seeds)  - As a workaround, log in to Salesforce and upload the CSV file manually.
 - [Catalog](/docs/explore/explore-projects)
 - [Semantic Layer](/docs/use-dbt-semantic-layer/dbt-sl)
 

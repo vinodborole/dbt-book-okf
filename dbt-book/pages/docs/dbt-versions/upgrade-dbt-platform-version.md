@@ -4,7 +4,7 @@ title: Upgrade versions in dbt platform | dbt Developer Hub
 description: In , both jobs and environments are configured to use a specific version
   of . The version can be upgraded at any time.
 resource: https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Upgrade versions in dbt platform
@@ -26,40 +26,39 @@ As a best practice, dbt Labs recommends that you test the upgrade in development
 To upgrade an environment in the [dbt Admin API](/docs/dbt-apis/admin-api) or [Terraform](https://registry.terraform.io/providers/dbt-labs/dbtcloud/latest), set `dbt_version` to the name of your release track:
 
 - `fusion-nightly`
-- `fusion-stable`(formerly- `latest-fusion`)
+- `fusion-stable` (formerly`latest-fusion` )
 - `fusion-extended`
 - `fusion-fallback`
-- `latest`(default)
-- `compatible`(available to Starter, Enterprise, Enterprise+ plans)
-- `extended`(available to all Enterprise plans)
+- `latest` (default)
+- `compatible` (available to Starter, Enterprise, Enterprise+ plans)
+- `extended` (available to all Enterprise plans)
 
 ### Override dbt version
 
 Configure your project to use a different dbt version than what's configured in your [development environment](/docs/dbt-platform-environments#types-of-environments). This *override* only affects your user account, no one else's. Use this to safely test new dbt features before upgrading the dbt version for your projects.
 
-- Click your account name from the left side panel and select **Account settings**.
-- Choose **Credentials**from the sidebar and select a project. This opens a side panel.
-- In the side panel, click **Edit**and scroll to the**User development settings**section.
-- Choose a version from the **dbt version**dropdown and click**Save**.
+1. Click your account name from the left side panel and select **Account settings** .
+2. Choose **Credentials** from the sidebar and select a project. This opens a side panel.
+3. In the side panel, click **Edit** and scroll to the**User development settings** section.
+4. Choose a version from the **dbt version** dropdown and click**Save** .
 
-An example of overriding the configured version to [ Latest release track](/docs/dbt-versions/dbt-release-tracks) for the selected project:
+An example of overriding the configured version to [**Latest** release track](/docs/dbt-versions/dbt-release-tracks) for the selected project:
 
-- (Optional) Verify that dbt will use your override setting to build the project by invoking a `dbt build`command in the Studio IDE's command bar. Expand the**System Logs**section and find the output's first line. It should begin with`Running with dbt=`and list the version dbt is using.
- For users on Release tracks, the output will display`Running dbt...`instead of a specific version, reflecting the flexibility and continuous automatic updates provided by the release track functionality.
+1. (Optional) Verify that dbt will use your override setting to build the project by invoking a `dbt build` command in the Studio IDE's command bar. Expand the**System Logs** section and find the output's first line. It should begin with`Running with dbt=` and list the version dbt is using.
+ For users on Release tracks, the output will display`Running dbt...` instead of a specific version, reflecting the flexibility and continuous automatic updates provided by the release track functionality.
 
 ## dbt Fusion engine
 
 dbt Labs has introduced the new [dbt Fusion engine](/docs/fusion/about-fusion), a ground-up rebuild of dbt. This is currently generally available for Snowflake projects and in preview for other supported adapters on the dbt platform. Eligible customers can update environments to Fusion using the same workflows as v1.x, but remember:
 
 - 
-If you don't see the `Fusion Stable`release track as an option, you should check with your dbt Labs account team about eligibility.
+If you don't see the `Fusion Stable` release track as an option, you should check with your dbt Labs account team about eligibility.
 - 
-To increase the compatibility of your project, update all jobs and environments to the **Latest**release track and read more about the changes in our[upgrade guide](/docs/dbt-versions/core-upgrade/upgrading-to-v2).
+To increase the compatibility of your project, update all jobs and environments to the **Latest** release track and read more about the changes in our[upgrade guide](/docs/dbt-versions/core-upgrade/upgrading-to-v2) .
 - 
-Make sure you're using a [supported adapter](/docs/platform/connect-data-platform/about-connections?version=2.0)and authentication method:*Adapter lifecycle can differ between the dbt platform and local development — an adapter can reach GA in the dbt platform before it reaches GA for local use.*
- 
+Make sure you're using a [supported adapter](/docs/platform/connect-data-platform/about-connections?version=2.0) and authentication method:*Adapter lifecycle can differ between the dbt platform and local development — an adapter can reach GA in the dbt platform before it reaches GA for local use.*
 - 
-Once you upgrade your development environment(s) to `Fusion Stable`, every user will have to restart the IDE.
+Once you upgrade your development environment(s) to `Fusion Stable` , every user will have to restart the IDE.
 
 ### Upgrading environments to Fusion
 
@@ -69,8 +68,8 @@ When you're ready to upgrade your project(s) to dbt Fusion engine, there are som
 
 To take advantage of the upgrade assistant, you'll need to meet the following prerequisites:
 
-- Your dbt project must be updated to use the **Latest**release track.
-- You must have a `developer`license.
+- Your dbt project must be updated to use the **Latest** release track.
+- You must have a `developer` license.
 - You must have the beta enabled for your account. For more information, please contact your account manager.
 
 #### Assign access to upgrade
@@ -81,10 +80,10 @@ Step 1: Enable Fusion readiness features (required)
 
 The upgrade assistant and readiness panel only appear after enabling this setting. From your **Account settings**:
 
-- Navigate to the **Account**screen.
-- Click **Edit**and scroll to the**Settings**section.
-- Click the box next to **Enable Fusion readiness & upgrade features**.
-- Click **Save**.
+1. Navigate to the **Account** screen.
+2. Click **Edit** and scroll to the**Settings** section.
+3. Click the box next to **Enable Fusion readiness & upgrade features** .
+4. Click **Save** .
 
 Once enabled, all admins and developers can see each project's Fusion readiness status and which jobs are eligible or ineligible for Fusion. Admins can also initiate the Fusion upgrade from development environments, environment settings, and job settings (subject to existing user permissions). Developer-licensed users will have access to debug tools to help make projects Fusion eligible in both development and production environments.
 
@@ -92,17 +91,17 @@ Step 2: Restrict upgrade access (optional, Enterprise/Enterprise+ only)
 
 By default, all admins and developer-licensed users can access the Fusion readiness & upgrade flow. To restrict upgrade execution to users with the `Fusion admin` permission set, enable this additional setting. From your **Account settings**:
 
-- Navigate to the **Account**screen.
-- Click **Edit**and scroll to the**Settings**section.
-- Click the box next to **Enable restricted Fusion upgrade permissions**.
-- Click **Save**.
+1. Navigate to the **Account** screen.
+2. Click **Edit** and scroll to the**Settings** section.
+3. Click the box next to **Enable restricted Fusion upgrade permissions** .
+4. Click **Save** .
 
-This hides the Fusion upgrade workflows from users who don't have the [ Fusion admin](/docs/platform/manage-access/enterprise-permissions#fusion-admin) permission set. To grant access to the upgrade workflows to specific projects and/or specific users:
+This hides the Fusion upgrade workflows from users who don't have the [`Fusion admin`](/docs/platform/manage-access/enterprise-permissions#fusion-admin) permission set. To grant access to the upgrade workflows to specific projects and/or specific users:
 
-- Navigate to an existing group in your **Account settings**and click**Edit**, or click**Create group**
-- Scroll to the **Access and permissions**section and click**Add permission**.
-- Select the **Fusion admin**permission set from the dropdown, then select the project(s) you want the users to access.
-- Click **Save**.
+1. Navigate to an existing group in your **Account settings** and click**Edit** , or click[**Create group**](/docs/platform/manage-access/about-user-access#create-new-groups) to create a new one.
+2. Scroll to the **Access and permissions** section and click**Add permission** .
+3. Select the **Fusion admin** permission set from the dropdown, then select the project(s) you want the users to access.
+4. Click **Save** .
 
 The Fusion upgrade workflows helps identify areas of the project that need to be updated and provides tools for manually resolving and autofixing any errors.
 
@@ -110,13 +109,13 @@ The Fusion upgrade workflows helps identify areas of the project that need to be
 
 To begin the process of upgrading to Fusion with the assistant:
 
-- From the project homepage or sidebar menu, click the **Start Fusion upgrade**or**Get started**button. You will be redirected to the Studio IDE.
+1. From the project homepage or sidebar menu, click the **Start Fusion upgrade** or**Get started** button. You will be redirected to the Studio IDE.
 
-- At the top of the Studio IDE click **Check deprecation warnings**.
+1. At the top of the Studio IDE click **Check deprecation warnings** .
 
-- dbt parses your project for the deprecations and presents a list of all deprecation warnings along with the option to **Autofix warnings**. Autofixing attempts to correct all syntax errors automatically. See[Fix deprecation warnings](/docs/platform/studio-ide/autofix-deprecations)for more information.
+1. dbt parses your project for the deprecations and presents a list of all deprecation warnings along with the option to **Autofix warnings** . Autofixing attempts to correct all syntax errors automatically. See[Fix deprecation warnings](/docs/platform/studio-ide/autofix-deprecations) for more information.
 
-- Once the deprecation warnings have been resolved, click the **Enable Fusion**button. This upgrades your development environment to Fusion!
+1. Once the deprecation warnings have been resolved, click the **Enable Fusion** button. This upgrades your development environment to Fusion!
 
 Now that you've upgraded your development environment to , you're ready to start the process of upgrading your Production, Staging, and General environments. Follow your organization's standard procedures and use the [release tracks](#release-tracks) to upgrade.
 
@@ -129,7 +128,7 @@ If you have access to dbt Wizard, use the [dbt Wizard's Fusion migration workflo
 Keep in mind the following considerations during the upgrade process:
 
 - 
-**Manifest compatibility**— Fusion produces a`v12`[manifest](/reference/artifacts/manifest-json)that's compatible with dbt Core. The only differences are optional Fusion-specific fields that only Fusion writes, which dbt Core safely ignores.As a result, you can run Fusion and dbt Core side by side. State-dependent features such as `state:modified`,`--defer`, and cross-environment`dbt docs generate`work across mixed Fusion and dbt Core environments, so you can migrate to Fusion incrementally without breaking existing dbt Core jobs.
+**Manifest compatibility** — Fusion produces a`v12`[manifest](/reference/artifacts/manifest-json) that's compatible with dbt Core. The only differences are optional Fusion-specific fields that only Fusion writes, which dbt Core safely ignores.As a result, you can run Fusion and dbt Core side by side. State-dependent features such as `state:modified` ,`--defer` , and cross-environment`dbt docs generate` work across mixed Fusion and dbt Core environments, so you can migrate to Fusion incrementally without breaking existing dbt Core jobs.
 
 [dbt State](/docs/deploy/dbt-state-about) works with all engines and environments: dbt Core, the dbt platform, and dbt Fusion engine.
 
@@ -145,26 +144,26 @@ The example job seen in the screenshot above belongs to the environment "Prod". 
 
 dbt Labs has always encouraged users to upgrade dbt Core versions whenever a new minor version is released. We released our first major version of dbt - `dbt 1.0` - in December 2021. Alongside this release, we updated our policy on which versions of dbt Core we will support in the dbt platform.
 
-Starting with v1.0, all subsequent minor versions are available in dbt. Versions are actively supported, with patches and bug fixes, for 1 year after their initial release. At the end of the 1-year window, we encourage all users to upgrade to a newer version for better ongoing maintenance and support.
+**Starting with v1.0, all subsequent minor versions are available in dbt. Versions are actively supported, with patches and bug fixes, for 1 year after their initial release. At the end of the 1-year window, we encourage all users to upgrade to a newer version for better ongoing maintenance and support.**
 
 We provide different support levels for different versions, which may include new features, bug fixes, or security patches:
 
-- [Active](/docs/dbt-versions#current-version-support)
-- [Critical](/docs/dbt-versions#current-version-support)
-- [End of Life](/docs/dbt-versions#end-of-life-versions)
-- **Deprecated**: dbt Core versions that are no longer maintained by dbt Labs, nor supported in the dbt platform.
+- **[Active](/docs/dbt-versions#current-version-support)** : In the first few months after a minor version's initial release, we patch it with bugfix releases. These include fixes for regressions, new bugs, and older bugs / quality-of-life improvements. We implement these changes when we have high confidence that they're narrowly scoped and won't cause unintended side effects.
+- **[Critical](/docs/dbt-versions#current-version-support)** : When a newer minor version ships, the previous one transitions to "Critical Support" for the remainder of its one-year window. Patches during this period are limited to critical security and installation fixes. After the one-year window ends, the version reaches end of life.
+- **[End of Life](/docs/dbt-versions#end-of-life-versions)** : Minor versions that have reached EOL no longer receive new patch releases.
+- **Deprecated** : dbt Core versions that are no longer maintained by dbt Labs, nor supported in the dbt platform.
 
 We'll continue to update the following release table so that users know when we plan to stop supporting different versions of Core in dbt.
 
 ### Latest releases
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 All functionality in dbt Core since the v1.7 release is available in [dbt release tracks](/docs/dbt-versions/dbt-release-tracks), which provide automated upgrades at a cadence appropriate for your team.
 
-1 Release tracks are required for the Developer and Starter plans on dbt. Accounts using older dbt versions will be migrated to the **Latest** release track.
+<sup>1</sup> Release tracks are required for the Developer and Starter plans on dbt. Accounts using older dbt versions will be migrated to the **Latest** release track.
 
-For customers of dbt: dbt Labs strongly recommends migrating environments on older and unsupported versions to [release tracks](/docs/dbt-versions/dbt-release-tracks) or a supported version. In 2025, dbt Labs will remove the oldest dbt Core versions from availability in dbt platform, starting with v1.0 -- v1.2.
+For customers of dbt: dbt Labs strongly recommends migrating environments on older and unsupported versions to [release tracks](/docs/dbt-versions/dbt-release-tracks) or a supported version.
 
 Starting with v1.0, dbt will ensure that you're always using the latest compatible patch release of `dbt-core` and plugins, including all the latest fixes. You may also choose to try prereleases of those patch releases before they are generally available.
 
@@ -180,16 +179,15 @@ Once you know what code changes you'll need to make, you can start implementing 
 
 - Create a separate dbt project, "Upgrade project", to test your changes before making them live in your main dbt project.
 - In your "Upgrade project", connect to the same repository you use for your production project.
-- Set the development environment [settings](/docs/dbt-versions/upgrade-dbt-platform-version)to run the latest version of dbt Core.
-- Check out a branch `dbt-version-upgrade`, make the appropriate updates to your project, and verify your dbt project compiles and runs with the new version in the Studio IDE.- If upgrading directly to the latest version results in too many issues, try testing your project iteratively on successive minor versions. There are years of development and a few breaking changes between distant versions of dbt Core (for example, 1.0 --> 1.10). The likelihood of experiencing problems upgrading between successive minor versions is much lower, which is why upgrading regularly is recommended.
- 
-- Once you have your project compiling and running on the latest version of dbt in the development environment for your `dbt-version-upgrade`branch, try replicating one of your production jobs to run off your branch's code.
-- You can do this by creating a new deployment environment for testing, setting the custom branch to 'ON' and referencing your `dbt-version-upgrade`branch. You'll also need to set the dbt version in this environment to the latest dbt Core version.
+- Set the development environment [settings](/docs/dbt-versions/upgrade-dbt-platform-version) to run the latest version of dbt Core.
+- Check out a branch `dbt-version-upgrade` , make the appropriate updates to your project, and verify your dbt project compiles and runs with the new version in the Studio IDE.
+  - If upgrading directly to the latest version results in too many issues, try testing your project iteratively on successive minor versions. There are years of development and a few breaking changes between distant versions of dbt Core (for example, 1.0 --> 1.10). The likelihood of experiencing problems upgrading between successive minor versions is much lower, which is why upgrading regularly is recommended.
+- Once you have your project compiling and running on the latest version of dbt in the development environment for your `dbt-version-upgrade` branch, try replicating one of your production jobs to run off your branch's code.
+- You can do this by creating a new deployment environment for testing, setting the custom branch to 'ON' and referencing your `dbt-version-upgrade` branch. You'll also need to set the dbt version in this environment to the latest dbt Core version.
 
 - Then add a job to the new testing environment that replicates one of the production jobs your team relies on.
-- If that job runs smoothly, you should be all set to merge your branch into main.
-- Then change your development and deployment environments in your main dbt project to run off the newest version of dbt Core.
- 
+  - If that job runs smoothly, you should be all set to merge your branch into main.
+  - Then change your development and deployment environments in your main dbt project to run off the newest version of dbt Core.
 
 ## Was this page helpful?
 

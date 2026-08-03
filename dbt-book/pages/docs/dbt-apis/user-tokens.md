@@ -4,7 +4,7 @@ title: User tokens | dbt Developer Hub
 description: User API tokens have been deprecated and will no longer work. Migrate
   to personal access tokens to resume services.
 resource: https://docs.getdbt.com/docs/dbt-apis/user-tokens
-timestamp: '2026-07-20T08:36:39.138771+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Account-scoped personal access tokens
@@ -21,13 +21,13 @@ You can't use a PAT to create a [service token](/docs/dbt-apis/service-tokens). 
 
 Creating an account-scoped PAT requires only a few steps.
 
-- 
-Navigate to your **Account Settings**, expand**API tokens**and click**Personal tokens**.
-- 
-Click **Create personal access token**.
-- 
-Give the token a descriptive name and click **Save**.
-- 
+1. 
+Navigate to your **Account Settings** , expand**API tokens** and click**Personal tokens** .
+2. 
+Click **Create personal access token** .
+3. 
+Give the token a descriptive name and click **Save** .
+4. 
 Copy the token before closing the window. *It will not be available after, and you will have to create a new token if you lose it.*
 
 To maintain best security practices, it's recommended that you regularly rotate your PATs. To do so, create a new token and delete the old one once it's in place.
@@ -36,9 +36,9 @@ To maintain best security practices, it's recommended that you regularly rotate 
 
 To permanently delete a PAT:
 
-- Navigate to your **Account Settings**, expand**API tokens**and click**Personal tokens**.
-- Find the token you want to delete and click "X" to the right of the token description fields.
-- **Confirm delete**and the token will no longer be valid.
+1. Navigate to your **Account Settings** , expand**API tokens** and click**Personal tokens** .
+2. Find the token you want to delete and click "X" to the right of the token description fields.
+3. **Confirm delete** and the token will no longer be valid.
 
 ## Migrate deprecated user API keys to personal access tokens
 
@@ -47,18 +47,15 @@ The migration to PATs is critical if you are using user API keys today. The curr
 There are a few things to understand if you are using a user API key today:
 
 - PATs are more secure.
-- To promote the least privilege and high-security assurance for your dbt accounts, we highly recommend moving to the new account-scoped PATs.
- 
+  - To promote the least privilege and high-security assurance for your dbt accounts, we highly recommend moving to the new account-scoped PATs.
 - You must create and use unique tokens in each one of your dbt accounts that share the same email address.
-- For example, if [paul.atreides@example.com](mailto:paul.atreides@example.com)belongs to two dbt accounts: Spice Harvesting Account and Guild Navigator Account. Before this release, the same API key was used to access both of these accounts.
-- After this release, Paul has to individually go into these accounts and create a unique PAT for each account he wants to access the API for. These PATs are account-specific and not user specific.
- 
+  - For example, if [paul.atreides@example.com](mailto:paul.atreides@example.com) belongs to two dbt accounts: Spice Harvesting Account and Guild Navigator Account. Before this release, the same API key was used to access both of these accounts.
+  - After this release, Paul has to individually go into these accounts and create a unique PAT for each account he wants to access the API for. These PATs are account-specific and not user specific.
 - For example, if 
 - Cross-Account API endpoints will change in behavior when using PATs.
-- These are namely /v2/accounts and /v3/accounts. Since all PATs are now account specific, getting all accounts associated with a username cannot work. /v3/accounts will only return account metadata that’s relevant to the PAT that’s being used.
-- User account metadata will only contain information about the specific account under which the request is being made.
-- Any other accounts that belong to that user account will need to be requested through the PAT that belongs to that account.
- 
+  - These are namely /v2/accounts and /v3/accounts. Since all PATs are now account specific, getting all accounts associated with a username cannot work. /v3/accounts will only return account metadata that’s relevant to the PAT that’s being used.
+  - User account metadata will only contain information about the specific account under which the request is being made.
+  - Any other accounts that belong to that user account will need to be requested through the PAT that belongs to that account.
 
 If you’re using any undocumented and unsupported API endpoints, please note that these can be deprecated without any notice. If you are using any undocumented endpoints and have use-cases that are not satisfied by the current API, please reach out to [support@getdbt.com](mailto:support@getdbt.com).
 
@@ -66,14 +63,14 @@ If you’re using any undocumented and unsupported API endpoints, please note th
 
 Are you using a user API key today to access dbt APIs in any of your workflows? If not, you don’t have any action to take. If you are using a user API key, please follow the instructions below.
 
-- 
-Make a list of all the places where you’re making a call to the dbt API using the dbt user API key. 
-- 
-Create a new PAT under **Account Settings → API Tokens → Personal Tokens.**For instructions, see[Create a personal access token](#create-a-personal-access-token).
-- 
-Replace the API key in your APIs with the PAT you created. You can use a PAT wherever you previously used an API key. To replace the API key with a PAT, include the PAT in the Authorization header of your API requests. For example: `Authorization: Bearer <your-token>`.Make sure to replace `<your-token>`with the new PAT you created.noteThe option to rotate API keys is used for existing API keys, not for replacing them with PATs. You do not need to replace your API key with a PAT in the dbt UI. 
-- 
-Ensure that you’re using a PAT only where it's needed. For flows that require a service account, please use a service token. 
+1. 
+Make a list of all the places where you’re making a call to the dbt API using the dbt user API key.
+2. 
+Create a new PAT under **Account Settings → API Tokens → Personal Tokens.** For instructions, see[Create a personal access token](#create-a-personal-access-token) .
+3. 
+Replace the API key in your APIs with the PAT you created. You can use a PAT wherever you previously used an API key. To replace the API key with a PAT, include the PAT in the Authorization header of your API requests. For example: `Authorization: Bearer <your-token>` .Make sure to replace `<your-token>` with the new PAT you created.noteThe option to rotate API keys is used for existing API keys, not for replacing them with PATs. You do not need to replace your API key with a PAT in the dbt UI.
+4. 
+Ensure that you’re using a PAT only where it's needed. For flows that require a service account, please use a service token.
 
 ## Was this page helpful?
 

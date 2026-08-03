@@ -3,7 +3,7 @@ type: Web Page
 title: Upgrading to v2 | dbt Developer Hub
 description: New features and changes in v2
 resource: https://docs.getdbt.com/docs/dbt-versions/core-upgrade/upgrading-to-v2
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Upgrading to v2
@@ -14,22 +14,11 @@ v2 is faster and stricter, but your existing project language and DAG semantics 
 
 The dbt Fusion engine is currently available for installation in:
 
-- [Local command line interface (CLI) tools](/docs/local/install-dbt?version=2)- [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
-- [VS Code and Cursor with the dbt extension](/docs/install-dbt-extension)- [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
-- [dbt platform environments](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-fusion-engine)
-
-Join the conversation in our Community Slack channel [ #dbt-fusion-engine](https://getdbt.slack.com/archives/C088YCAB6GH).
+Join the conversation in our Community Slack channel [`#dbt-fusion-engine`](https://getdbt.slack.com/archives/C088YCAB6GH).
 
 Read the [Fusion Diaries](https://github.com/dbt-labs/dbt-core/discussions/categories/announcements?discussions_q=is:open+diaries+category:Announcements) for the latest updates.
 
 ## More information about Fusion
-
-- [About the dbt extension](/docs/about-dbt-extension)
-- [Supported features matrix](/docs/fusion/supported-features)
-- [Install dbt](/docs/local/install-dbt)
-- [Quickstart for Fusion](/guides/fusion?step=1)
-- [Upgrade guide](/docs/dbt-versions/core-upgrade/upgrading-to-v2)
-- [Fusion license agreement](https://www.getdbt.com/dbt-fusion-engine-license-agreement)
 
 ## Install dbt
 
@@ -44,18 +33,16 @@ For full instructions, including Homebrew, winget, and additional options, refer
 
 This new major version is an opportunity to *strengthen the framework* by removing deprecated functionality, rationalizing confusing behavior, and providing more rigorous validation on erroneous inputs. This means that there is some work involved in preparing an existing dbt project for v2.
 
-That work is documented below — it should be simple, straightforward, and in many cases, auto-fixable with the [ dbt-autofix](https://github.com/dbt-labs/dbt-autofix) helper or the 
+That work is documented below — it should be simple, straightforward, and in many cases, auto-fixable with the [`dbt-autofix`](https://github.com/dbt-labs/dbt-autofix) helper or the [agent skill](https://github.com/dbt-labs/dbt-agent-skills/tree/main/skills/dbt-migration/skills/migrating-dbt-core-to-fusion).
 
-[agent skill](https://github.com/dbt-labs/dbt-agent-skills/tree/main/skills/dbt-migration/skills/migrating-dbt-core-to-fusion).
-
-If you're on dbt Core v1.12, you can test the rust parser compatibility before fully migrating by using the opt-in [ --use-v2-parser](/reference/global-configs/parsing#opt-in-v2-parser) flag. This delegates parsing to the v2 parser without changing any other behavior, making it a low-risk way to catch compatibility issues early.
+If you're on dbt Core v1.12, you can test the rust parser compatibility before fully migrating by using the opt-in [`--use-v2-parser`](/reference/global-configs/parsing#opt-in-v2-parser) flag. This delegates parsing to the v2 parser without changing any other behavior, making it a low-risk way to catch compatibility issues early.
 
 #### Upgrade considerations
 
 Keep in mind the following considerations during the upgrade process:
 
 - 
-**Manifest compatibility**— Fusion produces a`v12`[manifest](/reference/artifacts/manifest-json)that's compatible with dbt Core. The only differences are optional Fusion-specific fields that only Fusion writes, which dbt Core safely ignores.As a result, you can run Fusion and dbt Core side by side. State-dependent features such as `state:modified`,`--defer`, and cross-environment`dbt docs generate`work across mixed Fusion and dbt Core environments, so you can migrate to Fusion incrementally without breaking existing dbt Core jobs.
+**Manifest compatibility** — Fusion produces a`v12`[manifest](/reference/artifacts/manifest-json) that's compatible with dbt Core. The only differences are optional Fusion-specific fields that only Fusion writes, which dbt Core safely ignores.As a result, you can run Fusion and dbt Core side by side. State-dependent features such as `state:modified` ,`--defer` , and cross-environment`dbt docs generate` work across mixed Fusion and dbt Core environments, so you can migrate to Fusion incrementally without breaking existing dbt Core jobs.
 
 [dbt State](/docs/deploy/dbt-state-about) works with all engines and environments: dbt Core, the dbt platform, and dbt Fusion engine.
 
@@ -71,8 +58,8 @@ The following adapters are supported in v2:
 
 v2 will not support any deprecated functionality (see the [Changes overview](/reference/changes-overview) for details):
 
-- All [deprecation warnings](/reference/deprecations)must be resolved before upgrading to the new engine. This includes historic deprecations and[new ones as of dbt Core v1.10](/docs/dbt-versions/core-upgrade/upgrading-to-v1.10#deprecation-warnings).
-- Some [behavior change flags](/reference/global-configs/behavior-changes#behavior-change-flags)will be removed (generally enabled). You can no longer opt out of them using`flags:`in your`dbt_project.yml`.
+- All [deprecation warnings](/reference/deprecations) must be resolved before upgrading to the new engine. This includes historic deprecations and[new ones as of dbt Core v1.10](/docs/dbt-versions/core-upgrade/upgrading-to-v1.10#deprecation-warnings) .
+- Some [behavior change flags](/reference/global-configs/behavior-changes#behavior-change-flags) will be removed (generally enabled). You can no longer opt out of them using`flags:` in your`dbt_project.yml` .
 
 ### Ecosystem packages
 
@@ -80,13 +67,13 @@ The most popular `dbt-labs` packages (`dbt_utils`, `audit_helper`, `dbt_external
 
 ## New and changed features and functionality
 
-`dbt login`
+### `dbt login`
 
-In dbt v2, [ dbt login](/reference/commands/login) enables browser-based authentication. It opens a browser window prompting you to sign in to your dbt platform account or create a free account.
+In dbt v2, [`dbt login`](/reference/commands/login) enables browser-based authentication. It opens a browser window prompting you to sign in to your dbt platform account or create a free account.
 
-Run [ dbt login status](/reference/commands/login#dbt-login-status) to view your current authentication status.
+Run [`dbt login status`](/reference/commands/login#dbt-login-status) to view your current authentication status.
 
-`dbt login` unlocks a broader set of features, such as advanced features in the [dbt VS Code extension](/docs/about-dbt-extension). For details, refer to [ dbt login](/reference/commands/login).
+`dbt login` unlocks a broader set of features, such as advanced features in the [dbt VS Code extension](/docs/about-dbt-extension). For details, refer to [`dbt login`](/reference/commands/login).
 
 ### Changed functionality
 
@@ -134,23 +121,23 @@ relation_via_api: my_db.my_schema.my_table
 
 Deprecated flags are command-line flags (like `--models`, `--print`) that you pass to dbt commands. These are being removed in v2. This is different from:
 
-- [Deprecation warnings](/reference/deprecations)— Features in your project code (models, YAML, macros) that need to be updated
-- [Behavior change flags](/reference/global-configs/behavior-changes)— Flags in- `dbt_project.yml`that let you opt in/out of new behaviors
+- [Deprecation warnings](/reference/deprecations) — Features in your project code (models, YAML, macros) that need to be updated
+- [Behavior change flags](/reference/global-configs/behavior-changes) — Flags in`dbt_project.yml` that let you opt in/out of new behaviors
 
 See the [Changes overview](/reference/changes-overview) for a full comparison.
 
 Some historic CLI flags from v1 will no longer do anything in v2. If you pass them into a dbt command in v2, the command will not error, but the flag will do nothing (and warn accordingly).
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 ##### CLI flags that need changes
 
 The following deprecated flags require updates in your job definitions or scripts:
 
 - 
-`--models`/`--model`/`-m`:`--select`/`-s`instead (renamed in dbt Core v0.21). dbt raises an error in v2 if you use the old flags. Do not pass`--models`as the value to`-s`(for example,`dbt run -s --models`); v1 treated that as a model name, but v2 requires a valid selector.
+**`--models` / `--model` / `-m`:** Use`--select` /`-s` instead (renamed in dbt Core v0.21). dbt raises an error in v2 if you use the old flags. Do not pass`--models` as the value to`-s` (for example,`dbt run -s --models` ); v1 treated that as a model name, but v2 requires a valid selector.
 - 
-`--resource-type`/`--exclude-resource-type`:`--resource-types`/`--exclude-resource-types`. For more information, see[Resource type flags](/reference/global-configs/resource-type).
+**`--resource-type` / `--exclude-resource-type`:** Use`--resource-types` /`--exclude-resource-types` . For more information, see[Resource type flags](/reference/global-configs/resource-type) .
 
 Fusion job runs no longer support the `--partial-parse` and `--no-partial-parse` CLI flags. If you pass them (for example, from a dbt Core command or script), dbt logs deprecation warning `dbt1700`. Remove these flags from your Fusion job commands. For more information, refer to [Deprecated flags](/docs/dbt-versions/core-upgrade/upgrading-to-v2#deprecated-flags) in the guide to upgrading to the dbt Fusion engine.
 
@@ -220,12 +207,12 @@ dbt found two docs with the same name: 'docs_block_title' in files: 'models/crm/
 ```
 To resolve this error, rename any duplicate docs blocks.
 
-`dbt clean` will not delete any files in configured resource paths or files outside the project directory
+#### `dbt clean` will not delete any files in configured resource paths or files outside the project directory
 
 In dbt Core v1.x, `dbt clean` deletes:
 
-- Any files outside the project directory if `clean-targets`is configured with an absolute path or relative path containing`../`, though there is an opt-in config to disable this (`--clean-project-files-only`/`--no-clean-project-files-only`).
-- Any files in the `asset-paths`or`doc-paths`(even though other resource paths, like`model-paths`and`seed-paths`, are restricted).
+- Any files outside the project directory if `clean-targets` is configured with an absolute path or relative path containing`../` , though there is an opt-in config to disable this (`--clean-project-files-only` /`--no-clean-project-files-only` ).
+- Any files in the `asset-paths` or`doc-paths` (even though other resource paths, like`model-paths` and`seed-paths` , are restricted).
 
 In v2, `dbt clean` will not delete any files in configured resource paths or files outside the project directory.
 
@@ -241,7 +228,7 @@ dbt Core v1 runs with `--threads 1` by default. You can increase this number to 
 
 v2 handles threading differently depending on your data platform:
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 For more information, refer to [Using threads](/docs/running-a-dbt-project/using-threads#fusion-engine-thread-optimization).
 
@@ -265,11 +252,11 @@ bear,
 ```
 Will produce this table when `dbt seed` is executed:
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 In v2, it will not produce this extra column in the table resulting from `dbt seed`:
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 #### Move standalone anchors under `anchors:` key
 
@@ -353,7 +340,7 @@ or config.meta_require('my_key') instead.
 ```
 Behavior when a key exists only in meta:
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 To access custom configurations stored under meta, use the explicit methods:
 
@@ -371,8 +358,8 @@ v2 supports [Snowflake ML model functions](https://docs.snowflake.com/en/guides-
 
 Because model function return types are flexible and defined by the underlying model, v2 uses simplified type checking:
 
-- **Arguments:**v2 accepts any arguments without strict type validation.
-- **Return type:**v2 treats all model function results as- `VARIANT`.
+- **Arguments:** v2 accepts any arguments without strict type validation.
+- **Return type:** v2 treats all model function results as`VARIANT` .
 
 To use the result in your models, cast it to the expected type:
 
@@ -383,29 +370,30 @@ from {{ ref('my_table') }}
 ```
 ### Package support
 
-To determine if a package is compatible with the dbt Fusion engine, visit the [dbt package hub](https://hub.getdbt.com/) and look for the Fusion-compatible badge, or review the package's [ require-dbt-version configuration](/reference/project-configs/require-dbt-version#pin-to-a-range).
+To determine if a package is compatible with the dbt Fusion engine, visit the [dbt package hub](https://hub.getdbt.com/) and look for the Fusion-compatible badge, or review the package's [`require-dbt-version` configuration](/reference/project-configs/require-dbt-version#pin-to-a-range).
 
 - 
-Packages with a `require-dbt-version`that equals or contains`2.0.0`are compatible with Fusion. For example,`require-dbt-version: ">=1.10.0,<3.0.0"`.Even if a package doesn't reflect compatibility in the package hub, it may still work with Fusion. Work with package maintainers to track updates, and [thoroughly test packages](https://docs.getdbt.com/guides/fusion-package-compat?step=5)that aren't clearly compatible before deploying.
+Packages with a `require-dbt-version` that equals or contains`2.0.0` are compatible with Fusion. For example,`require-dbt-version: ">=1.10.0,<3.0.0"` .Even if a package doesn't reflect compatibility in the package hub, it may still work with Fusion. Work with package maintainers to track updates, and [thoroughly test packages](https://docs.getdbt.com/guides/fusion-package-compat?step=5) that aren't clearly compatible before deploying.
 - 
-Package maintainers who would like to make their package compatible with Fusion can refer to the [Fusion package upgrade guide](/guides/fusion-package-compat)for instructions.
+Package maintainers who would like to make their package compatible with Fusion can refer to the [Fusion package upgrade guide](/guides/fusion-package-compat) for instructions.
 
 Fivetran package considerations:
 
-- The Fivetran `source`and`transformation`packages have been combined into a single package.
-- If you manually installed source packages like `fivetran/github_source`, you need to ensure`fivetran/github`is installed and deactivate the transformation models.
+- The Fivetran `source` and`transformation` packages have been combined into a single package.
+- If you manually installed source packages like `fivetran/github_source` , you need to ensure`fivetran/github` is installed and deactivate the transformation models.
 
 #### Package compatibility messages
 
-`dbt-autofix` logsFusion warnings and `dbt-autofix` logs may show different messages about package compatibility.
+`dbt-autofix` logs
+Fusion warnings and `dbt-autofix` logs may show different messages about package compatibility.
 
-If you use [ dbt-autofix](https://github.com/dbt-labs/dbt-autofix) while upgrading to Fusion in the Studio IDE or dbt VS Code extension, you may see different messages about package compatibility between 
+If you use [`dbt-autofix`](https://github.com/dbt-labs/dbt-autofix) while upgrading to Fusion in the Studio IDE or dbt VS Code extension, you may see different messages about package compatibility between `dbt-autofix` and Fusion warnings.
 
-`dbt-autofix` and Fusion warnings.Here's why:
+Here's why:
 
-- Fusion warnings are emitted based on a package's `require-dbt-version`and whether`require-dbt-version`contains`2.0.0`.
-- Some packages are already Fusion-compatible even though package maintainers haven't yet updated `require-dbt-version`.
-- `dbt-autofix`knows about these compatible packages and will not try to upgrade a package that it knows is already compatible.
+- Fusion warnings are emitted based on a package's `require-dbt-version` and whether`require-dbt-version` contains`2.0.0` .
+- Some packages are already Fusion-compatible even though package maintainers haven't yet updated `require-dbt-version` .
+- `dbt-autofix` knows about these compatible packages and will not try to upgrade a package that it knows is already compatible.
 
 This means that even if you see a Fusion warning for a package that `dbt-autofix` identifies as compatible, you don't need to change the package.
 
@@ -423,7 +411,7 @@ v2 is available in two distributions. For more information, refer to [dbt licens
 | Distribution | Package | Use it when | 
 |---|---|---|
 | Fusion | `dbt` | You want the recommended v2 experience, with Fusion installed by default. | 
-| dbt Core 2.0 | `dbt-core` | Your organization has a strict requirement to use the Apache 2.0 [open-source runtime](/docs/local/install-dbt-core-v2). | 
+| dbt Core 2.0 | `dbt-core` | Your organization has a strict requirement to use the Apache 2.0 [open-source runtime](/docs/local/install-dbt-core-v2) . | 
 
 If you have a older project that isn’t ready to move to v2, continue using `dbt-core` v1.x for compatibility. For new or upgraded projects, we recommend v2.
 

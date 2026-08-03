@@ -3,7 +3,7 @@ type: Web Page
 title: Webhooks for your jobs | dbt Developer Hub
 description: Get real-time notifications about your dbt jobs with webhooks.
 resource: https://docs.getdbt.com/docs/deploy/webhooks
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Webhooks for your jobs
@@ -16,9 +16,9 @@ dbt sends a JSON payload to your application's endpoint URL when your webhook is
 
 You can create webhooks for these events from the [dbt web-based UI](#create-a-webhook-subscription) and by using the [dbt API](#api-for-webhooks):
 
-- `job.run.started`— Run started.
-- `job.run.completed`— Run completed. This can be a run that has failed or succeeded.
-- `job.run.errored`— Run errored.
+- `job.run.started` — Run started.
+- `job.run.completed` — Run completed. This can be a run that has failed or succeeded.
+- `job.run.errored` — Run errored.
 
 dbt retries sending each event five times. dbt keeps a log of each webhook delivery for 7 days. Every webhook has its own **Recent Deliveries** section, which lists whether a delivery was successful or failed at a glance.
 
@@ -30,42 +30,42 @@ You can also check out the free [dbt Fundamentals course](https://learn.getdbt.c
 
 ## Prerequisites
 
-- You have a dbt account that is on the [Starter or Enterprise-tier](https://www.getdbt.com/pricing/)plan.
-- For `write`access to webhooks:- **Enterprise-tier plans**— Permission sets are the same for both API service tokens and the dbt UI. You, or the API service token, must have the Account Admin, Admin, or Developer- [permission set](/docs/platform/manage-access/enterprise-permissions).
-- **Starter plan accounts**— For the dbt user interface (UI), you need to have a- [Developer license](/docs/platform/manage-access/self-service-permissions).
- 
-- You have a multi-tenant or an AWS single-tenant deployment model in dbt. For more information, refer to [Tenancy](/docs/platform/about-platform/tenancy).
-- Your destination system supports [Authorization headers](#troubleshooting).
+- You have a dbt account that is on the [Starter or Enterprise-tier](https://www.getdbt.com/pricing/) plan.
+- For `write` access to webhooks:
+  - **Enterprise-tier plans** — Permission sets are the same for both API service tokens and the dbt UI. You, or the API service token, must have the Account Admin, Admin, or Developer[permission set](/docs/platform/manage-access/enterprise-permissions) .
+  - **Starter plan accounts** — For the dbt user interface (UI), you need to have a[Developer license](/docs/platform/manage-access/self-service-permissions) .
+- You have a multi-tenant or an AWS single-tenant deployment model in dbt. For more information, refer to [Tenancy](/docs/platform/about-platform/tenancy) .
+- Your destination system supports [Authorization headers](#troubleshooting) .
 
 ## Create a webhook subscription
 
-- 
-Navigate to **Account settings**in dbt (by clicking your account name from the left side panel)
-- 
-Go to the **Webhooks**section and click**Create webhook**.
-- 
-To configure your new webhook: - **Webhook name**— Enter a name for your outbound webhook.
-- **Description**— Enter a description of the webhook.
-- **Events**— Choose the event you want to trigger this webhook. You can subscribe to more than one event.
-- **Jobs**— Specify the job(s) you want the webhook to trigger on. Or, you can leave this field empty for the webhook to trigger on all jobs in your account. By default, dbt configures your webhook at the account level.
-- **Endpoint**— Enter your application's endpoint URL, where dbt can send the event(s) to.
- 
-- 
-When done, click **Save**.dbt provides a secret token that you can use to [check for the authenticity of a webhook](#validate-a-webhook). It’s strongly recommended that you perform this check on your server to protect yourself from fake (spoofed) requests.
+1. 
+Navigate to **Account settings** in dbt (by clicking your account name from the left side panel)
+2. 
+Go to the **Webhooks** section and click**Create webhook** .
+3. 
+To configure your new webhook: 
+  - **Webhook name** — Enter a name for your outbound webhook.
+  - **Description** — Enter a description of the webhook.
+  - **Events** — Choose the event you want to trigger this webhook. You can subscribe to more than one event.
+  - **Jobs** — Specify the job(s) you want the webhook to trigger on. Or, you can leave this field empty for the webhook to trigger on all jobs in your account. By default, dbt configures your webhook at the account level.
+  - **Endpoint** — Enter your application's endpoint URL, where dbt can send the event(s) to.
+4. 
+When done, click **Save** .dbt provides a secret token that you can use to [check for the authenticity of a webhook](#validate-a-webhook) . It’s strongly recommended that you perform this check on your server to protect yourself from fake (spoofed) requests.
 
 ## Archived webhooks
 
 dbt automatically archives a webhook after 1,000 consecutive failed deliveries or 7 consecutive days of failed deliveries, whichever comes first.
 
-- On the **Account settings → Webhooks**page in dbt platform, a dismissible warning banner appears when one or more subscriptions are archived.
-- Archived subscriptions show an **Archived**badge in the status column instead of an HTTP status.
+- On the **Account settings → Webhooks** page in dbt platform, a dismissible warning banner appears when one or more subscriptions are archived.
+- Archived subscriptions show an **Archived** badge in the status column instead of an HTTP status.
 - Hover over the badge for details on why dbt archived it and how to reactivate it.
 
 To reactivate a webhook, use one of the following methods:
 
-- **dbt platform UI**: Update the webhook's endpoint URL. dbt automatically reactivates the webhook when the URL changes.
-- **REST API**: Send a- `PUT`request to- [Update a webhook](#update-a-webhook)and set- `active`to- `true`, or update- `client_url`to a new endpoint URL.
-- **Terraform provider**: Set- `active = true`and update- `client_url`in your webhook resource.
+- **dbt platform UI** : Update the webhook's endpoint URL. dbt automatically reactivates the webhook when the URL changes.
+- **REST API** : Send a`PUT` request to[Update a webhook](#update-a-webhook) and set`active` to`true` , or update`client_url` to a new endpoint URL.
+- **Terraform provider** : Set`active = true` and update`client_url` in your webhook resource.
 
 To find the appropriate dbt access URL for your region and plan, refer to [Regions & IP addresses](/docs/platform/about-platform/access-regions-ip-addresses).
 
@@ -73,8 +73,8 @@ To find the appropriate dbt access URL for your region and plan, refer to [Regio
 
 The `job.run.errored` event is a subset of the `job.run.completed` events. If you subscribe to both, you will receive two notifications when your job encounters an error. However, dbt triggers the two events at different times:
 
-- `job.run.completed`— This event only fires once the job’s metadata and artifacts have been ingested and are available from the dbt Admin and Discovery APIs.
-- `job.run.errored`— This event fires immediately so the job’s metadata and artifacts might not have been ingested. This means that information might not be available for you to use.
+- `job.run.completed` —  This event only fires once the job’s metadata and artifacts have been ingested and are available from the dbt Admin and Discovery APIs.
+- `job.run.errored` — This event fires immediately so the job’s metadata and artifacts might not have been ingested. This means that information might not be available for you to use.
 
 If your integration depends on data from the Admin API (such as accessing the logs from the run) or Discovery API (accessing model-by-model statuses), use the `job.run.completed` event and filter on `runStatus` or `runStatusCode`.
 
@@ -203,7 +203,7 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Path parameters
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 #### Response sample
 
@@ -266,7 +266,7 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Response schema
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 ### Get details about a webhook
 
@@ -279,7 +279,7 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Path parameters
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 #### Response sample
 
@@ -309,7 +309,7 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Response schema
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 ### Create a new webhook subscription
 
@@ -337,11 +337,11 @@ POST https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscriptio
 ```
 #### Path parameters
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 #### Request parameters
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 #### Response sample
 
@@ -374,7 +374,7 @@ POST https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscriptio
 ```
 #### Response schema
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 ### Update a webhook
 
@@ -402,11 +402,11 @@ PUT https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Path parameters
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 #### Request parameters
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 #### Response sample
 
@@ -437,7 +437,7 @@ PUT https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Response schema
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 ### Test a webhook
 
@@ -450,7 +450,7 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Path parameters
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 #### Response sample
 
@@ -476,7 +476,7 @@ DELETE https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscript
 ```
 #### Path parameters
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
 #### Response sample
 

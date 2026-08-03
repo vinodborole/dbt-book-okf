@@ -3,7 +3,7 @@ type: Web Page
 title: Enterprise permissions | dbt Developer Hub
 description: Permission sets for Enterprise plans.
 resource: https://docs.getdbt.com/docs/platform/manage-access/enterprise-permissions
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Enterprise permissions
@@ -24,8 +24,8 @@ This ensures that license restrictions are always enforced, regardless of group 
 
 Permissions:
 
-- **Account-level permissions**— Permissions related to the management of the dbt account. For example, billing and account settings.
-- **Project-level permissions**— Permissions related to the projects in dbt. For example, repos and access to the Studio IDE or dbt CLI.
+- **Account-level permissions** — Permissions related to the management of the dbt account. For example, billing and account settings.
+- **Project-level permissions** — Permissions related to the projects in dbt. For example, repos and access to the Studio IDE or dbt CLI.
 
 Some permissions sets have read-only access to environment settings that can be overriden with more privileged access if the user is assigned to a group with [Environment write access](/docs/platform/manage-access/about-user-access#environment-write-access) configured.
 
@@ -35,18 +35,18 @@ Account permission sets enable you to manage the dbt account and manage the acco
 
 Key:
 
-- **(W)rite**— Create new or modify existing. Includes- `send`,- `create`,- `delete`,- `allocate`,- `modify`, and- `develop`.
-- **(R)ead**— Can view but cannot create or change any fields.
+- **(W)rite** — Create new or modify existing. Includes`send` ,`create` ,`delete` ,`allocate` ,`modify` , and`develop` .
+- **(R)ead** — Can view but cannot create or change any fields.
 
 #### Account access for account permissions
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
-*Permission sets with write (**W**) access to Account settings can modify account-level settings. The **Notification Manager** permission set has dedicated write access to **Job notifications** (Slack, Microsoft Teams, and email) without requiring full Account settings access.
+<sup>*</sup>Permission sets with write (**W**) access to Account settings can modify account-level settings. The **Notification Manager** permission set has dedicated write access to **Job notifications** (Slack, Microsoft Teams, and email) without requiring full Account settings access.
 
-****Cost Insights Admin** can edit [platform metadata credentials](/docs/explore/set-up-cost-insights#configure-platform-metadata-credentials) and [Cost Insights](/docs/explore/set-up-cost-insights) settings in **Connection settings**, even though **Connections** is read-only (**R**) for this permission set.
+<sup>**</sup>**Cost Insights Admin** can edit [platform metadata credentials](/docs/explore/set-up-cost-insights#configure-platform-metadata-credentials) and [Cost Insights](/docs/explore/set-up-cost-insights) settings in **Connection settings**, even though **Connections** is read-only (**R**) for this permission set.
 
 Users can access the **Credentials** page under **Your profile** when they have `develop_access` or `user_credential_write` on at least one project.
 
@@ -54,9 +54,9 @@ An admin can grant `user_credential_write` to any group, regardless of which per
 
 #### Project access for account permissions
 
-| Loading table... | 
+| Loading table... |  |  |  |  | 
 
-| Loading table... |
+| Loading table... |  |  |  |  |
 
 # Citations
 

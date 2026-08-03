@@ -19,3 +19,7 @@
 ## 2026-07-27
 
 - Sync: +24 added, ~36 changed, -24 removed.
+
+## 2026-08-03
+
+- Sync: +4 added, ~71 changed, -4 removed.

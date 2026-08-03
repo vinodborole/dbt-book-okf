@@ -3,7 +3,7 @@ type: Web Page
 title: Changelog 2019 and 2020 | dbt Developer Hub
 description: 2019 and 2020 Changelog for the dbt Cloud application
 resource: https://docs.getdbt.com/docs/dbt-versions/release-notes/dbt-cloud-changelog-2019-2020
-timestamp: '2026-07-09T12:17:13.936187+00:00'
+timestamp: '2026-08-03T08:59:59.887670+00:00'
 ---
 
 # Changelog 2019 and 2020
@@ -181,7 +181,7 @@ This release adds native support for Okta SSO and dbt v0.18.0. It also adds init
 
 #### Fixed
 
-- Allow `*_proxy`env vars in scheduled runs
+- Allow `*_proxy` env vars in scheduled runs
 
 ## dbt Cloud v1.1.7 [September 3, 2020]
 
@@ -209,7 +209,7 @@ This release includes security enhancements and improvements across the entire d
 #### Enhancements
 
 - Support for viewing development docs inside of the Studio IDE ([docs](/docs/platform/studio-ide/develop-in-studio)
-- Change CI temporary schema names to be prefixed with `dbt_cloud`instead of`sinter`
+- Change CI temporary schema names to be prefixed with `dbt_cloud` instead of`sinter`
 - Change coloring and iconography to improve accessibility and UX across the application
 - [Enterprise] Support the specification of multiple authorized domains in SSO configuration
 - [On-premises] Upgrade boto3 to support KIAM authentication
@@ -243,7 +243,7 @@ It also includes changes to the job scheduler that cut the time and resource uti
 
 #### Fixed
 
-- Fix incorrect usage of `region_name`in KMS client
+- Fix incorrect usage of `region_name` in KMS client
 - Fix a call to a deprecated Github API
 - Remove extraneous billing API calls during job scheduler loop
 - Fix error where refreshing the IDE would leave running dbt processes in a bad state
@@ -277,7 +277,7 @@ This release contains a number of IDE features and bugfixes, a new release candi
 #### Enhancements
 
 - Add dbt 0.17.1rc3
-- Snowflake: Add support for `client_session_keep_alive`config
+- Snowflake: Add support for `client_session_keep_alive` config
 - Enterprise: Native Azure Oauth2 for Enterprise accounts
 - Studio IDE: Add custom command palette for finding files
 
@@ -475,7 +475,7 @@ This release rolls out a major change to how permissions are applied in dbt's AP
 
 - Fix missing migration for credentials.
 - Fixed issue with testing connections with a non-default target name specified in the credentials.
-- Fix issue where Bigquery connections could be created with invalid values for `location`.
+- Fix issue where Bigquery connections could be created with invalid values for `location` .
 
 ## dbt Cloud v1.0.6 (March 30, 2020)
 
@@ -521,7 +521,7 @@ This release adds UIs to select group permissions in the project settings UI. It
 
 #### Changed
 
-- Git: ignore `logs/`and`target/`directories in the IDE.
+- Git: ignore `logs/` and`target/` directories in the IDE.
 
 ## 1.0.4 (March 16, 2020)
 
@@ -678,8 +678,8 @@ These fields need to be specified for your instance of dbt to function properly.
 
 - Deployed a number of Studio IDE visual improvements
 - Batch logs up every 5 seconds instead of every second to improve database performance
-- Make `retries`profile configuration for BigQuery connections optional
-- Support `retries`profile configuration for BigQuery connections (new in dbt v0.15.1)
+- Make `retries` profile configuration for BigQuery connections optional
+- Support `retries` profile configuration for BigQuery connections (new in dbt v0.15.1)
 - Replace Gravatar images with generic person icons in the top navbar
 - Remove deprecated account subscription models
 - Remove external JS dependencies
@@ -740,7 +740,7 @@ This release preps dbt for the general Studio IDE release in January. Beta Studi
 - Studio IDE: Hup the server when files change
 - Studio IDE: Display server status and task history
 - Added development and deployment environments and credentials
-- Support `--warn-error`flag in dbt runs
+- Support `--warn-error` flag in dbt runs
 
 #### Fixed
 
