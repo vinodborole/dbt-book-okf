@@ -4,7 +4,7 @@ title: What is dbt? | dbt Developer Hub
 description: dbt transforms raw warehouse data into trusted data products and brings
   purpose-built AI to every stage of the analytics development lifecycle.
 resource: https://docs.getdbt.com/docs/introduction
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-10T07:06:50.708313+00:00'
 ---
 
 # What is dbt?
@@ -71,7 +71,7 @@ Learn more about [dbt platform features](/docs/platform/about-platform/dbt-platf
 
 [Install dbt](/docs/local/install-dbt) to run v2 locally from the command line, powered by an open-source runtime.
 
-For the best development experience, we recommend pairing v2 with the [dbt VS Code extension](/docs/about-dbt-extension) for autocomplete, inline errors, and lineage as you work. You can also run [`dbt login`](/reference/commands/login) to unlock additional capabilities and create a free dbt platform account.
+For the best development experience, we recommend pairing v2 with the [dbt VS Code extension](/docs/about-dbt-extension) for autocomplete, inline errors, and lineage as you work. You can also run [`dbt login`](/reference/commands/login?version=2.0) to unlock additional capabilities and create a free dbt platform account.
 
 Other ways to run self-hosted dbt:
 

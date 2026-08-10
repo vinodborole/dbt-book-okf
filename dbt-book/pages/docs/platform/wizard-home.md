@@ -5,10 +5,10 @@ description: Use the dbt Wizard home tab in the dbt platform for an agent-native
   workflow — iterate in natural language, review inline diffs and DAG previews, and
   validate changes without leaving the agent.
 resource: https://docs.getdbt.com/docs/platform/wizard-home
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-10T07:06:50.708313+00:00'
 ---
 
-# dbt Wizard home tab [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+# dbt Wizard home tab [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
 The dbt Wizard home tab is an agent-native development experience in the dbt platform. It centers your workflow around collaborating with the agent itself — iterating through natural language, reviewing generated changes, and validating outcomes — without the overhead of a traditional IDE environment.
 

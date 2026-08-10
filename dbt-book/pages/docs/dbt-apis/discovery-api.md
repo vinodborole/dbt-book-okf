@@ -7,7 +7,7 @@ description: Every time  runs a project, it generates and stores information abo
   can query this comprehensive information to gain a better understanding of your
   DAG and the data it produces.
 resource: https://docs.getdbt.com/docs/dbt-apis/discovery-api
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-10T07:06:50.708313+00:00'
 ---
 
 # About the Discovery API
@@ -16,7 +16,7 @@ Every time dbt runs a project, it generates and stores information about the pro
 
 By leveraging the metadata in dbt, you can create systems for data monitoring and alerting, lineage exploration, and automated reporting. This can help you improve data discovery, data quality, and pipeline operations within your organization.
 
-You can access the Discovery API through [ad hoc queries](/docs/dbt-apis/discovery-querying), custom applications, a wide range of [partner ecosystem integrations](https://www.getdbt.com/product/integrations/) (like BI/analytics, catalog and governance, and quality and observability), and by using dbt features like [model timing](/docs/deploy/run-visibility#model-timing) and [data health tiles](/docs/explore/data-tile).
+You can access the Discovery API through [ad hoc queries](/docs/dbt-apis/discovery-querying), custom applications, a wide range of [partner ecosystem integrations](https://www.getdbt.com/product/integrations/) (like BI/analytics, catalog and governance, and quality and observability), and by using dbt features like [model timing](/docs/deploy/run-visibility#model-timing-tab) and [data health tiles](/docs/explore/data-tile).
 
 For request quotas and throttling behavior, refer to [API rate limits](/docs/dbt-apis/rate-limits).
 
@@ -45,7 +45,7 @@ To use the API directly or integrate your tool with it, refer to [Uses case and 
 
 Use the API to look at historical information like model build time to determine the health of your dbt projects. Finding inefficiencies in orchestration configurations can help decrease infrastructure costs and improve timeliness. To learn more about how to do this, refer to [Performance](/docs/dbt-apis/discovery-use-cases-and-examples#performance).
 
-You can use, for example, the [model timing](/docs/deploy/run-visibility#model-timing) tab to help identify and optimize bottlenecks in model builds:
+You can use, for example, the [model timing](/docs/deploy/run-visibility#model-timing-tab) tab to help identify and optimize bottlenecks in model builds:
 
 Use the API to determine if the data is accurate and up-to-date by monitoring test failures, source freshness, and run status. Accurate and reliable information is valuable for analytics, decisions, and monitoring to help prevent your organization from making bad decisions. To learn more about this, refer to [Quality](/docs/dbt-apis/discovery-use-cases-and-examples#quality).
 

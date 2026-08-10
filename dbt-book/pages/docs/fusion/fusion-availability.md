@@ -3,7 +3,7 @@ type: Web Page
 title: Fusion availability | dbt Developer Hub
 description: Learn where Fusion is available and what you get with dbt.
 resource: https://docs.getdbt.com/docs/fusion/fusion-availability
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-10T07:06:50.708313+00:00'
 ---
 
 # Fusion availability
@@ -29,7 +29,7 @@ Fusion is available across adapters (data warehouse connectors). Track status by
 
 Feature availability may change as the Fusion engine moves toward general availability.
 
-v2 is totally free to use, including when paired with Fusion, and you can get started right away with many dbt features, free forever! You can also try advanced features by running [`dbt login`](/reference/commands/login) to create a free dbt platform account for the best v2 experience:
+v2 is totally free to use, including when paired with Fusion, and you can get started right away with many dbt features, free forever! You can also try advanced features by running [`dbt login`](/reference/commands/login?version=2.0) to create a free dbt platform account for the best v2 experience:
 
 ```
 dbt login

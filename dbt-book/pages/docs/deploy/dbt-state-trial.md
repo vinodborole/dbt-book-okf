@@ -3,7 +3,7 @@ type: Web Page
 title: dbt State trial and billing | dbt Developer Hub
 description: Learn about dbt State trial and billing.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-trial
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-10T07:06:50.708313+00:00'
 ---
 
 # dbt State trial and billing [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -42,6 +42,10 @@ When you run `dbt build` or a similar command, a target table is selected for ex
 dbt State calculates cost per billing period using the unit price (USD $0.094) x sum of daily active target tables (DATT) for all account users and all days in that billing period. For example, if you have 100 DATT in a billing period, you'll be billed for 100 * $0.094 = $9.40.
 
 For current unit price and more information, refer to the [dbt Labs Service Consumption Table](https://www.getdbt.com/legal/service-consumption-table).
+
+### DATT chart
+
+You can view your DATT count in **Account settings** > **Billing & Usage** > **Usage-based features**. Under the **State** tab, the DATT chart shows DATTs split into **Billable** and **Free**. During a trial, all DATTs are counted as free.
 
 ### Cancellation
 

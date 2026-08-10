@@ -4,7 +4,7 @@ title: Service account tokens | dbt Developer Hub
 description: Service account tokens help you define permissions for securing access
   to your dbt account and its projects.
 resource: https://docs.getdbt.com/docs/dbt-apis/service-tokens
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-10T07:06:50.708313+00:00'
 ---
 
 # Service account tokens
@@ -24,8 +24,10 @@ You can assign as many permission sets as needed to one token. For more on permi
 You can generate service tokens if you have a Developer [license](/docs/platform/manage-access/seats-and-users) and account admin [permissions](/docs/platform/manage-access/about-user-access#permission-sets). To create a service token in dbt, follow these steps:
 
 1. From dbt, click on your account name in the left side menu and select **Account settings** .
-2. On the left sidebar, click on **Service Tokens** .
-3. Click the **+ New Token** button to generate a new token.
+2. On the left sidebar, click **Service Tokens** .
+3. Click the **+ Create service token** button to generate a new token.
+  1. Enter a name for your token.
+  2. Add the necessary [permissions](/docs/dbt-apis/service-tokens#permissions-for-service-account-tokens) .
 4. Once the token is generated, you won't be able to view this token again so make sure to save it somewhere safe.
 
 ## Permissions for service account tokens

@@ -3,7 +3,7 @@ type: Web Page
 title: 2025 dbt platform release notes | dbt Developer Hub
 description: 2025 dbt platform release notes
 resource: https://docs.getdbt.com/docs/dbt-versions/2025-release-notes
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-10T07:06:50.708313+00:00'
 ---
 
 # 2025 dbt platform release notes
@@ -178,7 +178,7 @@ The following features are new or enhanced as part of our [dbt Developer day](ht
 
 - **Enhancement** : The[Python SDK](/docs/dbt-apis/sl-python) added a new timeout parameter to Semantic Layer client and to underlying GraphQL clients to specify timeouts. Set a timeout number or use the`total_timeout` parameter in the global`TimeoutOptions` to control connect, execute, and close timeouts granularly.`ExponentialBackoff.timeout_ms` is now deprecated.
 - **New** : The[Azure DevOps](/docs/platform/git/connect-azure-devops) integration for Git now supports[Entra service principal apps](/docs/platform/git/setup-service-principal) on dbt Enterprise accounts. Microsoft is enforcing MFA across user accounts, including service users, which will impact existing app integrations. This is a phased rollout, and dbt Labs recommends[migrating to a service principal](/docs/platform/git/setup-service-principal#migrate-to-service-principal) on existing integrations once the option becomes available in your account.
-- **New** : Added the`dbt invocation` command to the[dbt CLI](/docs/platform/dbt-cli-installation) . This command allows you to view and manage active invocations, which are long-running sessions in the dbt CLI. For more information, see[dbt invocation](/reference/commands/invocation) .
+- **New** : Added the`dbt invocation` command to the[dbt CLI](/docs/platform/dbt-cli-installation) . This command allows you to view and manage active invocations, which are long-running sessions in the dbt CLI. For more information, see[dbt invocation](/reference/commands/invocation?version=2.0) .
 - **New** : Users can now switch themes directly from the user menu, available[in Preview](/docs/dbt-versions/product-lifecycles) . We have added support for**Light mode** (default),**Dark mode** , and automatic theme switching based on system preferences. The selected theme is stored in the user profile and will follow users across all devices.
   - Dark mode is currently available on the Developer plan and will be available for all [plans](https://www.getdbt.com/pricing) in the future. We’ll be rolling it out gradually, so stay tuned for updates. For more information, refer to[Change your dbt theme](/docs/platform/about-platform/change-your-dbt-theme) .
 - Dark mode is currently available on the Developer plan and will be available for all 

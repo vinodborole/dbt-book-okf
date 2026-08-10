@@ -3,7 +3,7 @@ type: Web Page
 title: dbt release notes | dbt Developer Hub
 description: dbt release notes
 resource: https://docs.getdbt.com/docs/dbt-versions/release-notes
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-10T07:06:50.708313+00:00'
 ---
 
 # dbt release notes
@@ -15,18 +15,24 @@ dbt release notes for recent and historical changes. Release notes fall into one
 - **Fix:** Bug and security fixes
 - **Behavior change:** A change to existing behavior that doesn't fit into the other categories, such as feature deprecations or changes to default settings
 
-Release notes are grouped by month for both multi-tenant and virtual private cloud (VPC) environments. Subscribe to release note updates via [RSS](/assets/files/release-notes-rss-25505f23933bce5a971e3530136a6701.xml), [Atom](/assets/files/release-notes-atom-db3eec4148c7ee899651ad88391b2ae6.xml), or [JSON Feed](/assets/files/release-notes-rss-1d45a3ac559da34b9066ef4f76be6f7f.json).
+Release notes are grouped by month for both multi-tenant and virtual private cloud (VPC) environments. Subscribe to release note updates via [RSS](/assets/files/release-notes-rss-068aada89f96da4d87f4fca58bfae8a2.xml), [Atom](/assets/files/release-notes-atom-3dfe4a14b72428f300b30ee94bb3e643.xml), or [JSON Feed](/assets/files/release-notes-rss-33bb2ec3822c4e6ba95466ed23f4e80a.json).
 
 For dbt Fusion engine updates, refer to the [dbt-fusion changelog](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md).
 
+## August 2026
+
+- **Enhancement:**[Cost Insights](/docs/explore/cost-insights) now supports cost attribution for[Snowflake Adaptive Warehouses](https://docs.snowflake.com/en/user-guide/warehouses-adaptive) . For setup details, refer to[Assign required permissions](/docs/explore/set-up-cost-insights#assign-required-permissions) .
+- **New:** The[Model timing tab](/docs/deploy/run-visibility#model-timing-tab) in job run details has been redesigned with a richer, scalable view that includes metric tiles, an execution timeline with grouping and highlight controls, a concurrency-over-time chart, and a searchable resource details table.
+- **New:** Semantic Layer development connections to Redshift now support external OAuth using Okta or Microsoft Entra with AWS IAM Identity Center.
+- **Enhancement:** System for Cross-domain Identity Management (SCIM) API errors for seat or licensing failures now include email addresses so you can identify which users are blocking provisioning.
+- **Behavior change:** Semantic Layer GraphQL queries that exceed the complexity limit of 200,000 now return an error instead of completing with a warning. If you hit this error, request fewer fields, use pagination, narrow your filters, or split the query into smaller ones.
+
 ## July 2026
 
-#### Docs changes
-
-To simplify the docs experience, clarify availability, and make it easier to find what applies to you, we made the following changes to the docs site:
-
-*tl;dr:* The docs are now organized around v1 and v2 for simplified docs versioning and navigation. We've clarified dbt Core and licensing, reorganized v2 content, and refreshed adapter and Fusion availability guidance. If you notice anything off or have any feedback, we'd love to hear it! Open up a [docs issue here](https://github.com/dbt-labs/docs.getdbt.com/issues).
-
+- 
+**Enhancement:** The[dbt State usage page](/docs/deploy/dbt-state-interface) now shows daily active target tables (DATTs) split into**Billable** and**Free** . During a trial, all DATTs are counted as free.
+- 
+**Preview** :[The dbt Wizard home tab in dbt platform](/docs/platform/wizard-home) is now available in public preview. You can build and change dbt projects through natural language, with inline diffs, DAG previews, and validation built in.
 - 
 **New** :[Apache Ossie](https://github.com/apache/ossie) semantic layer support:
   - Open Semantic Interchange (OSI) has been renamed to Apache Ossie. For more information, refer to [OSI is now Apache Ossie (Incubating)](https://www.getdbt.com/blog/osi-is-now-apache-ossie) .
@@ -34,42 +40,56 @@ To simplify the docs experience, clarify availability, and make it easier to fin
   - dbt supports the Ossie standard for defining semantic models and metrics. You can place Ossie-format `.json` files in an`osi/` directory at the root of your project, and dbt parses them into the manifest alongside any native dbt semantic models. To use a different directory, configure[`osi-paths`](/reference/project-configs/osi-paths) in`dbt_project.yml` . Ossie versions`0.1.0` and`0.1.1` are supported; any other version raises a parse error. For more information, refer to[Ossie semantic layer documents](/docs/build/ossie-semantic-models) .
 - Open Semantic Interchange (OSI) has been renamed to Apache Ossie. For more information, refer to 
 - 
-**Enhancement** : We've updated the version switcher on the docs site. The version switcher now just shows v1 and v2. v2 is the current generation of dbt, built on Rust for a faster, richer dev experience; v1 is the Python-based generation of dbt. Refer to[dbt versions](/docs/introduction#dbt-versions) for what's different between v1 and v2.
+**New:**[Cost Insights](/docs/explore/cost-insights) is now generally available (GA) for Snowflake, BigQuery, and Databricks.
 - 
-**New:** We've added a dedicated page explaining dbt Core and its distributions. dbt Core 2.0 is the Rust-based open-source runtime. dbt Core v1.x is the Python-based runtime. Refer to[About dbt Core](/docs/fusion/about-core) for more info.
+**Preview:**[Cost Insights](/docs/explore/cost-insights) for Amazon Redshift is now in preview.
 - 
-**New:** Licensing across dbt Core now has its own page, so you can see what applies to your setup in one place. Refer to[dbt licensing](/docs/dbt-licensing) .
+**Enhancement:** Users with`user_credential_write` access can now view and manage their credentials without needing`credentials_read` privileges. This update reduces the need for additional, broader permissions when performing credential updates.
 - 
-**Enhancement:**[Static analysis](/docs/build/about-static-analysis) now lives with the rest of your build docs and available in v2.
+**Enhancement:** The[dbt Wizard](/docs/platform/wizard-platform) in dbt platform has a redesigned empty state with updated suggested prompts to help you discover different ways to get started. A new wayfinder bar keeps your current project and branch visible and highlights the next step as you move from asking questions to changing code and opening a pull request.
 - 
-**Enhancement:** The Fusion upgrade readiness checklist now sits right next to the[v2 upgrade guide](/docs/dbt-versions/core-upgrade/upgrading-to-v2) , and the networking and telemetry references moved in[local install](/docs/local/fusion-networking-requirements) and[Reference](/reference/telemetry-observability) .
+**Enhancement:** Catalog now supports a**Warn** last-run status. Resources whose last run completed with warnings show a distinct status and tooltip, and you can filter by**Warn** alongside other run statuses.
 - 
-**Enhancement:** More adapters are closer to general availability — Snowflake, BigQuery, Databricks, and Redshift are now in**Preview** , and Spark and DuckDB are in**Beta** . Refer to[Adapter lifecycles](/docs/fusion/fusion-availability?version=2.0#adapter-lifecycle) for the current status of each adapter.
+**New:** You can now create hybrid jobs to track runs triggered by an external orchestrator. Hybrid jobs have a simplified setup that omits execution steps, triggers, advanced settings, and cost-optimization controls. They display**Externally triggered** as their next-run schedule and are available only for projects configured as[Hybrid projects](/docs/deploy/hybrid-projects) .
 - 
-**Enhancement:** Simplified and clarified the[Fusion feature tables](/docs/fusion/fusion-availability?version=2.0#what-you-get-with-fusion) to make it easier to see what's available and how to get it.
+**Enhancement:** Runs using a Fusion dbt version now invoke the built-in[`dbt lint`](/reference/commands/lint?version=2.0) command instead of SQLFluff. Fusion virtual environments do not include SQLFluff, so linting now works for all Fusion-version runs and runs faster.
 - 
-**New:** Added availability badges to pages and sections so you can quickly see what applies to your setup at a glance.
+**Enhancement:** When the agent compresses conversation context in the background, a spinner labeled**Optimizing conversation context…** now appears in the chat area. Submitting new messages and stopping the agent are disabled while compaction is in progress to prevent conflicts.
+- 
+**Enhancement:** When[dbt Wizard](/docs/platform/wizard-platform) is unavailable (not activated, trial expired, or spend limit reached), Studio IDE now shows a dedicated screen with the specific reason and an appropriate action instead of a generic message.
+- 
+**Enhancement:** The users table, group member lists, and user edit drawer now search, filter, sort, and paginate server-side. On large accounts, all users are findable by name, email, or license type, group member search no longer misses results beyond the first page, and users beyond the first page can be opened and edited in the user edit drawer.
+- 
+**Enhancement:** The**Enable global account discovery** setting on the**Account settings** page is now visible to all entitled accounts without requiring a feature flag. You can allow or restrict account discovery from[Account settings](/docs/platform/account-settings#enable-global-account-discovery) .
+- 
+**Enhancement:** Credential-level[connection overrides](/docs/dbt-platform-environments#extended-attributes) (such as Databricks catalog, Snowflake warehouse, role, and database) are now surfaced as a read-only**Connection overrides** section in the profile details view, without requiring you to open the edit form.
+- 
+**Fix:** When a run pod is Out of Memory (OOM)-killed and restarted, the platform now passes the correct status code and message to the config API so the run transitions to a failed state in the dbt platform UI instead of remaining**running** indefinitely.
+- 
+**Fix:** The Secure Shell (SSH) connection and authentication timeouts for Semantic Layer data platform connections are now 30 seconds (previously 1 second). If your bastion host or network path has higher latency, you will no longer experience deterministic connection failures. Refer to[Set up the Semantic Layer](/docs/use-dbt-semantic-layer/setup-sl) for more information.
+- 
+**Fix:** Some types of Compile SQL queries are now rejected if they are too complex. If a request fails with a validation error, try reducing the number of metrics or group-by dimensions in the query.
+- 
+**Behavior change:** You can no longer create a[service token](/docs/dbt-apis/service-tokens) using an account-scoped[personal access token](/docs/dbt-apis/user-tokens) (PAT). Requests to the service tokens endpoint authenticated with a PAT now return a`400` error. Use a service token to create new ones instead.
+- 
+**New:** You can now access dbt State settings from**Account settings** >**Billing & Usage** , previously found under**State** . You can manage your trial, enable dbt State on environments and jobs, and set spend alerts — all in one place. For details, refer to[dbt State trial and billing](/docs/deploy/dbt-state-trial) .
+- 
+**New:** Redshift development connections now support[external OAuth](/docs/platform/manage-access/redshift-external-oauth) (Okta or Entra ID) through AWS IAM Identity Center.
 
-#### Additional dbt platform changes
+#### Docs changes
 
-- **New:**[Cost Insights](/docs/explore/cost-insights) is now generally available (GA) for Snowflake, BigQuery, and Databricks.
-- **Preview:**[Cost Insights](/docs/explore/cost-insights) for Amazon Redshift is now in preview.
-- **Enhancement:** Users with`user_credential_write` access can now view and manage their credentials without needing`credentials_read` privileges. This update reduces the need for additional, broader permissions when performing credential updates.
-- **Enhancement:** The[dbt Wizard](/docs/platform/wizard-platform) in dbt platform has a redesigned empty state with updated suggested prompts to help you discover different ways to get started. A new wayfinder bar keeps your current project and branch visible and highlights the next step as you move from asking questions to changing code and opening a pull request.
-- **Enhancement:** Catalog now supports a**Warn** last-run status. Resources whose last run completed with warnings show a distinct status and tooltip, and you can filter by**Warn** alongside other run statuses.
-- **New:** You can now create hybrid jobs to track runs triggered by an external orchestrator. Hybrid jobs have a simplified setup that omits execution steps, triggers, advanced settings, and cost-optimization controls. They display**Externally triggered** as their next-run schedule and are available only for projects configured as[Hybrid projects](/docs/deploy/hybrid-projects) .
-- **Enhancement:** Runs using a Fusion dbt version now invoke the built-in[`dbt lint`](/reference/commands/lint) command instead of SQLFluff. Fusion virtual environments do not include SQLFluff, so linting now works for all Fusion-version runs and runs faster.
-- **Enhancement:** When the agent compresses conversation context in the background, a spinner labeled**Optimizing conversation context…** now appears in the chat area. Submitting new messages and stopping the agent are disabled while compaction is in progress to prevent conflicts.
-- **Enhancement:** When[dbt Wizard](/docs/platform/wizard-platform) is unavailable (not activated, trial expired, or spend limit reached), Studio IDE now shows a dedicated screen with the specific reason and an appropriate action instead of a generic message.
-- **Enhancement:** The users table, group member lists, and user edit drawer now search, filter, sort, and paginate server-side. On large accounts, all users are findable by name, email, or license type, group member search no longer misses results beyond the first page, and users beyond the first page can be opened and edited in the user edit drawer.
-- **Enhancement:** The**Enable global account discovery** setting on the**Account settings** page is now visible to all entitled accounts without requiring a feature flag. You can allow or restrict account discovery from[Account settings](/docs/platform/account-settings#enable-global-account-discovery) .
-- **Enhancement:** Credential-level[connection overrides](/docs/dbt-platform-environments#extended-attributes) (such as Databricks catalog, Snowflake warehouse, role, and database) are now surfaced as a read-only**Connection overrides** section in the profile details view, without requiring you to open the edit form.
-- **Fix:** When a run pod is Out of Memory (OOM)-killed and restarted, the platform now passes the correct status code and message to the config API so the run transitions to a failed state in the dbt platform UI instead of remaining**running** indefinitely.
-- **Fix:** The Secure Shell (SSH) connection and authentication timeouts for Semantic Layer data platform connections are now 30 seconds (previously 1 second). If your bastion host or network path has higher latency, you will no longer experience deterministic connection failures. Refer to[Set up the Semantic Layer](/docs/use-dbt-semantic-layer/setup-sl) for more information.
-- **Fix:** Some types of Compile SQL queries are now rejected if they are too complex. If a request fails with a validation error, try reducing the number of metrics or group-by dimensions in the query.
-- **Behavior change:** You can no longer create a[service token](/docs/dbt-apis/service-tokens) using an account-scoped[personal access token](/docs/dbt-apis/user-tokens) (PAT). Requests to the service tokens endpoint authenticated with a PAT now return a`400` error. Use a service token to create new ones instead.
-- **New:** You can now access dbt State settings from**Account settings** >**Billing & Usage** , previously found under**State** . You can manage your trial, enable dbt State on environments and jobs, and set spend alerts — all in one place. For details, refer to[dbt State trial and billing](/docs/deploy/dbt-state-trial) .
-- **New:** Redshift development connections now support[external OAuth](/docs/platform/manage-access/redshift-external-oauth) (Okta or Entra ID) through AWS IAM Identity Center.
+To simplify the docs experience, clarify availability, and make it easier to find what applies to you, we made the following changes to the docs site:
+
+*tl;dr:* The docs are now organized around v1 and v2 for simplified docs versioning and navigation. We've clarified dbt Core and licensing, reorganized v2 content, and refreshed adapter and Fusion availability guidance. If you notice anything off or have any feedback, we'd love to hear it! Open up a [docs issue here](https://github.com/dbt-labs/docs.getdbt.com/issues).
+
+- **Enhancement** : We've updated the version switcher on the docs site. The version switcher now just shows v1 and v2. v2 is the current generation of dbt, built on Rust for a faster, richer dev experience; v1 is the Python-based generation of dbt. Refer to[dbt versions](/docs/introduction#dbt-versions) for what's different between v1 and v2.
+- **New:** We've added a dedicated page explaining dbt Core and its distributions. dbt Core 2.0 is the Rust-based open-source runtime. dbt Core v1.x is the Python-based runtime. Refer to[About dbt Core](/docs/fusion/about-core) for more info.
+- **New:** Licensing across dbt Core now has its own page, so you can see what applies to your setup in one place. Refer to[dbt licensing](/docs/dbt-licensing) .
+- **Enhancement:**[Static analysis](/docs/build/about-static-analysis) now lives with the rest of your build docs and available in v2.
+- **Enhancement:** The Fusion upgrade readiness checklist now sits right next to the[v2 upgrade guide](/docs/dbt-versions/core-upgrade/upgrading-to-v2) , and the networking and telemetry references moved in[local install](/docs/local/fusion-networking-requirements) and[Reference](/reference/telemetry-observability) .
+- **Enhancement:** More adapters are closer to general availability — Snowflake, BigQuery, Databricks, and Redshift are now in**Preview** , and Spark and DuckDB are in**Beta** . Refer to[Adapter lifecycles](/docs/fusion/fusion-availability?version=2.0#adapter-lifecycle) for the current status of each adapter.
+- **Enhancement:** Simplified and clarified the[Fusion feature tables](/docs/fusion/fusion-availability?version=2.0#what-you-get-with-fusion) to make it easier to see what's available and how to get it.
+- **New:** Added availability badges to pages and sections so you can quickly see what applies to your setup at a glance.
 
 ## June 2026
 
@@ -97,7 +117,7 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 **Alpha** :[dbt Core 2.0](/docs/dbt-versions/core-upgrade/upgrading-to-v2) is now available in alpha!
   - **New** : dbt Core 2.0 is the open-source Apache 2.0 foundation that the dbt Fusion engine builds on, delivering a faster, Rust-based runtime. It ships as two distributions:`dbt-core` (OSS, Apache 2.0) and`dbt` (Fusion distribution, proprietary).
 - 
-**Beta** :[`dbt lint`](/reference/commands/lint) is now available in beta!
+**Beta** :[`dbt lint`](/reference/commands/lint?version=2.0) is now available in beta!
   - **New** :`dbt lint` is a high-performance SQL linter built into the dbt platform, available on projects running the dbt Fusion engine. It is SQLFluff-compatible; it reads your existing`.sqlfluff` config, uses the same rule codes, and respects`-- noqa` suppression comments. In benchmarks, it runs roughly 50× faster than single-threaded SQLFluff..
 - 
 **Preview** :[dbt Docs v2](/docs/build/view-documentation#dbt-docs-v2) is now available in preview!
@@ -112,7 +132,7 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 - 
 **New** : dbt Wizard is available in dbt platform as a public preview. Introducing dbt Wizard CLI as a public beta. Purpose-built for agentic governed data development in dbt, dbt Wizard understands your project through a[native metadata engine](/docs/dbt-ai/wizard-how-it-works#native-metadata-engine) , unlike general-purpose coding agents.
   - **New** :[Support for Anthropic as a BYOK provider for dbt AI](/docs/platform/enable-dbt-ai#configure-your-ai-provider) .
-  - **New** :[`dbt login`](/reference/commands/login) is a new CLI command available in dbt Core 2.0 and later. It opens browser-based authentication and shares your login state across the CLI, dbt VS Code extension, dbt State, and dbt Wizard CLI with no separate sign-in flows needed.
+  - **New** :[`dbt login`](/reference/commands/login?version=2.0) is a new CLI command available in dbt Core 2.0 and later. It opens browser-based authentication and shares your login state across the CLI, dbt VS Code extension, dbt State, and dbt Wizard CLI with no separate sign-in flows needed.
 - 
 **New:** OAuth client registrations now accept custom-scheme redirect URIs (for example,`cursor://` or`vscode://` ), so you can build native app OAuth integrations with Cursor and VS Code.
 - 
