@@ -3,7 +3,7 @@ type: Web Page
 title: Connect Salesforce Data 360 | dbt Developer Hub
 description: Configure Salesforce Data 360 connection.
 resource: https://docs.getdbt.com/docs/platform/connect-data-platform/connect-salesforce
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Connect Salesforce Data 360 [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles) Fusion compatible
@@ -57,7 +57,13 @@ To connect to Salesforce Data 360, configure the connection settings and provide
 
 Configure the following fields to set up your Salesforce Data 360 connection:
 
-| Loading table... |  |  |  |  | 
+| Field | Description | Example | 
+|---|---|---|
+| Connection name | A name for your Salesforce Data 360 connection. |  | 
+| Auth method | The authentication method used to connect to Salesforce Data 360. JWT is the only supported method. | JWT Bearer Flow (default) | 
+| Login URL | The Salesforce instance URL. | `https://login.salesforce.com` (default) | 
+| Database | (Optional) The Salesforce Data 360 database to connect to. |  | 
+| Data Transform Run Timeout | (Optional) The timeout duration (in milliseconds) for data transformation runs. |  | 
 
 ### Credentials
 

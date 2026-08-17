@@ -10,4 +10,3 @@
 - [Packages | dbt Developer Hub](/pages/docs/build/packages.md)
 - [About dbt projects | dbt Developer Hub](/pages/docs/build/projects.md)
 - [Python models | dbt Developer Hub](/pages/docs/build/python-models.md)
-- [View documentation | dbt Developer Hub](/pages/docs/build/view-documentation.md)

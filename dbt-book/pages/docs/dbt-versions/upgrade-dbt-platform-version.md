@@ -4,7 +4,7 @@ title: Upgrade versions in dbt platform | dbt Developer Hub
 description: In , both jobs and environments are configured to use a specific version
   of . The version can be upgraded at any time.
 resource: https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Upgrade versions in dbt platform
@@ -70,7 +70,7 @@ To take advantage of the upgrade assistant, you'll need to meet the following pr
 
 - Your dbt project must be updated to use the **Latest** release track.
 - You must have a `developer` license.
-- You must have the beta enabled for your account. For more information, please contact your account manager.
+- You must have the Fusion beta enabled for your account. For more information, please contact your account manager.
 
 #### Assign access to upgrade
 
@@ -117,7 +117,7 @@ To begin the process of upgrading to Fusion with the assistant:
 
 1. Once the deprecation warnings have been resolved, click the **Enable Fusion** button. This upgrades your development environment to Fusion!
 
-Now that you've upgraded your development environment to , you're ready to start the process of upgrading your Production, Staging, and General environments. Follow your organization's standard procedures and use the [release tracks](#release-tracks) to upgrade.
+Now that you've upgraded your development environment to Fusion, you're ready to start the process of upgrading your Production, Staging, and General environments. Follow your organization's standard procedures and use the [release tracks](#release-tracks) to upgrade.
 
 The Fusion readiness panel shows each project's eligibility status and blockers in the dbt platform. It's rolling out in phases — if it's not enabled for your account yet, an [account admin](/docs/platform/manage-access/enterprise-permissions#account-admin) can turn it on in **Account settings** → **Account**. Refer to [Enable Fusion readiness features](/guides/prepare-fusion-upgrade?step=2) for setup steps.
 
@@ -157,7 +157,23 @@ We'll continue to update the following release table so that users know when we 
 
 ### Latest releases
 
-| Loading table... |  |  |  |  | 
+| dbt Core | Initial release | Support level and end date | 
+|---|---|---|
+| [**v2.0**](/docs/dbt-versions/core-upgrade/upgrading-to-v2) | Currently in [alpha](/docs/dbt-versions/product-lifecycles) | TBD | 
+| [**v1.12**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.12) | Jul 16, 2026 | **Active support — July 15, 2027** | 
+| [**v1.11**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.11) | Dec 19, 2025 | **Critical support — Dec 18, 2026** | 
+| [**v1.10**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.10) | Jun 16, 2025 | Deprecated ⛔️ | 
+| [**v1.9**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.9) | Dec 9, 2024 | Deprecated ⛔️ | 
+| [**v1.8**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.8) | May 9, 2024 | Deprecated ⛔️ | 
+| [**v1.7**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.7) | Nov 2, 2023 | End of Life ⚠️ | 
+| [**v1.6**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.6>) | Jul 31, 2023 | End of Life ⚠️ | 
+| [**v1.5**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.5>) | Apr 27, 2023 | End of Life ⚠️ | 
+| [**v1.4**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.4>) | Jan 25, 2023 | End of Life ⚠️ | 
+| [**v1.3**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.3>) | Oct 12, 2022 | End of Life ⚠️ | 
+| [**v1.2**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.2>) | Jul 26, 2022 | Deprecated ⛔️ | 
+| [**v1.1**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.1>) | Apr 28, 2022 | Deprecated ⛔️ | 
+| [**v1.0**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.0>) | Dec 3, 2021 | Deprecated ⛔️ | 
+| **v0.X** ⛔️ | (Various dates) | Deprecated ⛔️ | 
 
 All functionality in dbt Core since the v1.7 release is available in [dbt release tracks](/docs/dbt-versions/dbt-release-tracks), which provide automated upgrades at a cadence appropriate for your team.
 

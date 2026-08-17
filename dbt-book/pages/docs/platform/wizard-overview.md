@@ -4,7 +4,7 @@ title: Overview of dbt Wizard | dbt Developer Hub
 description: dbt Wizard is an AI agent purpose-built for governed data development
   in dbt — available in the dbt platform and from your terminal.
 resource: https://docs.getdbt.com/docs/platform/wizard-overview
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # About dbt Wizard
@@ -83,6 +83,8 @@ Install dbt Wizard as `wizard` on your `PATH` using the curl script for your ope
 ```
 curl -fsSL https://public.cdn.getdbt.com/dbt-wizard/install/install-wizard.sh | sh
 ```
+This installs dbt Wizard to `/usr/local/bin/wizard`, along with `dbt-index`, the [metadata engine](/docs/dbt-ai/wizard-how-it-works#native-metadata-engine) that powers dbt Wizard's project-aware answers. See [Uninstall](/docs/dbt-ai/wizard-cli#uninstall) if you ever need to remove them.
+
 Run the following in PowerShell:
 
 ```

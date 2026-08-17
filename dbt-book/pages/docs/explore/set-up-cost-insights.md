@@ -5,7 +5,7 @@ description: Learn how to set up Cost Insights to track warehouse compute costs 
   view realized savings from state-aware orchestration across your dbt projects and
   models.
 resource: https://docs.getdbt.com/docs/explore/set-up-cost-insights
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Set up Cost Insights
@@ -77,7 +77,13 @@ Click **Save** .
 
 By default, dbt uses standard warehouse pricing, which you can override if you have custom pricing agreements. Databricks and Amazon Redshift do not have default values. The default values vary by warehouse:
 
-| Loading table... |  |  |  |  | 
+| Warehouse | Default values | 
+|---|---|
+| [Snowflake](https://www.snowflake.com/en/pricing-options/) | `price_per_credit` = $3 | 
+| [BigQuery](https://cloud.google.com/bigquery/pricing) | `price_per_slot_hour` = $0.04,`price_per_tib` = $6.25 | 
+| [Databricks](https://docs.databricks.com/aws/en/admin/system-tables/pricing) | dbt queries the `list_prices` system table directly, so there is no default value. | 
+| [Amazon Redshift Serverless](https://aws.amazon.com/redshift/pricing/) | `rpu_price_per_hour` — no default value; costs appear as $0 until configured. | 
+| [Amazon Redshift Provisioned](https://aws.amazon.com/redshift/pricing/) | `node_price_per_hour` — no default value; costs appear as $0 until configured. | 
 
 To change the default value:
 

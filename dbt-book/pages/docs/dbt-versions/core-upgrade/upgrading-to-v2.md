@@ -3,7 +3,7 @@ type: Web Page
 title: Upgrading to v2 | dbt Developer Hub
 description: New features and changes in v2
 resource: https://docs.getdbt.com/docs/dbt-versions/core-upgrade/upgrading-to-v2
-timestamp: '2026-08-10T07:06:50.708313+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Upgrading to v2
@@ -128,7 +128,34 @@ See the [Changes overview](/reference/changes-overview) for a full comparison.
 
 Some historic CLI flags from v1 will no longer do anything in v2. If you pass them into a dbt command in v2, the command will not error, but the flag will do nothing (and warn accordingly).
 
-| Loading table... |  |  |  |  | 
+| flag name | remediation | 
+|---|---|
+| `--models` /`--model` /`-m` | Refer to [CLI flags that need changes](#cli-flags-that-need-changes) . | 
+| `dbt seed`[`--show`](/reference/commands/seed) | N/A | 
+| [`--print` / `--no-print`](/reference/global-configs/print-output) | No action required | 
+| [`--printer-width`](/reference/global-configs/print-output#printer-width) | No action required | 
+| [`--source`](/reference/commands/deps#non-hub-packages) | No action required | 
+| [`--record-timing-info` / `-r`](/reference/global-configs/record-timing-info) | No action required | 
+| [`--cache-selected-only` / `--no-cache-selected-only`](/reference/global-configs/cache) | No action required | 
+| [`--clean-project-files-only` / `--no-clean-project-files-only`](/reference/commands/clean#--clean-project-files-only) | No action required | 
+| `--single-threaded` /`--no-single-threaded` | No action required | 
+| `dbt source freshness`[`--output` / `-o`](/docs/deploy/source-freshness) |  | 
+| [`--config-dir`](/reference/commands/debug) | No action required | 
+| [`--resource-type` / `--exclude-resource-type`](/reference/global-configs/resource-type) | Refer to [CLI flags that need changes](#cli-flags-that-need-changes) . | 
+| `--show-resource-report` /`--no-show-resource-report` | No action required | 
+| [`--log-cache-events` / `--no-log-cache-events`](/reference/global-configs/logs#logging-relational-cache-events) | No action required | 
+| `--use-experimental-parser` /`--no-use-experimental-parser` | No action required | 
+| [`--empty-catalog`](/reference/commands/cmd-docs#dbt-docs-generate) |  | 
+| [`--compile` / `--no-compile`](/reference/commands/cmd-docs#dbt-docs-generate) |  | 
+| `--inline-direct` | No action required | 
+| `--partial-parse-file-diff` /`--no-partial-parse-file-diff` | No action required | 
+| `--partial-parse-file-path` | No action required | 
+| `--populate-cache` /`--no-populate-cache` | No action required | 
+| `--static-parser` /`--no-static-parser` | No action required | 
+| `--use-fast-test-edges` /`--no-use-fast-test-edges` | No action required | 
+| [`--introspect` / `--no-introspect`](/reference/commands/compile#introspective-queries) | No action required | 
+| `--inject-ephemeral-ctes` /`--no-inject-ephemeral-ctes` |  | 
+| [`--partial-parse` / `--no-partial-parse`](/reference/parsing#partial-parsing) | Refer to [CLI flags that need changes](#cli-flags-that-need-changes) . | 
 
 ##### CLI flags that need changes
 
@@ -228,7 +255,12 @@ dbt Core v1 runs with `--threads 1` by default. You can increase this number to 
 
 v2 handles threading differently depending on your data platform:
 
-| Loading table... |  |  |  |  | 
+| Adapter | Behavior | 
+|---|---|
+| **Snowflake** | Fusion automatically manages connection parallelism based on platform limits and backpressure. The `threads` setting acts as a maximum connection cap if set, but Fusion is designed to work optimally without it configured. If you're experiencing timeout or rate limit issues, setting`threads` to a lower value can help. | 
+| **Databricks** | Fusion automatically manages connection parallelism based on platform limits and backpressure. The `threads` setting acts as a maximum connection cap if set, but Fusion is designed to work optimally without it configured. If you're experiencing timeout or rate limit issues, setting`threads` to a lower value can help. | 
+| **BigQuery** | Fusion respects user-set threads to manage API rate limits. Setting `--threads 0` (or omitting the setting) allows Fusion to dynamically optimize parallelism. | 
+| **Redshift** | Fusion respects user-set threads to manage concurrency limits. Setting `--threads 0` (or omitting the setting) allows Fusion to dynamically optimize parallelism. | 
 
 For more information, refer to [Using threads](/docs/running-a-dbt-project/using-threads#fusion-engine-thread-optimization).
 
@@ -252,11 +284,19 @@ bear,
 ```
 Will produce this table when `dbt seed` is executed:
 
-| Loading table... |  |  |  |  | 
+| animal | b | 
+|---|---|
+| dog |  | 
+| cat |  | 
+| bear |  | 
 
 In v2, it will not produce this extra column in the table resulting from `dbt seed`:
 
-| Loading table... |  |  |  |  | 
+| animal | 
+|---|
+| dog | 
+| cat | 
+| bear | 
 
 #### Move standalone anchors under `anchors:` key
 
@@ -340,7 +380,10 @@ or config.meta_require('my_key') instead.
 ```
 Behavior when a key exists only in meta:
 
-| Loading table... |  |  |  |  | 
+| Method | Behavior | 
+|---|---|
+| `config.get('my_key')` | Returns the default value and emits a warning. | 
+| `config.require('my_key')` | Raises an error and emits a warning. | 
 
 To access custom configurations stored under meta, use the explicit methods:
 

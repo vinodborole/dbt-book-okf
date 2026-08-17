@@ -4,7 +4,7 @@ title: About the Studio IDE | dbt Developer Hub
 description: Develop, test, run, and build in the Studio IDE. You can compile dbt
   code into SQL and run it against your database directly
 resource: https://docs.getdbt.com/docs/platform/studio-ide/develop-in-studio
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # About the Studio IDE
@@ -41,7 +41,23 @@ The Studio IDE comes with features that make it easier for you to develop, build
 
 To understand how to navigate the Studio IDE and its user interface elements, refer to the [Studio IDE user interface](/docs/platform/studio-ide/ide-user-interface) page.
 
-| Loading table... |  |  |  |  | 
+| Feature | Description | 
+|---|---|
+| [**Studio IDE shortcuts**](/docs/platform/studio-ide/keyboard-shortcuts) | You can access a variety of [commands and actions](/docs/platform/studio-ide/keyboard-shortcuts) in the Studio IDE by choosing the appropriate keyboard shortcut. Use the shortcuts for common tasks like building modified models or resuming builds from the last failure. | 
+| **IDE version control** | The Studio IDE version control section and git button allow you to apply the concept of [version control](/docs/platform/git/version-control-basics) to your project directly into the Studio IDE.- Create or change branches, execute git commands using the git button. - Commit or revert individual files by right-clicking the edited file - [Resolve merge conflicts](/docs/platform/git/merge-conflicts)- Link to the repo directly by clicking the branch name - Edit, format, or lint files and execute dbt commands in your primary protected branch, and commit to a new branch. - Use Git diff view to view what has been changed in a file before you make a pull request. - Use the **Prune branches**[button](/docs/platform/studio-ide/ide-user-interface#prune-branches-modal) to delete local branches that have been deleted from the remote repository, keeping your branch management tidy.- Sign your [git commits](/docs/platform/studio-ide/git-commit-signing) to mark them as 'Verified'.[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing) | 
+| **Preview and Compile button** | You can [compile or preview](/docs/platform/studio-ide/ide-user-interface#console-section) code, a snippet of dbt code, or one of your dbt models after editing and saving. | 
+| [**dbt Wizard**](/docs/dbt-ai/wizard-ide) | Governed agentic development in the Studio IDE. Ask project-aware questions, generate resources, and write or refactor models from natural language — grounded in your project’s lineage, tests, and model health. [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing) | 
+| **Build, test, and run button** | Build, test, and run your project with the click of a button or by using the command bar. | 
+| **Command bar** | You can enter and run commands from the command bar at the bottom of the Studio IDE. Use the [rich model selection syntax](/reference/node-selection/syntax) to execute[dbt commands](/reference/dbt-commands) directly within dbt. You can also view the history, status, and logs of previous runs by clicking History on the left of the bar. | 
+| **Drag and drop** | Drag and drop files located in the file explorer, and use the file breadcrumb on the top of the Studio IDE for quick, linear navigation. Access adjacent files in the same file by right-clicking on the breadcrumb file. | 
+| **Organize tabs and files** | - Move your tabs around to reorganize your work in the IDE - Right-click on a tab to view and select a list of actions, including duplicate files - Close multiple, unsaved tabs to batch save your work - Double click files to rename files | 
+| **Find and replace** | - Press Command-F or Control-F to open the find-and-replace bar in the upper right corner of the current file in the IDE. The IDE highlights your search results in the current file and code outline - You can use the up and down arrows to see the match highlighted in the current file when there are multiple matches - Use the left arrow to replace the text with something else | 
+| **Multiple selections** | You can make multiple selections for small and simultaneous edits. The below commands are a common way to add more cursors and allow you to insert cursors below or above with ease. - Option-Command-Down arrow or Ctrl-Alt-Down arrow - Option-Command-Up arrow or Ctrl-Alt-Up arrow - Press Option and click on an area or Press Ctrl-Alt and click on an area | 
+| **Lint and Format** | [Lint and format](/docs/platform/studio-ide/lint-format) your files with a click of a button, powered by SQLFluff, sqlfmt, Prettier, and Black. | 
+| **dbt autocomplete** | Autocomplete features to help you develop faster: - Use `ref` to autocomplete your model names- Use `source` to autocomplete your source name + table name- Use `macro` to autocomplete your arguments- Use `env var` to autocomplete env var- Start typing a hyphen (-) to use in-line autocomplete in a YAML file - Automatically create models from dbt sources with a click of a button. | 
+| **DAG in the IDE** | You can see how models are used as building blocks from left to right to transform your data from raw sources into cleaned-up modular derived pieces and final outputs on the far right of the DAG. The default view is 2+model+2 (defaults to display 2 nodes away), however, you can change it to +model+ (full  DAG). Note the `--exclude` flag isn't supported. | 
+| **Status bar** | This area provides you with useful information about your Studio IDE and project status. You also have additional options like enabling light or dark mode, restarting the Studio IDE, or [recloning your repo](/docs/platform/git/version-control-basics) . | 
+| **Dark mode** | From the status bar in the Studio IDE, enable dark mode for a great viewing experience in low-light environments. | 
 
 ### Code generation
 

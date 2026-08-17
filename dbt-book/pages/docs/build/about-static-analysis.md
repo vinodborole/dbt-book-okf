@@ -4,7 +4,7 @@ title: About static analysis | dbt Developer Hub
 description: New concepts and configurations you will encounter when you install the
   dbt Fusion engine.
 resource: https://docs.getdbt.com/docs/build/about-static-analysis
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # About static analysis
@@ -57,7 +57,19 @@ VS Code extension features by static analysis configuration:
 
 ✅ = Available | ❌ = Not available
 
-| Loading table... |  |  |  |  | 
+| Feature | off | baseline | strict | 
+|---|---|---|---|
+| Go-to-definition/reference (except columns) | ✅ | ✅ | ✅ | 
+| Table lineage | ✅ | ✅ | ✅ | 
+| YAML validation | ✅ | ✅ | ✅ | 
+| Render + preview SQL | ✅ | ✅ | ✅ | 
+| Unit tests | ✅ | ✅ | ✅ | 
+| Detect syntax errors | ❌ | ✅ | ✅ | 
+| Preview CTE results | ❌ | ✅ | ✅ | 
+| Go-to-definition/reference (columns) | ❌ | ❌ | ✅ | 
+| Automatic refactor column names | ❌ | ❌ | ✅ | 
+| Rich column lineage | ❌ | ❌ | ✅ | 
+| Detect data type and function signature errors | ❌ | ❌ | ✅ | 
 
 - dbt VS Code extension features in this table are available to all users for 14 days.
 - After the 14-day period, sign in or register for a dbt platform account from the dbt VS Code extension to keep using advanced capabilities.
@@ -242,6 +254,12 @@ select
   my_cool_udf(ip_address) as cleaned_ip
 from {{ ref('my_model') }}
 ```
+### Can I use strict mode in development and baseline in deployment?
+
+Yes. This pattern is valid and recommended: use `strict` while you develop for stronger validation, and keep `baseline` in deployment for faster runs that are less likely to stop on analysis findings.
+
+For more information, including CLI examples and an optional environment variable pattern, refer to [Optimize static analysis for development and deployment](/best-practices/optimize-static-analysis-for-development-and-deployment).
+
 ### When should I turn static analysis `off`?
 
 With baseline mode enabled by default, static analysis is less likely to block your runs. You should only disable it if the dbt Fusion engine cannot parse SQL that is valid for your database of choice.

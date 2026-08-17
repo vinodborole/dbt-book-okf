@@ -3,7 +3,7 @@ type: Web Page
 title: dbt release notes | dbt Developer Hub
 description: dbt release notes
 resource: https://docs.getdbt.com/docs/dbt-versions/release-notes
-timestamp: '2026-08-10T07:06:50.708313+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # dbt release notes
@@ -21,11 +21,13 @@ For dbt Fusion engine updates, refer to the [dbt-fusion changelog](https://githu
 
 ## August 2026
 
+- **New:** The[Analyst read](/docs/platform/manage-access/enterprise-permissions#analyst-read) permission set is now generally available (GA) for Enterprise plans. Analyst read is a project-level permission set that provides read-only access to analyze dbt models and project resources, and read-only users can connect to analysis features such as the[dbt MCP server](/docs/dbt-ai/about-mcp) .
 - **Enhancement:**[Cost Insights](/docs/explore/cost-insights) now supports cost attribution for[Snowflake Adaptive Warehouses](https://docs.snowflake.com/en/user-guide/warehouses-adaptive) . For setup details, refer to[Assign required permissions](/docs/explore/set-up-cost-insights#assign-required-permissions) .
 - **New:** The[Model timing tab](/docs/deploy/run-visibility#model-timing-tab) in job run details has been redesigned with a richer, scalable view that includes metric tiles, an execution timeline with grouping and highlight controls, a concurrency-over-time chart, and a searchable resource details table.
 - **New:** Semantic Layer development connections to Redshift now support external OAuth using Okta or Microsoft Entra with AWS IAM Identity Center.
 - **Enhancement:** System for Cross-domain Identity Management (SCIM) API errors for seat or licensing failures now include email addresses so you can identify which users are blocking provisioning.
 - **Behavior change:** Semantic Layer GraphQL queries that exceed the complexity limit of 200,000 now return an error instead of completing with a warning. If you hit this error, request fewer fields, use pagination, narrow your filters, or split the query into smaller ones.
+- **Enhancement:** The[Analyst read](/docs/platform/manage-access/enterprise-permissions#analyst-read) permission set now includes read access to**Connections** (account and project),**Projects** , Git repository settings, Semantic Layer configuration,**Environments** , custom environment variables, and Catalog metadata. Analysts can view that configuration without assigning additional permission sets, once added to a group with Analyst read.
 
 ## July 2026
 
@@ -93,6 +95,7 @@ To simplify the docs experience, clarify availability, and make it easier to fin
 
 ## June 2026
 
+- **Enhancement:**[Column-level tags](/reference/resource-configs/tags) defined in your dbt project now appear on the**Columns** tab of resource details pages in Catalog. You can click any tag badge to filter the lineage view, or search for columns directly by tag name. Refer to[View resource details](/docs/explore/explore-projects#view-resource-details) .
 - **Enhancement:** You can now enable[dbt State](/docs/deploy/dbt-state-about) on continuous integration and merge job types, in addition to deploy jobs. For more information, refer to[Enabling dbt State on individual jobs](/docs/deploy/dbt-state-enable-jobs) .
 - **Enhancement** : The[Cost Insights](/docs/explore/cost-insights) table view now includes**All** and**Jobs** buttons to switch between an aggregated cost view and a per-job cost breakdown. Available in the project dashboard and the**Model performance** section in Catalog. When**Jobs** is selected, the CSV export includes job-level data. For more information, refer to[Explore cost data](/docs/explore/explore-cost-data) .
 - **Enhancement:**[dbt Wizard](/docs/platform/wizard-platform) tool calls for dbt command invocations now stream their output live in chat, in both the Studio IDE and[Wizard home](/docs/platform/wizard-home) .
@@ -105,7 +108,8 @@ To simplify the docs experience, clarify availability, and make it easier to fin
 - **Behavior change:** On September 1, 2026, several behavior change flags on the dbt platform**Latest** release track will reach maturity (enabled by default). Refer to[Flags reaching maturity](/reference/global-configs/behavior-changes#flags-reaching-maturity) to see which flags may affect your project and how to opt out before then.
 - **Beta:** The dbt Fusion engine now supports the Salesforce Data 360 connection in the dbt platform. For more information, refer to[Connect Salesforce Data 360](/docs/platform/connect-data-platform/connect-salesforce) .
 - **Private beta** : The[Analyst read](/docs/platform/manage-access/enterprise-permissions#analyst-read) permission set is available for Enterprise plans.
-  - *New* : Analyst read is a project-level permission set that provides read-only access to analyze dbt models and project resources. The OAuth integration that lets read-only users connect to analysis features (such as the[dbt MCP server](/docs/dbt-ai/about-mcp) ) is available to use, while the Analyst read permission set and read-only permission changes are in private beta. To enable them, contact your account manager.
+  - Analyst read is a project-level permission set that provides read-only access to analyze dbt models and project resources. The OAuth integration that lets read-only users connect to analysis features (such as the [dbt MCP server](/docs/dbt-ai/about-mcp) ) is available to use, while the Analyst read permission set and read-only permission changes are in private beta. To enable them, contact your account manager.
+- Analyst read is a project-level permission set that provides read-only access to analyze dbt models and project resources. The OAuth integration that lets read-only users connect to analysis features (such as the 
 - **Beta** : Workspace-level Private Link for Microsoft Fabric is now available in beta. Configure a private connection between the dbt platform and your Fabric workspace so SQL traffic stays on Azure's private network. For more information, refer to[Configuring Private Link for Microsoft Fabric](/docs/platform/secure/private-connectivity/azure/azure-fabric) .
 - **Beta** :[Cost Insights](/docs/explore/cost-insights) now supports Amazon Redshift Serverless and provisioned clusters. Configure your platform metadata credentials with the`sys:monitor` role or`SYSLOG ACCESS UNRESTRICTED` permission to allow dbt to read cross-user query history, then set your pricing in Cost Insights settings. For more information, refer to[Set up Cost Insights](/docs/explore/set-up-cost-insights) .
 

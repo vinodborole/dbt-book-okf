@@ -8,7 +8,7 @@ description: A dbt project informs dbt about the context of your project and how
   can organize your project in any way that meets the needs of your organization and
   data pipeline.
 resource: https://docs.getdbt.com/docs/build/projects
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # About dbt projects
@@ -17,7 +17,22 @@ A dbt project informs dbt about the context of your project and how to transform
 
 At a minimum, all a project needs is the `dbt_project.yml` project configuration file. dbt supports a number of different resources, so a project may also include:
 
-| Loading table... |  |  |  |  | 
+| Resource | Description | 
+|---|---|
+| [models](/docs/build/models) | Each model lives in a single file and contains logic that either transforms raw data into a dataset that is ready for analytics or, more often, is an intermediate step in such a transformation. | 
+| [snapshots](/docs/build/snapshots) | A way to capture the state of your mutable tables so you can refer to it later. | 
+| [seeds](/docs/build/seeds) | CSV files with static data that you can load into your data platform with dbt. | 
+| [data tests](/docs/build/data-tests) | SQL queries that you can write to test the models and resources in your project. | 
+| [macros](/docs/build/jinja-macros) | Blocks of code that you can reuse multiple times. | 
+| [docs](/docs/build/documentation) | Docs for your project that you can build. | 
+| [sources](/docs/build/sources) | A way to name and describe the data loaded into your warehouse by your Extract and Load tools. | 
+| [exposures](/docs/build/exposures) | A way to define and describe a downstream use of your project. | 
+| [metrics](/docs/build/build-metrics-intro) | A way for you to define metrics for your project. | 
+| [groups](/docs/build/groups) | Groups enable collaborative node organization in restricted collections. | 
+| [analysis](/docs/build/analyses) | A way to organize analytical SQL queries in your project such as the general ledger from your QuickBooks. | 
+| [semantic models](/docs/build/semantic-models) | Semantic models define the foundational data relationships in [MetricFlow](/docs/build/about-metricflow) and the[Semantic Layer](/docs/use-dbt-semantic-layer/dbt-sl) , enabling you to query metrics using a semantic graph. | 
+| [saved queries](/docs/build/saved-queries) | Saved queries organize reusable queries by grouping metrics, dimensions, and filters into nodes visible in the dbt DAG. | 
+| [user-defined functions](/docs/build/udfs) | User-defined functions (UDFs) let you create reusable custom functions in your warehouse, shareable across dbt, BI tools, data science workflows, and more. | 
 
 When building out the structure of your project, you should consider these impacts on your organization's workflow:
 
@@ -31,7 +46,20 @@ Every dbt project includes a project configuration file called `dbt_project.yml`
 
 Edit `dbt_project.yml` to set up common project configurations such as:
 
-| Loading table... |  |  |  |  | 
+| YAML key | Value description | 
+|---|---|
+| [name](/reference/project-configs/name) | Your project’s name in [snake case](https://en.wikipedia.org/wiki/Snake_case) | 
+| [version](/reference/project-configs/version) | Version of your project | 
+| [require-dbt-version](/reference/project-configs/require-dbt-version) | Restrict your project to only work with a range of [dbt Core versions](/docs/dbt-versions) | 
+| [profile](/reference/project-configs/profile) | The profile dbt uses to connect to your data platform | 
+| [model-paths](/reference/project-configs/model-paths) | Directories to where your model and source files live | 
+| [seed-paths](/reference/project-configs/seed-paths) | Directories to where your seed files live | 
+| [test-paths](/reference/project-configs/test-paths) | Directories to where your test files live | 
+| [analysis-paths](/reference/project-configs/analysis-paths) | Directories to where your analyses live | 
+| [macro-paths](/reference/project-configs/macro-paths) | Directories to where your macros live | 
+| [snapshot-paths](/reference/project-configs/snapshot-paths) | Directories to where your snapshots live | 
+| [docs-paths](/reference/project-configs/docs-paths) | Directories to where your docs blocks live | 
+| [vars](/docs/build/project-variables) | Project variables you want to use for data compilation | 
 
 For complete details on project configurations, see [dbt_project.yml](/reference/dbt_project.yml).
 

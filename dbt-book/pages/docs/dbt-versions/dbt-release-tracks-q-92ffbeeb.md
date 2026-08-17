@@ -4,7 +4,7 @@ title: Release tracks in dbt platform | dbt Developer Hub
 description: Learn how to get automatic upgrades to dbt in the dbt platform. Access
   new features and enhancements as soon as they become available.
 resource: https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks?version=2.0
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Release tracks in dbt platform
@@ -25,11 +25,21 @@ The dbt platform has four Fusion release tracks available to give you control ov
 
 `Fusion Stable` is the default for all new Fusion-powered projects.
 
-| Loading table... |  |  |  |  | 
+| Release track | Cadence | Description | [Plan availability](https://www.getdbt.com/pricing) | API value | 
+|---|---|---|---|---|
+| **Fusion Nightly** | Nightly | The latest nightly build. Includes early access to new features. | All plans | `fusion-nightly` | 
+| **Fusion Stable** (default) | Weekly | A weekly release that balances stability and feature access. | All plans | `fusion-stable` | 
+| **Fusion Extended** | Monthly | The previous month's final Fusion Stable release. Designed for those who want maximum stability and additional testing time. | Enterprise, Enterprise+ | `fusion-extended` | 
+| **Fusion Fallback** | Monthly | The previous month's Fusion Extended release. Emergency rollback option for account admins. | Enterprise+ | `fusion-fallback` | 
 
 ### dbt Core release tracks
 
-| Loading table... |  |  |  |  | 
+| Release track | Description | Plan availability | API value | 
+|---|---|---|---|
+| **Latest** | Provides a continuous release of the latest functionality in the dbt platform . Includes early access to new features of the dbt framework before they're available in dbt Core. | All plans | `latest` | 
+| **Compatible** | Provides a monthly release aligned with the most recent open source versions of dbt Core and adapters, plus functionality exclusively available in the dbt platform. See [Compatible track changelog](/docs/dbt-versions/compatible-track-changelog) for more information. | Starter, Enterprise, Enterprise+ | `compatible` | 
+| **Extended** | The previous month's **Compatible** release. | Enterprise, Enterprise+ | `extended` | 
+| **Fallback** | The previous month's **Extended** release. | Enterprise+ | `fallback` | 
 
 To configure an environment in the [dbt Admin API](/docs/dbt-apis/admin-api) or [Terraform](https://registry.terraform.io/providers/dbt-labs/dbtcloud/latest) to use a release track, set `dbt_version` to the release track name:
 

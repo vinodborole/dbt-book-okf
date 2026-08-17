@@ -2,7 +2,7 @@
   "generator": "okf-kit",
   "okf_version": "0.1",
   "root_url": "https://docs.getdbt.com/docs/introduction",
-  "updated_at": "2026-08-10T07:06:50.786803+00:00",
+  "updated_at": "2026-08-17T06:30:52.387375+00:00",
   "config": {
     "max_depth": 3,
     "max_pages": 90,
@@ -28,7 +28,7 @@
       "path": "pages/docs/build/about-static-analysis.md",
       "url": "https://docs.getdbt.com/docs/build/about-static-analysis",
       "title": "About static analysis | dbt Developer Hub",
-      "hash": "9b0bc42d5bc32d52eb23733f236531775853f39b230cebbc8309baa23a0e61fa"
+      "hash": "522e5a3ec269511192f257603b0149aff20b43348bf1559480b277938cb2532d"
     },
     {
       "path": "pages/docs/build/data-tests.md",
@@ -70,25 +70,19 @@
       "path": "pages/docs/build/packages.md",
       "url": "https://docs.getdbt.com/docs/build/packages",
       "title": "Packages | dbt Developer Hub",
-      "hash": "23e0e24c1e128e6c424f6416f1ecf6df103c6e2fb5fba72c3cbe22a69788d747"
+      "hash": "2404123cf16edda6da8c97365490ffd0ae145fe8fe766e3fe2c5f728c7f4d151"
     },
     {
       "path": "pages/docs/build/projects.md",
       "url": "https://docs.getdbt.com/docs/build/projects",
       "title": "About dbt projects | dbt Developer Hub",
-      "hash": "f9bf0c7598442f07b84175728526870220f76237cfc366870c1b77c0d5c5aba7"
+      "hash": "2fd455c21d3944c9694d49856c3e633fbf4138f94ac6b53f9e4c0b933838cca9"
     },
     {
       "path": "pages/docs/build/python-models.md",
       "url": "https://docs.getdbt.com/docs/build/python-models",
       "title": "Python models | dbt Developer Hub",
       "hash": "15381c9a9fbff6e99b0f67f9e93f57424c0b736556ea145b7d7633029f9c6144"
-    },
-    {
-      "path": "pages/docs/build/view-documentation.md",
-      "url": "https://docs.getdbt.com/docs/build/view-documentation",
-      "title": "View documentation | dbt Developer Hub",
-      "hash": "fdf7bc0e5779f7999b27990df227b5c1b387599f0c2f94a3d896d82296ac3ede"
     },
     {
       "path": "pages/docs/dbt-ai/about-dbt-ai.md",
@@ -172,19 +166,19 @@
       "path": "pages/docs/dbt-platform-environments.md",
       "url": "https://docs.getdbt.com/docs/dbt-platform-environments",
       "title": "dbt environments | dbt Developer Hub",
-      "hash": "93515e109dbeb2109c7fa5dbddfc4f07975092343c5a8914d81b60f6b22f05b9"
+      "hash": "b9488edcbcdc9b0f899d4092226a69e6e00ffebdb67838a913f6424bb4680240"
     },
     {
       "path": "pages/docs/dbt-support.md",
       "url": "https://docs.getdbt.com/docs/dbt-support",
       "title": "dbt support | dbt Developer Hub",
-      "hash": "d33f2afec55e49ef6715753c15d1cb291b067548ac926d90dfd29d9fe885091e"
+      "hash": "8418b53270bd9996717433b74d950b49ae9cede92b8c292c9b03e50b1ae8f3e5"
     },
     {
       "path": "pages/docs/dbt-versions.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions",
       "title": "About dbt versions | dbt Developer Hub",
-      "hash": "8adb88f96aaa656dd7afbd339e086819accd98c2745d2bd017dce57633011567"
+      "hash": "524940303d1c0d3e9cdbdfea4e4cfc7c8c5881f793bb1f1579ca5fc1d22d1272"
     },
     {
       "path": "pages/docs/dbt-versions/2022-release-notes.md",
@@ -196,7 +190,7 @@
       "path": "pages/docs/dbt-versions/2023-release-notes.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/2023-release-notes",
       "title": "2023 dbt platform release notes | dbt Developer Hub",
-      "hash": "6b3d5982bdb5f0f10eabb91599107b340acf467d9d1cf8ed1fada4a42ded0089"
+      "hash": "2c3aa294d1499e69f4dd80bc551eafd36d4610c950c268f2e3b330fcc6c6cabf"
     },
     {
       "path": "pages/docs/dbt-versions/2024-release-notes.md",
@@ -232,19 +226,19 @@
       "path": "pages/docs/dbt-versions/core-upgrade/upgrading-to-v2.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/core-upgrade/upgrading-to-v2",
       "title": "Upgrading to v2 | dbt Developer Hub",
-      "hash": "dfac1a5ff0a53c7c015a3186d5eb74f5d5fd12d5b3540050de3fb6f6428b022e"
+      "hash": "118a12f20cf0186e6b4a13702e4f40bbd12a433c0b7f887706f88253bb182a60"
     },
     {
       "path": "pages/docs/dbt-versions/dbt-release-tracks-q-92ffbeeb.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks?version=2.0",
       "title": "Release tracks in dbt platform | dbt Developer Hub",
-      "hash": "0aac7c1184d584805814d56e0e5c258a620e0db897adb21e8fd374301062ef13"
+      "hash": "0d679ad9e81e96e9f550fa63c1e02c466cb3abb678773071189f94ee4c00f4de"
     },
     {
       "path": "pages/docs/dbt-versions/dbt-release-tracks.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/dbt-release-tracks",
       "title": "Release tracks in dbt platform | dbt Developer Hub",
-      "hash": "0aac7c1184d584805814d56e0e5c258a620e0db897adb21e8fd374301062ef13"
+      "hash": "0d679ad9e81e96e9f550fa63c1e02c466cb3abb678773071189f94ee4c00f4de"
     },
     {
       "path": "pages/docs/dbt-versions/experimental-features.md",
@@ -256,7 +250,7 @@
       "path": "pages/docs/dbt-versions/fusion-version-compatibility.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/fusion-version-compatibility",
       "title": "Version compatibility | dbt Developer Hub",
-      "hash": "a462c530a0a46378373f92bff99070d4d19d3bc9a1e13bfde3e501a5c67df3ba"
+      "hash": "4a12c5d5d4647f94a93273f53c5d31486e6c2bd7496740a9624853a13669cbc5"
     },
     {
       "path": "pages/docs/dbt-versions/product-lifecycles.md",
@@ -268,7 +262,7 @@
       "path": "pages/docs/dbt-versions/release-notes.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/release-notes",
       "title": "dbt release notes | dbt Developer Hub",
-      "hash": "daaa63c21b10f92c4d6f381455871f9b82ddde73d05414f7e812cc0b459f757b"
+      "hash": "32b7761b03e4d41740fbb69c115a62135cef4c21d02e0c562763294214501ce7"
     },
     {
       "path": "pages/docs/dbt-versions/release-notes/dbt-cloud-changelog-2019-2020.md",
@@ -286,7 +280,7 @@
       "path": "pages/docs/dbt-versions/upgrade-dbt-platform-version.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version",
       "title": "Upgrade versions in dbt platform | dbt Developer Hub",
-      "hash": "3fc21e15b25d0a9a2bae13c1777ee6cba36d00cdf17abce49c00846713011286"
+      "hash": "f1909b5e33085686cb6621a28cf3c0bf7f4cc6943ab58465e81828cb96cad044"
     },
     {
       "path": "pages/docs/deploy/dbt-state-about.md",
@@ -328,7 +322,7 @@
       "path": "pages/docs/deploy/deployments.md",
       "url": "https://docs.getdbt.com/docs/deploy/deployments",
       "title": "Deploy dbt | dbt Developer Hub",
-      "hash": "0d7bbe61e932955441f93bea512f5203b315533e03bb9942d296299799c2a5ce"
+      "hash": "74564e480b43476645829abe26bae97992ae8ebcd673598ee4815d14430f1a78"
     },
     {
       "path": "pages/docs/deploy/hybrid-projects.md",
@@ -346,19 +340,25 @@
       "path": "pages/docs/deploy/webhooks.md",
       "url": "https://docs.getdbt.com/docs/deploy/webhooks",
       "title": "Webhooks for your jobs | dbt Developer Hub",
-      "hash": "acb9b3d19d0d7959c28802fcb611131e383f0f39ccd5b02fbd270ed24553f7cc"
+      "hash": "5adee0e9a1ec0b54b1d3cdaf015fd6c383b5f33ba6a88bd133cc92ea14705494"
     },
     {
       "path": "pages/docs/explore/cost-insights.md",
       "url": "https://docs.getdbt.com/docs/explore/cost-insights",
       "title": "Cost Insights in the dbt platform | dbt Developer Hub",
-      "hash": "8fd23c4a586c1cc87235be20cd92d972a9e351d6e9c192a84339870926ede2d2"
+      "hash": "4b8eea7924bde4d04bb266a0e3f63f0ead6f6b1fa41276ab1d454c6b7bb624b9"
     },
     {
       "path": "pages/docs/explore/explore-cost-data.md",
       "url": "https://docs.getdbt.com/docs/explore/explore-cost-data",
       "title": "Explore cost data | dbt Developer Hub",
       "hash": "3a80a2f35829b80b6d0269b7e6be3f77b65bb2793b2300a3fd5ed75d6134e054"
+    },
+    {
+      "path": "pages/docs/explore/explore-projects.md",
+      "url": "https://docs.getdbt.com/docs/explore/explore-projects",
+      "title": "Discover data with Catalog | dbt Developer Hub",
+      "hash": "7fffe04700f419fb6a59137b73d32962e51da93408a116067bb1f0f13f4841e8"
     },
     {
       "path": "pages/docs/explore/explore-your-data.md",
@@ -376,7 +376,7 @@
       "path": "pages/docs/explore/set-up-cost-insights.md",
       "url": "https://docs.getdbt.com/docs/explore/set-up-cost-insights",
       "title": "Set up Cost Insights | dbt Developer Hub",
-      "hash": "6de2549d34f5d44c2571d8e272f4ad5911ae130163c24492023be9a9268cf828"
+      "hash": "c7d22f3edfc76de1bfb35e59d43e5db673f6d50626fdd1b59deb3841845018dc"
     },
     {
       "path": "pages/docs/faqs.md",
@@ -394,19 +394,19 @@
       "path": "pages/docs/fusion/fusion-availability-q-92ffbeeb.md",
       "url": "https://docs.getdbt.com/docs/fusion/fusion-availability?version=2.0",
       "title": "Fusion availability | dbt Developer Hub",
-      "hash": "0cccb6bc723cabeb603122063fd5bf1b122c6ab00dcf2f59d0a48c0036131d06"
+      "hash": "97a3035957481c4b42b40af138a7841df4c597391c5f6fae7a75ca548a110ae9"
     },
     {
       "path": "pages/docs/fusion/fusion-availability.md",
       "url": "https://docs.getdbt.com/docs/fusion/fusion-availability",
       "title": "Fusion availability | dbt Developer Hub",
-      "hash": "0cccb6bc723cabeb603122063fd5bf1b122c6ab00dcf2f59d0a48c0036131d06"
+      "hash": "97a3035957481c4b42b40af138a7841df4c597391c5f6fae7a75ca548a110ae9"
     },
     {
       "path": "pages/docs/get-started-dbt.md",
       "url": "https://docs.getdbt.com/docs/get-started-dbt",
       "title": "dbt Quickstarts | dbt Developer Hub",
-      "hash": "cd8a0ba9c268db537fed0f66de7f90bb782cc9bf038db1368b001e0529ee2eca"
+      "hash": "2fa9f939491fd36b88b028039e18e4b670b53094fab67e8d108a6eea9b527ba7"
     },
     {
       "path": "pages/docs/introduction.md",
@@ -424,7 +424,7 @@
       "path": "pages/docs/local/fusion-networking-requirements.md",
       "url": "https://docs.getdbt.com/docs/local/fusion-networking-requirements",
       "title": "Fusion networking requirements | dbt Developer Hub",
-      "hash": "f85bd5ecc53618d20863f8191f52e8c35d3ff565379b743b4d18beb970fbcd17"
+      "hash": "bd3008244fcabbf6a5e5ee2e8bc8607763ed085f383061b79b8867f33ac73d9b"
     },
     {
       "path": "pages/docs/local/install-dbt-core-v2.md",
@@ -478,13 +478,13 @@
       "path": "pages/docs/platform/connect-data-platform/connect-salesforce.md",
       "url": "https://docs.getdbt.com/docs/platform/connect-data-platform/connect-salesforce",
       "title": "Connect Salesforce Data 360 | dbt Developer Hub",
-      "hash": "9859b1813a7307d26e8680d0a492a6b99d923163fd00615ef6685bd7e55964f6"
+      "hash": "79f2e0a7d622ab5724acd18583d35cdbb24823270eb0ba7b522c8eb51a96ac58"
     },
     {
       "path": "pages/docs/platform/manage-access/enterprise-permissions.md",
       "url": "https://docs.getdbt.com/docs/platform/manage-access/enterprise-permissions",
       "title": "Enterprise permissions | dbt Developer Hub",
-      "hash": "35878826376d6ab51952dfb419eb2791334b7ad4743c2c5e3d89a484494ab4d4"
+      "hash": "8ac782fa7851d19d68201adf7b63337b1b8cce3cf30488694f9b301f8f0c17d6"
     },
     {
       "path": "pages/docs/platform/manage-access/redshift-external-oauth.md",
@@ -508,7 +508,7 @@
       "path": "pages/docs/platform/studio-ide/develop-in-studio.md",
       "url": "https://docs.getdbt.com/docs/platform/studio-ide/develop-in-studio",
       "title": "About the Studio IDE | dbt Developer Hub",
-      "hash": "7d850e6c6bc690b24346ac608e138a420f700493e0afaec9425953745fcb419e"
+      "hash": "e95a9dff000d05debd8f767b0bd307740ed20fb467f712c629fb993b84704698"
     },
     {
       "path": "pages/docs/platform/studio-ide/ide-user-interface.md",
@@ -526,7 +526,7 @@
       "path": "pages/docs/platform/wizard-overview.md",
       "url": "https://docs.getdbt.com/docs/platform/wizard-overview",
       "title": "Overview of dbt Wizard | dbt Developer Hub",
-      "hash": "fb5d982eaeed817b4f8b52294df5c06d1fc7939cf9ea18e93d031379bc30c26c"
+      "hash": "e4b848cffe0d023bbc1d6bdcacc6945fd80f92da8f05899bbf06be405689df47"
     },
     {
       "path": "pages/docs/platform/wizard-platform.md",
@@ -550,7 +550,7 @@
       "path": "pages/docs/use-dbt-semantic-layer/setup-sl.md",
       "url": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/setup-sl",
       "title": "Administer the Semantic Layer | dbt Developer Hub",
-      "hash": "e0fb70cc2fcddfae3f7e58c1992c959e9f80f165f77c615a1e2771389532b12e"
+      "hash": "747655fc4f9175fd52fea67b1894dd7f3e46bab2540595a626a644895a21cf02"
     }
   ],
   "edges": [
@@ -561,6 +561,10 @@
     [
       "pages/docs/about-dbt-extension.md",
       "pages/docs/dbt-versions/core-upgrade/upgrading-to-v2.md"
+    ],
+    [
+      "pages/docs/about-dbt-extension.md",
+      "pages/docs/explore/explore-projects.md"
     ],
     [
       "pages/docs/about-dbt-extension.md",
@@ -612,7 +616,7 @@
     ],
     [
       "pages/docs/build/documentation.md",
-      "pages/docs/build/view-documentation.md"
+      "pages/docs/explore/explore-projects.md"
     ],
     [
       "pages/docs/build/documentation.md",
@@ -972,6 +976,10 @@
     ],
     [
       "pages/docs/dbt-versions/2023-release-notes.md",
+      "pages/docs/explore/explore-projects.md"
+    ],
+    [
+      "pages/docs/dbt-versions/2023-release-notes.md",
       "pages/docs/platform/account-settings.md"
     ],
     [
@@ -1033,6 +1041,10 @@
     [
       "pages/docs/dbt-versions/2024-release-notes.md",
       "pages/docs/deploy/run-visibility.md"
+    ],
+    [
+      "pages/docs/dbt-versions/2024-release-notes.md",
+      "pages/docs/explore/explore-projects.md"
     ],
     [
       "pages/docs/dbt-versions/2024-release-notes.md",
@@ -1316,10 +1328,6 @@
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
-      "pages/docs/build/view-documentation.md"
-    ],
-    [
-      "pages/docs/dbt-versions/release-notes.md",
       "pages/docs/dbt-ai/about-mcp.md"
     ],
     [
@@ -1389,6 +1397,10 @@
     [
       "pages/docs/dbt-versions/release-notes.md",
       "pages/docs/explore/explore-cost-data.md"
+    ],
+    [
+      "pages/docs/dbt-versions/release-notes.md",
+      "pages/docs/explore/explore-projects.md"
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
@@ -1555,6 +1567,10 @@
       "pages/docs/deploy/dbt-state-trial.md"
     ],
     [
+      "pages/docs/deploy/dbt-state-interface.md",
+      "pages/docs/explore/explore-projects.md"
+    ],
+    [
       "pages/docs/deploy/dbt-state-trial.md",
       "pages/docs/deploy/dbt-state-about.md"
     ],
@@ -1564,7 +1580,15 @@
     ],
     [
       "pages/docs/deploy/deploy-environments.md",
+      "pages/docs/explore/explore-projects.md"
+    ],
+    [
+      "pages/docs/deploy/deploy-environments.md",
       "pages/docs/use-dbt-semantic-layer/setup-sl.md"
+    ],
+    [
+      "pages/docs/deploy/deployments.md",
+      "pages/docs/dbt-versions/product-lifecycles.md"
     ],
     [
       "pages/docs/deploy/deployments.md",
@@ -1596,7 +1620,15 @@
     ],
     [
       "pages/docs/deploy/hybrid-projects.md",
+      "pages/docs/explore/explore-projects.md"
+    ],
+    [
+      "pages/docs/deploy/hybrid-projects.md",
       "pages/docs/platform/manage-access/enterprise-permissions.md"
+    ],
+    [
+      "pages/docs/deploy/run-visibility.md",
+      "pages/docs/explore/explore-projects.md"
     ],
     [
       "pages/docs/deploy/webhooks.md",
@@ -1627,8 +1659,56 @@
       "pages/docs/explore/set-up-cost-insights.md"
     ],
     [
+      "pages/docs/explore/explore-projects.md",
+      "pages/docs/build/data-tests.md"
+    ],
+    [
+      "pages/docs/explore/explore-projects.md",
+      "pages/docs/build/documentation.md"
+    ],
+    [
+      "pages/docs/explore/explore-projects.md",
+      "pages/docs/build/projects.md"
+    ],
+    [
+      "pages/docs/explore/explore-projects.md",
+      "pages/docs/dbt-apis/discovery-api.md"
+    ],
+    [
+      "pages/docs/explore/explore-projects.md",
+      "pages/docs/dbt-versions/product-lifecycles.md"
+    ],
+    [
+      "pages/docs/explore/explore-projects.md",
+      "pages/docs/deploy/deploy-environments.md"
+    ],
+    [
+      "pages/docs/explore/explore-projects.md",
+      "pages/docs/deploy/deployments.md"
+    ],
+    [
+      "pages/docs/explore/explore-projects.md",
+      "pages/docs/deploy/hybrid-projects.md"
+    ],
+    [
+      "pages/docs/explore/explore-projects.md",
+      "pages/docs/explore/model-query-history.md"
+    ],
+    [
+      "pages/docs/explore/explore-projects.md",
+      "pages/docs/platform/manage-access/enterprise-permissions.md"
+    ],
+    [
+      "pages/docs/explore/explore-projects.md",
+      "pages/docs/platform/studio-ide/develop-in-studio.md"
+    ],
+    [
       "pages/docs/explore/explore-your-data.md",
       "pages/docs/explore/cost-insights.md"
+    ],
+    [
+      "pages/docs/explore/explore-your-data.md",
+      "pages/docs/explore/explore-projects.md"
     ],
     [
       "pages/docs/explore/explore-your-data.md",
@@ -1795,6 +1875,10 @@
       "pages/docs/build/projects.md"
     ],
     [
+      "pages/docs/mesh/about-mesh.md",
+      "pages/docs/explore/explore-projects.md"
+    ],
+    [
       "pages/docs/platform-integrations/overview.md",
       "pages/docs/about-dbt-extension.md"
     ],
@@ -1828,6 +1912,10 @@
     ],
     [
       "pages/docs/platform/about-platform/dbt-platform-features.md",
+      "pages/docs/explore/explore-projects.md"
+    ],
+    [
+      "pages/docs/platform/about-platform/dbt-platform-features.md",
       "pages/docs/get-started-dbt.md"
     ],
     [
@@ -1848,7 +1936,15 @@
     ],
     [
       "pages/docs/platform/account-settings.md",
+      "pages/docs/explore/explore-projects.md"
+    ],
+    [
+      "pages/docs/platform/account-settings.md",
       "pages/docs/platform/manage-access/enterprise-permissions.md"
+    ],
+    [
+      "pages/docs/platform/connect-data-platform/connect-salesforce.md",
+      "pages/docs/explore/explore-projects.md"
     ],
     [
       "pages/docs/platform/connect-data-platform/connect-salesforce.md",
@@ -1861,10 +1957,6 @@
     [
       "pages/docs/platform/manage-access/enterprise-permissions.md",
       "pages/docs/dbt-apis/discovery-api.md"
-    ],
-    [
-      "pages/docs/platform/manage-access/enterprise-permissions.md",
-      "pages/docs/dbt-versions/product-lifecycles.md"
     ],
     [
       "pages/docs/platform/manage-access/enterprise-permissions.md",
@@ -1996,9 +2088,9 @@
     ]
   ],
   "last_sync": {
-    "synced_at": "2026-08-10T07:06:50.716754+00:00",
+    "synced_at": "2026-08-17T06:30:52.332017+00:00",
     "added": 1,
-    "changed": 12,
+    "changed": 26,
     "removed": 1,
     "pages": 90
   }

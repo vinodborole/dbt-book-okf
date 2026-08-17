@@ -4,7 +4,7 @@ title: Administer the Semantic Layer | dbt Developer Hub
 description: Seamlessly set up the credentials and tokens to start querying the dbt
   Semantic Layer.
 resource: https://docs.getdbt.com/docs/use-dbt-semantic-layer/setup-sl
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Administer the Semantic Layer
@@ -57,7 +57,11 @@ The first option is to use [service tokens](/docs/dbt-apis/service-tokens) for a
 
 This credential controls the physical access to underlying data accessed by the Semantic Layer, and all access policies set in the data platform for this credential will be respected.
 
-| Loading table... |  |  |  |  | 
+| Feature | Starter plan | Enterprise+ and Enterprise plan | 
+|---|---|---|
+| Service tokens | Can create multiple service tokens linked to one credential. | Can use multiple credentials and link multiple service tokens to each credential. Note that you cannot link a single service token to more than one credential. | 
+| Credentials per project | One credential per project. | Can [add multiple](#4-add-more-credentials) credentials per project. | 
+| Link multiple service tokens to a single credential | ✅ | ✅ | 
 
 *If you're on a Starter plan and need to add more credentials, consider upgrading to our [Enterprise+ or Enterprise plan](https://www.getdbt.com/contact). All Enterprise users can refer to [Add more credentials](#4-add-more-credentials) for detailed steps on adding multiple credentials.*
 

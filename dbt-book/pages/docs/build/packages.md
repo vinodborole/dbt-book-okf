@@ -3,7 +3,7 @@ type: Web Page
 title: Packages | dbt Developer Hub
 description: dbt packages help modularize code and transform data efficiently.
 resource: https://docs.getdbt.com/docs/build/packages
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Packages
@@ -227,7 +227,11 @@ packages:
 ```
 dbt Core and Fusion use the `provider` value to construct the correct SSH URL for cloning, based on the provider:
 
-| Loading table... |  |  |  |  | 
+| Provider | SSH URL format | 
+|---|---|
+| `github` | `git@github.com:org/repo.git` | 
+| `gitlab` | `git@gitlab.com:org/repo.git` | 
+| `ado` | `git@ssh.dev.azure.com:v3/org/project/repo` | 
 
 dbt Core and Fusion rely on your system's SSH configuration to authenticate and clone the private repository. If `git clone` works on your system for the private package repo, the private package install should work too.
 

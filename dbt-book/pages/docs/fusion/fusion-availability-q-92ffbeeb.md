@@ -3,7 +3,7 @@ type: Web Page
 title: Fusion availability | dbt Developer Hub
 description: Learn where Fusion is available and what you get with dbt.
 resource: https://docs.getdbt.com/docs/fusion/fusion-availability?version=2.0
-timestamp: '2026-08-10T07:06:50.708313+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Fusion availability
@@ -36,7 +36,17 @@ dbt login
 ```
 Creating an account also unlocks additional free-tier access to dbt services.
 
-| Loading table... |  |  |  |  | 
+| Feature | Free forever (for real!) | Requires login to any dbt platform account, free or paid | 
+|---|---|---|
+| dbt Core v1.x workflows, except dbt docs v1 | ✅ | ✅ | 
+| Syntax error detection (Jinja, YAML, SQL) | ✅ | ✅ | 
+| dbt lint | ✅ | ✅ | 
+| dbt docs v2 (lite) | ✅ | ✅ | 
+| LSP (lite): go-to ref, source, and macro | ✅ | ✅ | 
+| Full LSP: CTE, hover to see schema, and more | - | ✅ | 
+| SQL comprehension, type checking, and impact analysis | - | ✅ | 
+| Precise column-level lineage | - | ✅ | 
+| dbt docs v2 (full), including column-level lineage | - | ✅ | 
 
 For the best v2 experience, use the dbt VS Code extension. You can get started for free, and when you create a free dbt platform account, you’ll unlock additional access to advanced dbt features in your editor and beyond, including those shown in the table above.
 

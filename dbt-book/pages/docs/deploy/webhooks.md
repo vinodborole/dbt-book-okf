@@ -3,7 +3,7 @@ type: Web Page
 title: Webhooks for your jobs | dbt Developer Hub
 description: Get real-time notifications about your dbt jobs with webhooks.
 resource: https://docs.getdbt.com/docs/deploy/webhooks
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Webhooks for your jobs
@@ -203,7 +203,10 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Path parameters
 
-| Loading table... |  |  |  |  | 
+| Name | Description | 
+|---|---|
+| `your access URL` | The login URL for your dbt account. | 
+| `account_id` | The dbt account the webhooks are associated with. | 
 
 #### Response sample
 
@@ -266,7 +269,22 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Response schema
 
-| Loading table... |  |  |  |  | 
+| Name | Description | Possible Values | 
+|---|---|---|
+| `data` | List of available webhooks for the specified dbt account ID. |  | 
+| `id` | The webhook ID. This is a universally unique identifier (UUID) that's unique across all regions, including multi-tenant and single-tenant |  | 
+| `account_identifier` | The unique identifier for *your* dbt account. |  | 
+| `name` | Name of the outbound webhook. |  | 
+| `description` | Description of the webhook. |  | 
+| `job_ids` | The specific jobs the webhook is set to trigger for. When the list is empty, the webhook is set to trigger for all jobs in your account; by default, dbt configures webhooks at the account level. |  | 
+| `event_types` | The event type(s) the webhook is set to trigger on. | One or more of these:  | 
+| `client_url` | The endpoint URL for an application where dbt can send event(s) to. |  | 
+| `active` | A Boolean value indicating whether the webhook is active or not. | One of these:  | 
+| `created_at` | Timestamp of when the webhook was created. |  | 
+| `updated_at` | Timestamp of when the webhook was last updated. |  | 
+| `http_status_code` | The latest HTTP status of the webhook. | Can be any [HTTP response status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) . If the value is`0` , that means the webhook has never been triggered. | 
+| `dispatched_at` | Timestamp of when the webhook was last dispatched to the specified endpoint URL. |  | 
+| `account_id` | The dbt account ID. |  | 
 
 ### Get details about a webhook
 
@@ -279,7 +297,11 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Path parameters
 
-| Loading table... |  |  |  |  | 
+| Name | Description | 
+|---|---|
+| `your access URL` | The login URL for your dbt account. | 
+| `account_id` | The dbt account the webhook is associated with. | 
+| `webhook_id` | The webhook you want detailed information on. | 
 
 #### Response sample
 
@@ -309,7 +331,21 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Response schema
 
-| Loading table... |  |  |  |  | 
+| Name | Description | Possible Values | 
+|---|---|---|
+| `id` | The webhook ID. |  | 
+| `account_identifier` | The unique identifier for *your* dbt account. |  | 
+| `name` | Name of the outbound webhook. |  | 
+| `description` | Complete description of the webhook. |  | 
+| `event_types` | The event type the webhook is set to trigger on. | One or more of these:  | 
+| `client_url` | The endpoint URL for an application where dbt can send event(s) to. |  | 
+| `active` | A Boolean value indicating whether the webhook is active or not. | One of these:  | 
+| `created_at` | Timestamp of when the webhook was created. |  | 
+| `updated_at` | Timestamp of when the webhook was last updated. |  | 
+| `dispatched_at` | Timestamp of when the webhook was last dispatched to the specified endpoint URL. |  | 
+| `account_id` | The dbt account ID. |  | 
+| `job_ids` | The specific jobs the webhook is set to trigger for. When the list is empty, the webhook is set to trigger for all jobs in your account; by default, dbt configures webhooks at the account level. | One of these:  | 
+| `http_status_code` | The latest HTTP status of the webhook. | Can be any [HTTP response status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) . If the value is`0` , that means the webhook has never been triggered. | 
 
 ### Create a new webhook subscription
 
@@ -337,11 +373,21 @@ POST https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscriptio
 ```
 #### Path parameters
 
-| Loading table... |  |  |  |  | 
+| Name | Description | 
+|---|---|
+| `your access URL` | The login URL for your dbt account. | 
+| `account_id` | The dbt account the webhook is associated with. | 
 
 #### Request parameters
 
-| Loading table... |  |  |  |  | 
+| Name | Description | Possible Values | 
+|---|---|---|
+| `event_types` | Enter the event you want to trigger this webhook. You can subscribe to more than one event. | One or more of these:  | 
+| `name` | Enter the name of your webhook. |  | 
+| `client_url` | Enter your application's endpoint URL, where dbt can send the event(s) to. |  | 
+| `active` | Enter a Boolean value to indicate whether your webhook is active or not. | One of these:  | 
+| `description` | Enter a description of your webhook. |  | 
+| `job_ids` | Enter the specific jobs you want the webhook to trigger on or you can leave this parameter as an empty list. If this is an empty list, the webhook is set to trigger for all jobs in your account; by default, dbt configures webhooks at the account level. | One of these:  | 
 
 #### Response sample
 
@@ -374,7 +420,21 @@ POST https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscriptio
 ```
 #### Response schema
 
-| Loading table... |  |  |  |  | 
+| Name | Description | Possible Values | 
+|---|---|---|
+| `id` | The webhook ID. |  | 
+| `account_identifier` | The unique identifier for *your* dbt account. |  | 
+| `name` | Name of the outbound webhook. |  | 
+| `description` | Complete description of the webhook. |  | 
+| `job_ids` | The specific jobs the webhook is set to trigger for. When the list is empty, the webhook is set to trigger for all jobs in your account; by default, dbt configures webhooks at the account level. | One of these:  | 
+| `event_types` | The event type the webhook is set to trigger on. | One or more of these:  | 
+| `client_url` | The endpoint URL for an application where dbt can send event(s) to. |  | 
+| `hmac_secret` | The secret key for your new webhook. You can use this key to [validate the authenticity of this webhook](#validate-a-webhook) . |  | 
+| `active` | A Boolean value indicating whether the webhook is active or not. | One of these:  | 
+| `created_at` | Timestamp of when the webhook was created. |  | 
+| `updated_at` | Timestamp of when the webhook was last updated. |  | 
+| `account_id` | The dbt account ID. |  | 
+| `http_status_code` | The latest HTTP status of the webhook. | Can be any [HTTP response status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) . If the value is`0` , that means the webhook has never been triggered. | 
 
 ### Update a webhook
 
@@ -402,11 +462,22 @@ PUT https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Path parameters
 
-| Loading table... |  |  |  |  | 
+| Name | Description | 
+|---|---|
+| `your access URL` | The login URL for your dbt account. | 
+| `account_id` | The dbt account the webhook is associated with. | 
+| `webhook_id` | The webhook you want to update. | 
 
 #### Request parameters
 
-| Loading table... |  |  |  |  | 
+| Name | Description | Possible Values | 
+|---|---|---|
+| `event_types` | Update the event type the webhook is set to trigger on. You can subscribe to more than one. | One or more of these:  | 
+| `name` | Change the name of your webhook. |  | 
+| `client_url` | Update the endpoint URL for an application where dbt can send event(s) to. |  | 
+| `active` | Change the Boolean value indicating whether the webhook is active or not. | One of these:  | 
+| `description` | Update the webhook's description. |  | 
+| `job_ids` | Change which jobs you want the webhook to trigger for. Or, you can use an empty list to trigger it for all jobs in your account. | One of these:  | 
 
 #### Response sample
 
@@ -437,7 +508,20 @@ PUT https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Response schema
 
-| Loading table... |  |  |  |  | 
+| Name | Description | Possible Values | 
+|---|---|---|
+| `id` | The webhook ID. |  | 
+| `account_identifier` | The unique identifier for *your* dbt account. |  | 
+| `name` | Name of the outbound webhook. |  | 
+| `description` | Complete description of the webhook. |  | 
+| `job_ids` | The specific jobs the webhook is set to trigger for. When the list is empty, the webhook is set to trigger for all jobs in your account; by default, dbt configures webhooks at the account level. | One of these:  | 
+| `event_types` | The event type the webhook is set to trigger on. | One or more of these:  | 
+| `client_url` | The endpoint URL for an application where dbt can send event(s) to. |  | 
+| `active` | A Boolean value indicating whether the webhook is active or not. | One of these:  | 
+| `created_at` | Timestamp of when the webhook was created. |  | 
+| `updated_at` | Timestamp of when the webhook was last updated. |  | 
+| `http_status_code` | The latest HTTP status of the webhook. | Can be any [HTTP response status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) . If the value is`0` , that means the webhook has never been triggered. | 
+| `account_id` | The dbt account ID. |  | 
 
 ### Test a webhook
 
@@ -450,7 +534,11 @@ GET https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscription
 ```
 #### Path parameters
 
-| Loading table... |  |  |  |  | 
+| Name | Description | 
+|---|---|
+| `your access URL` | The login URL for your dbt account. | 
+| `account_id` | The dbt account the webhook is associated with. | 
+| `webhook_id` | The webhook you want to test. | 
 
 #### Response sample
 
@@ -476,7 +564,11 @@ DELETE https://{your access URL}/api/v3/accounts/{account_id}/webhooks/subscript
 ```
 #### Path parameters
 
-| Loading table... |  |  |  |  | 
+| Name | Description | 
+|---|---|
+| `your access URL` | The login URL for your dbt account. | 
+| `account_id` | The dbt account the webhook is associated with. | 
+| `webhook_id` | The webhook you want to delete. | 
 
 #### Response sample
 

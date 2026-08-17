@@ -4,7 +4,7 @@ title: Fusion networking requirements | dbt Developer Hub
 description: Outbound network access requirements for the dbt Fusion engine, including
   adapter drivers, telemetry, and manifest downloads.
 resource: https://docs.getdbt.com/docs/local/fusion-networking-requirements
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Fusion networking requirements [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -13,7 +13,11 @@ Fusion requires outbound HTTPS access to several endpoints depending on your usa
 
 The following table summarizes all endpoints. See each section below for details.
 
-| Loading table... |  |  |  |  | 
+| Resource | URL | Required for | 
+|---|---|---|
+| [Adapter drivers](#adapter-drivers) | `https://public.cdn.getdbt.com` | All users | 
+| [Telemetry](#telemetry) | `https://p.vx.dbt.com` | All users (can be disabled) | 
+| [Manifest downloads](#manifest-downloads) | Cloud provider storage URLs (varies by region) | dbt platform users only | 
 
 ## Adapter drivers
 
@@ -21,7 +25,9 @@ The Fusion binary does *not* bundle database drivers. Instead, Fusion automatica
 
 Adapter driver downloads require outbound HTTPS access to the dbt CDN:
 
-| Loading table... |  |  |  |  | 
+| Resource | URL | Purpose | 
+|---|---|---|
+| **Adapter drivers** | `https://public.cdn.getdbt.com` | Downloads ADBC adapter driver libraries ( `.dylib` ,`.so` ,`.dll` ) on first use or when running`dbt system install-drivers` | 
 
 Fusion handles driver download automatically on first use. The `dbt system install-drivers` command downloads **all** supported drivers (Snowflake, BigQuery, Postgres, Databricks, Redshift, DuckDB, and Salesforce) at once. This is useful if you work across multiple data platforms and want to pre-cache every driver before going offline or switching projects.
 
@@ -52,17 +58,23 @@ For supported adapters, refer to [Fusion requirements](/docs/fusion/supported-fe
 
 Fusion sends anonymous usage statistics to help improve the product. If the telemetry endpoint is unreachable (for example, blocked by a firewall or proxy), Fusion logs errors on each invocation.
 
-| Loading table... |  |  |  |  | 
+| Resource | URL | Purpose | 
+|---|---|---|
+| **Telemetry** | `https://p.vx.dbt.com` | Sends anonymous usage statistics | 
 
 To suppress these errors without allowlisting the URL, disable telemetry using the options described in [Anonymous usage stats](/reference/global-configs/usage-stats).
 
-## Manifest downloads (dbt platform only) enterprise
+## Manifest downloads (dbt platform only) [Enterprise](https://www.getdbt.com/pricing)
 
 For [dbt platform](/docs/platform/about-platform/dbt-platform-features) customers using Fusion locally, Fusion downloads production manifests from dbt platform to enable features like [deferral](/reference/node-selection/defer) and [cross-project references](/docs/mesh/govern/project-dependencies). The [cloud storage provider](/docs/platform/about-platform/access-regions-ip-addresses) hosting your dbt platform cell serves these manifests via **pre-signed URLs**.
 
 The specific hostnames depend on your dbt platform deployment region and the underlying cloud provider. To ensure Fusion can download manifests, allowlist the appropriate storage domain for your region:
 
-| Loading table... |  |  |  |  | 
+| Cloud provider | URL pattern | Example | 
+|---|---|---|
+| **AWS (S3)** | `https://s3.<region>.amazonaws.com` | `https://s3.ap-northeast-1.amazonaws.com` (JP1) | 
+| **Azure (Blob Storage)** | `https://<account>.blob.core.windows.net` | `https://prodeu2.blob.core.windows.net` (EU2) | 
+| **GCP (Cloud Storage)** | `https://storage.googleapis.com` | `storage.googleapis.com` | 
 
 Because pre-signed URLs contain region and account-specific hostnames that may change over time, we recommend allowlisting the **base storage domain** for your cloud provider rather than individual URLs:
 

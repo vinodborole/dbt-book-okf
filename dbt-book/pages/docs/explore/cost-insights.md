@@ -4,7 +4,7 @@ title: Cost Insights in the dbt platform | dbt Developer Hub
 description: Track warehouse compute costs and understand the impact of optimizations
   across your dbt projects and models.
 resource: https://docs.getdbt.com/docs/explore/cost-insights
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Cost Insights
@@ -74,7 +74,11 @@ Additional notes:
 
 The following example shows how dbt calculates cost reductions. Looking back seven days, assuming a model runs on two distinct days:
 
-| Loading table... |  |  |  |  | 
+| Day | Total cost | Total executions | 
+|---|---|---|
+| Day 1 | $5 | 5 | 
+| Day 2 | $10 | 10 | 
+| **Total** | **$15** | **15** | 
 
 The average cost per execution: $15 ÷ 15 runs = $1 per run
 

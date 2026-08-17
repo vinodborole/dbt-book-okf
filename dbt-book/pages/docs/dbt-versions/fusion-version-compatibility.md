@@ -4,7 +4,7 @@ title: Version compatibility | dbt Developer Hub
 description: Understand how the dbt Fusion engine, language server, and VS Code extension
   versions map together, and how to verify compatible binaries.
 resource: https://docs.getdbt.com/docs/dbt-versions/fusion-version-compatibility
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # Version compatibility [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -17,13 +17,19 @@ Fusion ships as a single binary that provides both the command-line interface (C
 
 The dbt VS Code extension keeps its own release version because it follows the VS Code Marketplace release lifecycle. To make compatibility explicit, each extension release declares the range of dbt Fusion engine versions it supports. When the extension starts the LSP, it checks the installed Fusion version against that range and surfaces an [actionable error](#troubleshooting-version-issues) if they don't match.
 
-| Loading table... |  |  |  |  | 
+| Component | Example versioning | 
+|---|---|
+| dbt Fusion engine binary (CLI + LSP) | `2.0.0-preview.N` | 
+| dbt VS Code extension | The extension version (for example, `0.36.0` ), with compatible Fusion version range | 
 
 ## Compatibility matrix
 
 The following table maps each dbt VS Code extension version to the dbt Fusion engine versions it supports. If you let the extension download and manage Fusion for you, it always installs a compatible version automatically — you only need this table if you install or pin binaries manually.
 
-| Loading table... |  |  |  |  | 
+| dbt VS Code extension | Min Fusion version | Max Fusion version | Checksums | Notes | 
+|---|---|---|---|---|
+| 0.36.x | 2.0.0-preview.90 | — | `checksums-0.36.txt` | Current | 
+| 0.35.x | 2.0.0-preview.80 | 2.0.0-preview.89 | `checksums-0.35.txt` | - | 
 
 A dash (-) in the **Max** column means there is no upper bound yet. Any Fusion release at or above the minimum is supported.
 

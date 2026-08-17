@@ -4,7 +4,7 @@ title: dbt environments | dbt Developer Hub
 description: Learn about dbt's development environment to execute your project in
   the IDE
 resource: https://docs.getdbt.com/docs/dbt-platform-environments
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-17T06:30:52.316868+00:00'
 ---
 
 # dbt environments
@@ -36,7 +36,10 @@ In dbt, there are two types of environments:
 
 Each dbt project can only have a single development environment, but can have any number of General deployment environments, one Production deployment environment and one Staging deployment environment.
 
-| Loading table... |  |  |  |  | 
+|  | Development | General | Production | Staging | 
+|---|---|---|---|---|
+| **Determines settings for** | Studio IDE or dbt CLI | dbt Job runs | dbt Job runs | dbt Job runs | 
+| **How many can I have in my project?** | 1 | Any number | 1 | 1 | 
 
 For users familiar with development on dbt Core, each environment is roughly analogous to an entry in your `profiles.yml` file, with some additional information about your repository to ensure the proper version of code is executed. More info on dbt core environments [here](/docs/local/dbt-core-environments).
 
@@ -44,7 +47,14 @@ For users familiar with development on dbt Core, each environment is roughly ana
 
 Both development and deployment environments have a section called **General Settings**, which has some basic settings that all environments will define:
 
-| Loading table... |  |  |  |  | 
+| Setting | Example Value | Definition | Accepted Values | 
+|---|---|---|---|
+| Environment name | Production | The environment name | Any string! | 
+| Environment type | Deployment | The type of environment | Deployment, Development | 
+| Set deployment type | PROD | Designates the deployment environment type. | Production, Staging, General | 
+| dbt version | Latest | dbt automatically upgrades the dbt version running in this environment, based on the [release track](/docs/dbt-versions/dbt-release-tracks) you select. | Latest, Compatible, Extended | 
+| Only run on a custom branch | ☑️ | Determines whether to use a branch other than the repository’s default | See below | 
+| Custom branch | dev | Custom Branch name | See below | 
 
 dbt allows users to select a [release track](/docs/dbt-versions/dbt-release-tracks) to receive ongoing dbt version upgrades at the cadence that makes sense for their team.
 
