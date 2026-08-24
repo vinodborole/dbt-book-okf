@@ -4,7 +4,7 @@ title: About static analysis | dbt Developer Hub
 description: New concepts and configurations you will encounter when you install the
   dbt Fusion engine.
 resource: https://docs.getdbt.com/docs/build/about-static-analysis
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-08-24T06:33:53.608046+00:00'
 ---
 
 # About static analysis
@@ -136,7 +136,7 @@ Setting `static_analysis` to `baseline` mode lets you start using Fusion immedia
 
 ## Recapping the differences between engines
 
-dbt Core v1.x and [dbt Core 2.0](/docs/dbt-versions/core-upgrade/upgrading-to-v2) (currently in alpha):
+dbt Core v1.x and [dbt Core 2.0](/docs/dbt-versions/core-upgrade/upgrading-to-v2) (currently in beta):
 
 - Renders and runs models one at a time.
 - Never runs static analysis.
@@ -162,6 +162,8 @@ The [`static_analysis`](/reference/resource-configs/static-analysis) config opti
 - `baseline` (default): Statically analyze SQL. This is the recommended starting point for users transitioning from dbt Core, providing a smooth migration experience while still catching most SQL errors.
 - `strict` (previously`on` ): Statically analyze all SQL before execution begins. Use this for maximum validation guarantees — nothing runs until the entire project is proven valid.
 - `off` : Skip SQL analysis on this model and its descendants.
+
+Any run that uses `strict` mode requires authentication using [`dbt login`](/reference/commands/login?version=2.0), whether `strict` is set with the `--static-analysis strict` CLI flag or in `dbt_project.yml`. Unauthenticated runs fall back to `baseline`.
 
 The `on` and `unsafe` values are deprecated and will be removed in May 2026. Use `strict` instead.
 

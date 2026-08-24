@@ -3,7 +3,7 @@ type: Web Page
 title: Run visibility | dbt Developer Hub
 description: Monitor your jobs to make performance improvements.
 resource: https://docs.getdbt.com/docs/deploy/run-visibility
-timestamp: '2026-08-10T07:06:50.708313+00:00'
+timestamp: '2026-08-24T06:33:53.608046+00:00'
 ---
 
 # Run visibility
@@ -38,6 +38,18 @@ For in-progress steps, dbt platform only displays the tail of the log output —
 
 - When logs are truncated, a notice appears at the top of the log. Because only the tail is displayed, a resource that is still running may not appear in the logs until it completes and its output reaches the tail.
 - When a step is complete, the full log is available.
+
+When a job on the dbt Fusion engine finishes, selecting a step displays a structured logs view showing the status of each resource. Nodes are classified into the following categories, and you can expand each node to view its log details:
+
+- **Success**
+- **Reused**
+- **Failed**
+- **Warning**
+- **Running**
+- **Skipped**
+- **No-op**
+
+For more information about each status, refer to [Fusion telemetry and observability](/reference/telemetry-observability#node-outcome).
 
 #### Downloading logs
 

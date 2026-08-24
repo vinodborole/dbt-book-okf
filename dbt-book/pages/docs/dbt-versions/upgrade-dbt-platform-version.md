@@ -4,7 +4,7 @@ title: Upgrade versions in dbt platform | dbt Developer Hub
 description: In , both jobs and environments are configured to use a specific version
   of . The version can be upgraded at any time.
 resource: https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-08-24T06:33:53.608046+00:00'
 ---
 
 # Upgrade versions in dbt platform
@@ -66,11 +66,18 @@ When you're ready to upgrade your project(s) to dbt Fusion engine, there are som
 
 #### Prerequisites
 
-To take advantage of the upgrade assistant, you'll need to meet the following prerequisites:
+To take advantage of the upgrade assistant and other upgrade tools, you'll need to meet the following prerequisites:
 
 - Your dbt project must be updated to use the **Latest** release track.
 - You must have a `developer` license.
-- You must have the Fusion beta enabled for your account. For more information, please contact your account manager.
+- You must have the proper [permissions set](/docs/platform/manage-access/enterprise-permissions) to execute individual upgrade tasks. Migrating to Fusion is a multi-step process and some of these steps may be repeated across projects by different users:
+
+| Upgrade task | Required permission(s) | Supported permission sets | 
+|---|---|---|
+| Enable Fusion access (triggers migration flows) | Fusion readiness: `write`Projects: `write` | Admin, Account Admin and anyone assigned the Fusion admin set, provided their base role also has `write` access to projects | 
+| View Fusion readiness and job eligibility | Fusion readiness: `read` | Developer, Admin, Member, Account Admin, Fusion admin | 
+| **Run once on Fusion** job action | Runs: `write` | Job Admin, Job Runner, Admin, Member, Project Creator, Account Admin | 
+| Enable Fusion-latest for an environment | Environments: `write` | Job Admin, Admin, Member, Project Creator, Account Admin | 
 
 #### Assign access to upgrade
 
@@ -132,7 +139,7 @@ Keep in mind the following considerations during the upgrade process:
 
 [dbt State](/docs/deploy/dbt-state-about) works with all engines and environments: dbt Core, the dbt platform, and dbt Fusion engine.
 
-If you're using state-aware orchestration prior to June 1, 2026, you can continue using it. Existing state-aware orchestration customers automatically receive a 90-day trial of dbt State. To get started, refer to [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration).
+If you were using state-aware orchestration prior to June 1, 2026, you can continue using it. Once you start your free dbt State trial, it will be extended beyond the standard 30-day period. If the extension isn't applied to your account, contact your account team. To get started, refer to [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration).
 
 ## Jobs
 
@@ -159,17 +166,17 @@ We'll continue to update the following release table so that users know when we 
 
 | dbt Core | Initial release | Support level and end date | 
 |---|---|---|
-| [**v2.0**](/docs/dbt-versions/core-upgrade/upgrading-to-v2) | Currently in [alpha](/docs/dbt-versions/product-lifecycles) | TBD | 
+| [**v2.0**](/docs/dbt-versions/core-upgrade/upgrading-to-v2) | Currently in [beta](/docs/dbt-versions/product-lifecycles) | TBD | 
 | [**v1.12**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.12) | Jul 16, 2026 | **Active support — July 15, 2027** | 
 | [**v1.11**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.11) | Dec 19, 2025 | **Critical support — Dec 18, 2026** | 
 | [**v1.10**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.10) | Jun 16, 2025 | Deprecated ⛔️ | 
 | [**v1.9**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.9) | Dec 9, 2024 | Deprecated ⛔️ | 
 | [**v1.8**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.8) | May 9, 2024 | Deprecated ⛔️ | 
-| [**v1.7**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.7) | Nov 2, 2023 | End of Life ⚠️ | 
-| [**v1.6**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.6>) | Jul 31, 2023 | End of Life ⚠️ | 
-| [**v1.5**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.5>) | Apr 27, 2023 | End of Life ⚠️ | 
-| [**v1.4**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.4>) | Jan 25, 2023 | End of Life ⚠️ | 
-| [**v1.3**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.3>) | Oct 12, 2022 | End of Life ⚠️ | 
+| [**v1.7**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.7) | Nov 2, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
+| [**v1.6**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.6>) | Jul 31, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
+| [**v1.5**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.5>) | Apr 27, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
+| [**v1.4**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.4>) | Jan 25, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
+| [**v1.3**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.3>) | Oct 12, 2022 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
 | [**v1.2**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.2>) | Jul 26, 2022 | Deprecated ⛔️ | 
 | [**v1.1**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.1>) | Apr 28, 2022 | Deprecated ⛔️ | 
 | [**v1.0**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.0>) | Dec 3, 2021 | Deprecated ⛔️ | 
@@ -179,7 +186,7 @@ All functionality in dbt Core since the v1.7 release is available in [dbt releas
 
 <sup>1</sup> Release tracks are required for the Developer and Starter plans on dbt. Accounts using older dbt versions will be migrated to the **Latest** release track.
 
-For customers of dbt: dbt Labs strongly recommends migrating environments on older and unsupported versions to [release tracks](/docs/dbt-versions/dbt-release-tracks) or a supported version.
+For customers of dbt: dbt Labs strongly recommends migrating environments on older and unsupported versions to [release tracks](/docs/dbt-versions/dbt-release-tracks) or a supported version. On January 31, 2027, dbt Labs will deprecate dbt Core versions v1.3 through v1.7, removing them from availability in dbt platform.
 
 Starting with v1.0, dbt will ensure that you're always using the latest compatible patch release of `dbt-core` and plugins, including all the latest fixes. You may also choose to try prereleases of those patch releases before they are generally available.
 

@@ -2,7 +2,6 @@
 
 - [About dbt State | dbt Developer Hub](/pages/docs/deploy/dbt-state-about.md)
 - [Enabling dbt State on individual jobs | dbt Developer Hub](/pages/docs/deploy/dbt-state-enable-jobs.md)
-- [Enabling dbt State in Studio | dbt Developer Hub](/pages/docs/deploy/dbt-state-enable-studio.md)
 - [Monitoring dbt State activity in dbt platform | dbt Developer Hub](/pages/docs/deploy/dbt-state-interface.md)
 - [dbt State trial and billing | dbt Developer Hub](/pages/docs/deploy/dbt-state-trial.md)
 - [Deployment environments | dbt Developer Hub](/pages/docs/deploy/deploy-environments.md)

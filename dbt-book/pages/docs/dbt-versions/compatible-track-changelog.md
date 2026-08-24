@@ -4,7 +4,7 @@ title: dbt platform compatible track - changelog | dbt Developer Hub
 description: The Compatible release track updates once per month, and it includes
   up-to-date open source versions as of the monthly release.
 resource: https://docs.getdbt.com/docs/dbt-versions/compatible-track-changelog
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-24T06:33:53.608046+00:00'
 ---
 
 # dbt platform compatible track - changelog
@@ -14,6 +14,36 @@ Select the **Compatible** and **Extended** release tracks if you need a less-fre
 Each monthly **Compatible** release includes functionality matching up-to-date open source versions of dbt Core and adapters at the time of release.
 
 For more information, see [release tracks](/docs/dbt-versions/dbt-release-tracks).
+
+## August 2026
+
+Release date: August 18, 2026
+
+This compatible release includes functionality from the following versions of dbt Core OSS:
+
+```
+dbt-core==1.12.0
+# shared interfaces
+dbt-adapters==1.24.5
+dbt-common==1.38.0
+dbt-extractor==0.6.0
+dbt-semantic-interfaces==0.9.0
+dbt-sl-sdk[sync]==0.13.4
+dbt-state==2.42.0
+# adapters
+dbt-athena==1.11.0
+dbt-bigquery==1.12.0
+dbt-databricks==1.12.4
+dbt-fabric==1.9.4
+dbt-postgres==1.11.0
+dbt-redshift==1.11.0
+dbt-snowflake==1.12.0
+dbt-spark==1.10.3
+dbt-synapse==1.8.5
+dbt-teradata==1.11.0
+dbt-trino==1.10.3
+```
+Changelogs:
 
 ## July 2026
 

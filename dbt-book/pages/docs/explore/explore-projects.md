@@ -4,7 +4,7 @@ title: Discover data with Catalog | dbt Developer Hub
 description: Learn about Catalog and how to interact with it to understand, improve,
   and leverage your dbt projects.
 resource: https://docs.getdbt.com/docs/explore/explore-projects
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-08-24T06:33:53.608046+00:00'
 ---
 
 # Discover data with Catalog
@@ -23,8 +23,6 @@ Use Catalog to navigate and manage your projects within dbt to help you and othe
 ## Generate metadata
 
 Catalog uses the metadata provided by the [Discovery API](/docs/dbt-apis/discovery-api) to display the details about [the state of your dbt project](/docs/dbt-apis/project-state). The metadata that's available depends on the [deployment environment](/docs/deploy/deploy-environments) you've designated as *production* or *staging* in your dbt project.
-
-Catalog also allows you to ingest metadata from your data warehouse, giving you visibility into external resources in Catalog. For information on supported warehouses, refer to [External metadata ingestion](/docs/explore/external-metadata-ingestion#prerequisites).
 
 ## dbt metadata
 
@@ -63,12 +61,6 @@ dbt removes a model's metadata from Catalog in these two cases:
 
 If your organization works in both dbt Core and Cloud, you can unify these workflows by automatically uploading dbt Core artifacts into dbt Cloud and viewing them in Catalog for a more connected dbt experience. To learn more, visit [hybrid projects](/docs/deploy/hybrid-projects).
 
-### External metadata ingestion [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
-
-Connect directly to your data warehouse with [external metadata ingestion](/docs/explore/external-metadata-ingestion), giving you visibility into tables, views, and other resources that aren't defined in dbt with Catalog.
-
-We create dbt metadata and pull external metadata. Catalog uses the metadata provided by the [Discovery API](/docs/dbt-apis/discovery-api) to display details about the state of your project. The available metadata depends on which [deployment environment](/docs/deploy/deploy-environments) you’ve designated as production or staging in your dbt project.
-
 ## Catalog overview
 
 Catalog introduces the ability to widen your search by including dbt resources (models, seeds, snapshots, sources, exposures, and more) across your entire account. This broadens the results returned and gives you greater insight into all the assets across your dbt projects. Learn more in [Global navigation](/docs/explore/global-navigation) or in our [video overview](https://www.loom.com/share/ae93b3d241cd439fbe5f98f5e6872113?).
@@ -91,7 +83,6 @@ When using global navigation and searching across your projects, the following p
 
 - Your project access permissions determine which dbt projects appear in the left-hand menu of the global navigation.
 - In Catalog searches, we use soft access controls, you'll see all matching resources in search results, with clear indicators for items you don't have access to.
-- For external metadata, the global platform credential controls which resources metadata users can discover. See [External metadata ingestion](/docs/explore/external-metadata-ingestion) for more details.
 
 ### Availability by plan
 
@@ -109,7 +100,6 @@ Catalog is available on all Starter, Enterprise, and Enterprise+ plans. However,
 | [Model query history](/docs/explore/model-query-history) | ❌ | ✅ | ✅ | 
 | [Downstream exposures](/docs/explore/view-downstream-exposures) | ❌ | ✅ | ✅ | 
 | [Data health tile](/docs/explore/data-tile) | ❌ | ✅ | ✅ | 
-| [External metadata ingestion](/docs/explore/external-metadata-ingestion) | ❌ | ✅ | ✅ | 
 
 If you enjoy video courses, check out our [dbt Catalog on-demand course](https://learn.getdbt.com/courses/dbt-catalog) and learn how to best explore your dbt project(s)!
 

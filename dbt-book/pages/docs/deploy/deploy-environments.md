@@ -4,7 +4,7 @@ title: Deployment environments | dbt Developer Hub
 description: Learn about dbt's deployment environment to seamlessly schedule jobs
   or enable CI.
 resource: https://docs.getdbt.com/docs/deploy/deploy-environments
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-24T06:33:53.608046+00:00'
 ---
 
 # Deployment environments
@@ -13,6 +13,7 @@ Deployment environments in dbt are crucial for deploying dbt jobs in production 
 
 - The version of dbt Core that will be used to run your project
 - The warehouse connection information (including the target database/schema settings)
+- The [connection profile](/docs/platform/about-profiles) (the credentials dbt uses to connect)
 - The version of your code to execute
 
 A dbt project can have multiple deployment environments, providing you the flexibility and customization to tailor the execution of dbt jobs. You can use deployment environments to [create and schedule jobs](/docs/deploy/deploy-jobs#create-and-schedule-jobs), [enable continuous integration](/docs/deploy/continuous-integration), or more based on your specific needs or requirements.
@@ -76,7 +77,7 @@ There is exactly one source (`sensitive_source`), and all downstream dbt models 
 
 **Cross-project references in dbt Mesh:** Let's say you have `Project B` downstream of `Project A` with cross-project refs configured in the models. When developers work in the IDE for `Project B`, cross-project refs will resolve to the staging environment of `Project A`, rather than production. You'll get the same results with those refs when jobs are run in the staging environment. Only the production environment will reference the production data, keeping the data and access isolated without needing separate projects.
 
-**Faster development enabled by deferral:** If `Project B` also has a staging deployment, then references to unbuilt upstream models within `Project B` will resolve to that environment using [deferral](/docs/platform/about-defer), rather than resolving to the models in production. This saves developers time and warehouse spend, while preserving clear separation of environments.
+**Faster development enabled by deferral:** If `Project B` also has a staging deployment, then references to unbuilt upstream models(Applies to dbt v1.11 and later)  and [user-defined functions (UDFs)](/docs/build/udfs) within `Project B` will resolve to that environment using [deferral](/docs/platform/about-defer), rather than resolving to the models(Applies to dbt v1.11 and later)  and functions in production. This saves developers time and warehouse spend, while preserving clear separation of environments.
 
 Finally, the staging environment has its own view in [Catalog](/docs/explore/explore-projects), giving you a full view of your prod and pre-prod data.
 
@@ -88,7 +89,17 @@ We recommend that the data warehouse credentials be for a dedicated user or serv
 
 ## Deployment connection
 
-Warehouse connections are created and managed at the account-level for dbt accounts and assigned to an environment. To change warehouse type, we recommend creating a new environment.
+A deployment environment needs two settings to run jobs:
+
+| Setting | Scope | Controls |
+
+| --- | --- | --- |
+| **Deployment connection** | Environment-level | Where dbt builds objects in your warehouse (database, schema, and warehouse) |
+| **Connection profile** | Project-level (assigned to the environment) | How dbt authenticates, and the credentials it uses to connect |
+
+You need to complete both settings as a deployment connection on its own isn't enough for jobs to run. You also need a [connection profile](#connection-profiles) assigned to the environment.
+
+Deployment connections are created and managed at the account-level for dbt accounts and assigned to an environment. To change warehouse type, we recommend creating a new environment.
 
 Each project can have multiple connections (Snowflake account, Redshift host, Bigquery project, Databricks host, and so on.) of the same warehouse type. Some details of that connection (databases/schemas/and so on.) can be overridden within this section of the dbt environment settings.
 
@@ -121,11 +132,13 @@ This section will not appear if you are using Spark, as all values are inferred 
 
 - **Catalog** (optional):[Unity Catalog namespace](/docs/local/connect-data-platform/databricks-setup)
 
-### Connection profiles
+## Connection profiles
+
+The deployment connection sets *where* dbt builds. The connection profile sets *how* dbt authenticates.
 
 Deployment credentials are managed through connection profiles, which are created at the project level and assigned to deployment environments. Profiles define the credentials and attributes dbt uses to connect to your warehouse.
 
-To configure credentials for this environment, refer to [About dbt platform profiles](/docs/platform/about-profiles).
+To configure credentials for this environment, refer to [About dbt platform profiles](/docs/platform/about-profiles). Jobs need a profile assigned to the environment, not only a deployment connection.
 
 ## Delete an environment
 

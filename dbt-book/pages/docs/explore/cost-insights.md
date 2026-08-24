@@ -4,7 +4,7 @@ title: Cost Insights in the dbt platform | dbt Developer Hub
 description: Track warehouse compute costs and understand the impact of optimizations
   across your dbt projects and models.
 resource: https://docs.getdbt.com/docs/explore/cost-insights
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-08-24T06:33:53.608046+00:00'
 ---
 
 # Cost Insights
@@ -13,7 +13,7 @@ Cost Insights shows estimated costs and compute time for your dbt projects and m
 
 [dbt State](/docs/deploy/dbt-state-about) works with all engines and environments: dbt Core, dbt platform, and Fusion
 
-If you're using state-aware orchestration prior to June 1, 2026, you can continue using it. Your dbt State trial will be extended until the billing period begins on September 1, 2026. If your trial wasn't extended, contact your account team. To get started, refer to [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration).
+If you were using state-aware orchestration prior to June 1, 2026, you can continue using it. Once you start your free dbt State trial, it will be extended beyond the standard 30-day period. If the extension isn't applied to your account, contact your account team. To get started, refer to [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration).
 
 [dbt State](/docs/deploy/dbt-state-about) and [state-aware orchestration](/docs/deploy/state-aware-about) make your dbt workflows more efficient by reusing models and tests instead of running full rebuilds. When either is enabled, Cost Insights helps you demonstrate the resulting cost reductions and efficiency gains. These cost and cost reduction estimates are based on a retroactive analysis of runs after you enable Fusion and dbt State or state-aware orchestration. They reflect actual historical usage, *not* forecasts of future costs or cost reductions.
 

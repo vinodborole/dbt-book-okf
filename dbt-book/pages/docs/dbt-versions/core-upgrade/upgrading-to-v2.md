@@ -3,10 +3,10 @@ type: Web Page
 title: Upgrading to v2 | dbt Developer Hub
 description: New features and changes in v2
 resource: https://docs.getdbt.com/docs/dbt-versions/core-upgrade/upgrading-to-v2
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-08-24T06:33:53.608046+00:00'
 ---
 
-# Upgrading to v2
+# Upgrading to v2 [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
 v2 is the current era of dbt, delivered through Fusion. When you install dbt, you get Fusion by default. This guide walks you through upgrading a v1 project to v2.
 
@@ -46,7 +46,7 @@ Keep in mind the following considerations during the upgrade process:
 
 [dbt State](/docs/deploy/dbt-state-about) works with all engines and environments: dbt Core, the dbt platform, and dbt Fusion engine.
 
-If you're using state-aware orchestration prior to June 1, 2026, you can continue using it. Existing state-aware orchestration customers automatically receive a 90-day trial of dbt State. To get started, refer to [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration).
+If you were using state-aware orchestration prior to June 1, 2026, you can continue using it. Once you start your free dbt State trial, it will be extended beyond the standard 30-day period. If the extension isn't applied to your account, contact your account team. To get started, refer to [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration).
 
 ### Supported adapters
 
@@ -74,6 +74,14 @@ In dbt v2, [`dbt login`](/reference/commands/login?version=2.0) enables browser-
 Run [`dbt login status`](/reference/commands/login?version=2.0#dbt-login-status) to view your current authentication status.
 
 `dbt login` unlocks a broader set of features, such as advanced features in the [dbt VS Code extension](/docs/about-dbt-extension). For details, refer to [`dbt login`](/reference/commands/login?version=2.0).
+
+### dbt Docs v2
+
+v2 introduces [dbt Docs v2](/docs/build/view-documentation#dbt-docs-v2), a faster, statically hostable documentation experience that replaces the v1 static site. `dbt docs generate` compiles your project, produces the v2 Parquet artifacts, and exports a static site in a single command. `dbt docs serve` previews that site locally, and because the browser queries those artifacts directly with DuckDB-WASM (WebAssembly), you can also host the generated files on any static file host. You only need `--write-index` if you want to produce the artifacts from a separate `dbt compile` or `dbt build` command.
+
+To hydrate catalog metadata (`catalog.json`) for Catalog without building the site, use the [`--write-catalog` flag](/reference/commands/cmd-docs#--write-catalog-flag) instead.
+
+For full usage, refer to [About dbt docs commands](/reference/commands/cmd-docs).
 
 ### Changed functionality
 

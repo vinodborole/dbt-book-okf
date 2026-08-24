@@ -4,7 +4,7 @@ title: About documentation | dbt Developer Hub
 description: Learn how good documentation for your dbt models helps stakeholders discover
   and understand your datasets.
 resource: https://docs.getdbt.com/docs/build/documentation
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-24T06:33:53.608046+00:00'
 ---
 
 # About documentation
@@ -68,10 +68,17 @@ models:
 
 ## Generating documentation
 
+(Applies to dbt v2.0 and later) Using the dbt Fusion engine, dbt Docs v2 replaces the v1 static site with a modern, performant catalog. `dbt docs generate` compiles your project, produces the v2 Parquet artifacts, and writes a static site that the browser queries directly with DuckDB-WASM (WebAssembly), so you don't need a server to view it. To generate and serve documentation:
+
+1. Run `dbt docs generate` to compile your project, write the index, and export the documentation site in a single command.
+2. Run `dbt docs serve` to preview the site locally.
+
+Refer to [dbt docs commands](/reference/commands/cmd-docs) for full usage details.
+
 dbt provides three complementary ways to [view documentation](/docs/build/view-documentation) after descriptions are generated:
 
 - [**dbt Docs (Legacy)**](/docs/build/view-documentation#dbt-docs) : A static documentation site with model lineage, metadata, and documentation that can be hosted on your web server (like S3 or Netlify). Available for dbt Core v1.x or dbt Developer plans.
-- [**dbt Docs v2**](/docs/build/view-documentation#dbt-docs-v2) alpha: A modern, performant open-source catalog with a redesigned UI, Semantic Layer metadata, column-level lineage, and a REST API. Available with the dbt Fusion engine and dbt Core 2.0.
+- [**dbt Docs v2**](/docs/build/view-documentation#dbt-docs-v2)[Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles) : A modern, performant open-source catalog with a redesigned UI, Semantic Layer metadata, and column-level lineage, served as a static site you can host anywhere. Available with the dbt Fusion engine and dbt Core 2.0.
 - [**Catalog**](/docs/explore/explore-projects) : Builds upon dbt Docs to provide a dynamic, real-time interface with enhanced metadata, customizable views, deeper project insights, and collaboration tools. Available on dbt[Starter, Enterprise, or Enterprise+ plans](https://www.getdbt.com/pricing) .
 
 Refer to [View documentation](/docs/build/view-documentation) to get the most out of your dbt project's documentation.
@@ -102,6 +109,10 @@ The events in this table are recorded by
 In this example, a docs block named `table_events` is defined with some descriptive markdown contents. There is nothing significant about the name `table_events` — docs blocks can be named however you like, as long as the name only contains alphanumeric and underscore characters and doesn't start with a numeric character.
 
 ### Placement
+
+(Applies to dbt v1.12 and later) Place docs blocks in `.md` files. You can also use Jinja-style extensions (`.md.j2`, `.md.jinja`, `.md.jinja2`), however these require setting [`allow_jinja_file_extensions: true`](/reference/global-configs/behavior-flags/allow_jinja_file_extensions) in your `dbt_project.yml`. This enables Jinja-aware syntax highlighting in IDEs that associate these suffixes with Jinja templating.
+
+By default, dbt searches in all resource paths for docs blocks (for example, the combined list of [model-paths](/reference/project-configs/model-paths), [seed-paths](/reference/project-configs/seed-paths), [analysis-paths](/reference/project-configs/analysis-paths), [test-paths](/reference/project-configs/test-paths), [macro-paths](/reference/project-configs/macro-paths), and [snapshot-paths](/reference/project-configs/snapshot-paths)). You can adjust this behavior using the [docs-paths](/reference/project-configs/docs-paths) config.
 
 ### Usage
 

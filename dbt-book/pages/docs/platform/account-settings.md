@@ -3,7 +3,7 @@ type: Web Page
 title: Account settings in dbt | dbt Developer Hub
 description: Learn how to enable account settings for your dbt users.
 resource: https://docs.getdbt.com/docs/platform/account-settings
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-24T06:33:53.608046+00:00'
 ---
 
 # Account settings in dbt
@@ -57,14 +57,6 @@ Admins can enable access to both dbt Wizard (dbt Labs’ AI agent layer, availab
 To use Advanced CI features, your dbt account must have access to them. Ask your dbt administrator to enable Advanced CI features on your account, which they can do by choosing the **Enable account access to Advanced CI** option from the account settings.
 
 Once enabled, the **dbt compare** option becomes available in the CI job settings for you to select.
-
-### Enabling external metadata ingestion in dbt Catalog [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)
-
-[Catalog](/docs/explore/explore-projects) allows you to view your project's resources (for example, models, tests, and metrics), their lineage, and model consumption to gain a better understanding of your project's latest production state.
-
-You can bring [external metadata](/docs/explore/external-metadata-ingestion) into Catalog by connecting directly to your warehouse. This enables you to view tables and other assets that aren't defined in dbt. Currently, external metadata ingestion is supported for Snowflake only.
-
-To use external metadata ingestion, you must be an [account admin](/docs/platform/manage-access/enterprise-permissions#account-admin) with permission to edit connections. Enable Catalog in your account by selecting the **Ingest external metadata in dbt Catalog (formerly dbt Explorer)** option from your account settings. For more information, see [Enable external metadata ingestion](/docs/explore/external-metadata-ingestion#enable-external-metadata-ingestion).
 
 ### Enable global account discovery
 
