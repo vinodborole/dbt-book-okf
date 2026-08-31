@@ -3,14 +3,14 @@ type: Web Page
 title: Python models | dbt Developer Hub
 description: Configure Python models to enhance your dbt project.
 resource: https://docs.getdbt.com/docs/build/python-models
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # Python models
 
 Note that only specific data platforms support `dbt-py` models. Check the [platform configuration pages](/reference/resource-configs) to confirm if Python models are supported.
 
-Python models for Snowflake, BigQuery, and Databricks are supported in [Fusion](/docs/fusion/about-fusion). Please refer to the [supported features](/docs/fusion/supported-features) page to learn more about Fusion.
+Python models for Snowflake, BigQuery, and Databricks are supported in [Fusion](/docs/introduction). Please refer to the [supported features](/docs/dbt/supported-features) page to learn more about Fusion.
 
 We encourage you to:
 

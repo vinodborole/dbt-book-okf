@@ -4,7 +4,7 @@ title: About static analysis | dbt Developer Hub
 description: New concepts and configurations you will encounter when you install the
   dbt Fusion engine.
 resource: https://docs.getdbt.com/docs/build/about-static-analysis
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # About static analysis
@@ -136,7 +136,7 @@ Setting `static_analysis` to `baseline` mode lets you start using Fusion immedia
 
 ## Recapping the differences between engines
 
-dbt Core v1.x and [dbt Core 2.0](/docs/dbt-versions/core-upgrade/upgrading-to-v2) (currently in beta):
+dbt Core v1.x and [dbt Core 2.0](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) (currently in beta):
 
 - Renders and runs models one at a time.
 - Never runs static analysis.
@@ -268,7 +268,7 @@ With baseline mode enabled by default, static analysis is less likely to block y
 
 This is a very rare occurrence. If you encounter this situation, please [open an issue](https://github.com/dbt-labs/dbt-fusion/issues) with an example of the failing SQL so we can update our parsers.
 
-## More information about Fusion
+## More information about dbt v2
 
 ## Was this page helpful?
 

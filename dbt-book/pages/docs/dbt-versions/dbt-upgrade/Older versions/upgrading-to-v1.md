@@ -2,8 +2,8 @@
 type: Web Page
 title: Upgrading to v1.5 | dbt Developer Hub
 description: New features and changes in dbt Core v1.5
-resource: https://docs.getdbt.com/docs/dbt-versions/core-upgrade/Older%20versions/upgrading-to-v1.5
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+resource: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-v1.5
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # Upgrading to v1.5
@@ -156,4 +156,4 @@ This site is protected by reCAPTCHA and the Google [Privacy Policy](https://poli
 
 # Citations
 
-1. Source page: https://docs.getdbt.com/docs/dbt-versions/core-upgrade/Older%20versions/upgrading-to-v1.5
+1. Source page: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/Older%20versions/upgrading-to-v1.5

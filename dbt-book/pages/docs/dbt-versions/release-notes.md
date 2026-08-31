@@ -3,7 +3,7 @@ type: Web Page
 title: dbt release notes | dbt Developer Hub
 description: dbt release notes
 resource: https://docs.getdbt.com/docs/dbt-versions/release-notes
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # dbt release notes
@@ -21,7 +21,18 @@ For dbt Fusion engine updates, refer to the [dbt-fusion changelog](https://githu
 
 ## August 2026
 
-- **Beta** :[dbt Core 2.0](/docs/dbt-versions/core-upgrade/upgrading-to-v2) is now available in beta!
+- **Enhancement:**[dbt State](/docs/deploy/dbt-state-about) now reuses views that only use`select *` on CTEs. Previously, any`select *` anywhere in a view caused a rebuild. Views that use`select *` directly on a`ref()` or`source()` still force a rebuild, because dbt cannot safely determine the output columns at parse time. For more information, refer to[Views with `select *`](/faqs/State/views-rebuilt#views-with-select) .
+- **Enhancement:** dbt State now fetches table metadata in the background at the start of each run, so execution doesn't stall. Any node that is ready to skip or clone proceeds immediately, without waiting for the fetch to complete. Previously, dbt waited for the entire metadata fetch to complete before any node could execute. For more details, refer to[About dbt State](/docs/deploy/dbt-state-about) .
+- **Enhancement:** On Snowflake, when[`metadata_warehouse`](/reference/resource-configs/metadata-warehouse) is configured, dbt State now issues multiple, individual queries (one per schema) in parallel on the dedicated warehouse — faster than the single, consolidated query dbt runs by default. Without a dedicated warehouse, dbt now emits a warning if the metadata fetch takes longer than 15 seconds.
+- **New:** The[`allow_clones`](/reference/resource-configs/allow-clones) profile-level setting lets you control whether dbt State can clone tables into a target environment. Previously, there was no way to disable cloning — dbt State always cloned into any environment when a matching table was found.
+- **New** :[`compare_unrendered_code`](/reference/resource-configs/compare-unrendered-code) is a new dbt State config that checks the Jinja template for unrendered code changes. If dbt detects unrendered code changes, it then compares the rendered SQL. A rebuild only occurs when*both* have changed. This prevents unnecessary rebuilds for nodes that use non-deterministic macros or environment variables.
+- **New:** When dbt State is enabled, you can run`dbt state explain` (dbt Core 2.0) or`dbt-state explain` (dbt Core plugin) in the CLI after a job finishes to see why dbt State made each decision and whether each node was built, reused, or cloned. For a detailed breakdown, run the command with`--verbose -s my_node_name` to see the table analysis, query analysis, and data freshness analysis for a specific node. For more information, refer to[`dbt state explain`](/reference/commands/state-explain) .
+- **Enhancement:** New sessions open on the Wizard tab when available, and the Studio IDE remembers your last-used tab for each project so you can pick up where you left off.
+- **Enhancement:** A new`relationName` field on the`ModelAppliedStateNode` and`ModelAppliedStateNestedNode` GraphQL types exposes the fully-qualified, adapter-rendered relation name (for example,`"database"."schema"."model_name"` ) from the last successful model build.
+- **New:** When dbt State is enabled, you can run`dbt state explain` (dbt Core 2.0) or`dbt-state explain` (dbt Core plugin) in the CLI after a job finishes to see why dbt State made each decision and whether each node was built, reused, or cloned. For a detailed breakdown, run the command with`--verbose -s my_node_name` to see the table analysis, query analysis, and data freshness analysis for a specific node. For more information, refer to[`dbt state explain`](/reference/commands/state-explain) .
+- **Enhancement:** New sessions open on the Wizard tab when available, and the Studio IDE remembers your last-used tab for each project so you can pick up where you left off.
+- **Enhancement:** A new`relationName` field on the`ModelAppliedStateNode` and`ModelAppliedStateNestedNode` GraphQL types exposes the fully-qualified, adapter-rendered relation name (for example,`"database"."schema"."model_name"` ) from the last successful model build.
+- **Beta** :[dbt Core 2.0](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) is now available in beta!
 - **New:** The[Analyst read](/docs/platform/manage-access/enterprise-permissions#analyst-read) permission set is now generally available (GA) for Enterprise plans. Analyst read is a project-level permission set that provides read-only access to analyze dbt models and project resources, and read-only users can connect to analysis features such as the[dbt MCP server](/docs/dbt-ai/about-mcp) .
 - **Enhancement:**[Cost Insights](/docs/explore/cost-insights) now supports cost attribution for[Snowflake Adaptive Warehouses](https://docs.snowflake.com/en/user-guide/warehouses-adaptive) . For setup details, refer to[Assign required permissions](/docs/explore/set-up-cost-insights#assign-required-permissions) .
 - **New:** The[Model timing tab](/docs/deploy/run-visibility#model-timing-tab) in job run details has been redesigned with a richer, scalable view that includes metric tiles, an execution timeline with grouping and highlight controls, a concurrency-over-time chart, and a searchable resource details table.
@@ -126,12 +137,12 @@ To simplify the docs experience, clarify availability, and make it easier to fin
 *tl;dr:* The docs are now organized around v1 and v2 for simplified docs versioning and navigation. We've clarified dbt Core and licensing, reorganized v2 content, and refreshed adapter and Fusion availability guidance. If you notice anything off or have any feedback, we'd love to hear it! Open up a [docs issue here](https://github.com/dbt-labs/docs.getdbt.com/issues).
 
 - **Enhancement** : We've updated the version switcher on the docs site. The version switcher now just shows v1 and v2. v2 is the current generation of dbt, built on Rust for a faster, richer dev experience; v1 is the Python-based generation of dbt. Refer to[dbt versions](/docs/introduction#dbt-versions) for what's different between v1 and v2.
-- **New:** We've added a dedicated page explaining dbt Core and its distributions. dbt Core 2.0 is the Rust-based open-source runtime. dbt Core v1.x is the Python-based runtime. Refer to[About dbt Core](/docs/fusion/about-core) for more info.
+- **New:** We've added a dedicated page explaining dbt Core and its distributions. dbt Core 2.0 is the Rust-based open-source runtime. dbt Core v1.x is the Python-based runtime. Refer to[About dbt Core](/docs/introduction) for more info.
 - **New:** Licensing across dbt Core now has its own page, so you can see what applies to your setup in one place. Refer to[dbt licensing](/docs/dbt-licensing) .
 - **Enhancement:**[Static analysis](/docs/build/about-static-analysis) now lives with the rest of your build docs and available in v2.
-- **Enhancement:** The Fusion upgrade readiness checklist now sits right next to the[v2 upgrade guide](/docs/dbt-versions/core-upgrade/upgrading-to-v2) , and the networking and telemetry references moved in[local install](/docs/local/fusion-networking-requirements) and[Reference](/reference/telemetry-observability) .
-- **Enhancement:** More adapters are closer to general availability — Snowflake, BigQuery, Databricks, and Redshift are now in**Preview** , and Spark and DuckDB are in**Beta** . Refer to[Adapter lifecycles](/docs/fusion/fusion-availability?version=2.0#adapter-lifecycle) for the current status of each adapter.
-- **Enhancement:** Simplified and clarified the[Fusion feature tables](/docs/fusion/fusion-availability?version=2.0#what-you-get-with-fusion) to make it easier to see what's available and how to get it.
+- **Enhancement:** The Fusion upgrade readiness checklist now sits right next to the[v2 upgrade guide](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) , and the networking and telemetry references moved in[local install](/docs/local/dbt-networking-requirements) and[Reference](/reference/telemetry-observability) .
+- **Enhancement:** More adapters are closer to general availability — Snowflake, BigQuery, Databricks, and Redshift are now in**Preview** , and Spark and DuckDB are in**Beta** . Refer to[Adapter lifecycles](/docs/dbt/dbt-availability?version=2.0#adapter-lifecycle) for the current status of each adapter.
+- **Enhancement:** Simplified and clarified the[Fusion feature tables](/docs/dbt/dbt-availability?version=2.0#what-you-get-with-fusion) to make it easier to see what's available and how to get it.
 - **New:** Added availability badges to pages and sections so you can quickly see what applies to your setup at a glance.
 
 ## June 2026
@@ -159,7 +170,7 @@ To simplify the docs experience, clarify availability, and make it easier to fin
 The following features are new or enhanced as part of dbt Labs announcements at [Snowflake Summit 2026](https://www.getdbt.com/events/snowflake-summit-2026) in San Francisco from June 1–4, 2026:
 
 - 
-**Alpha** :[dbt Core 2.0](/docs/dbt-versions/core-upgrade/upgrading-to-v2) is now available in alpha!
+**Alpha** :[dbt Core 2.0](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) is now available in alpha!
   - **New** : dbt Core 2.0 is the open-source Apache 2.0 foundation that the dbt Fusion engine builds on, delivering a faster, Rust-based runtime. It ships as two distributions:`dbt-core` (OSS, Apache 2.0) and`dbt` (Fusion distribution, proprietary).
 - 
 **Beta** :[`dbt lint`](/reference/commands/lint?version=2.0) is now available in beta!
@@ -185,7 +196,7 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 - 
 **New:** The`GET /api/ide/v3/{environment_id}/status` endpoint returns the`dbt_version` and`is_fusion` status for a given environment.
 - 
-**New:** The dbt CLI Python client's`create_invocation()` method now supports a`workspace` parameter, so you can run invocations against persisted workspace files on workers.
+**New:** The dbt platform CLI Python client's`create_invocation()` method now supports a`workspace` parameter, so you can run invocations against persisted workspace files on workers.
 
 ## May 2026
 
@@ -204,9 +215,9 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 - **Behavior change:** When you set up single sign-on (SSO) in the dbt platform, the SSO slug is now system-generated and read-only. Existing SSO configurations remain valid, but you can’t change the slug. If you delete and recreate your SSO configuration, the new configuration uses a new, system-generated slug. Refer to[Single sign-on overview](/docs/platform/manage-access/sso-overview) for more information.
 - **Enhancement:** The[dbt VS Code extension](/docs/install-dbt-extension?version=2.0) now supports account creation. If you sign in with an existing dbt user that doesn't have an associated dbt platform account, the registration flow prompts you to create one instead of requiring a separate workflow.
 - **Enhancement:** Delete individual[dbt Wizard chat conversations](/docs/dbt-ai/wizard-ide#availability-and-considerations) from the conversation list (three dots →**Delete** ). Deleting the open conversation clears the panel.
-- **New:** The Fusion + Snowflake connection experience is now generally available on the dbt platform. See our[Fusion upgrade guides](/guides/prepare-fusion-upgrade?step=1) for information on enabling the upgrade workflows for your environments today!
+- **New:** The Fusion + Snowflake connection experience is now generally available on the dbt platform. See our[Fusion upgrade guides](/guides/prepare-dbt-upgrade?step=1) for information on enabling the upgrade workflows for your environments today!
 - **Enhancement:** In the Discovery API[Tests object schema](/docs/dbt-apis/discovery-schema-environment-applied-tests) , you can now filter`environment.applied.tests` by multiple test result statuses in a single query using the new`lastKnownResults: [TestStatus]` filter field on`TestAppliedFilter` . The single-value`lastKnownResult` filter field is still supported but deprecated. Update your queries to use`lastKnownResults` going forward.
-- **Enhanced** Fusion eligibility job prompts now use a**Debug on Fusion** dropdown instead of a standalone**Run once on Fusion** button. For more information, refer to[Update your jobs](/guides/prepare-fusion-upgrade?step=7) .
+- **Enhanced** Fusion eligibility job prompts now use a**Debug on Fusion** dropdown instead of a standalone**Run once on Fusion** button. For more information, refer to[Update your jobs](/guides/prepare-dbt-upgrade?step=7) .
 - **Enhancement:** The- **Enhancement:** Tool approval and file edit dialogs in the
 
 ## April 2026
@@ -247,7 +258,7 @@ The following features are new or enhanced as part of dbt Labs announcements at 
 ## February 2026
 
 - **New** : Advanced CI (dbt compare in orchestration) is now supported in the dbt Fusion engine. For more information, review[Advanced CI](/docs/deploy/advanced-ci) .
-- **Beta** : The`dbt-salesforce` adapter available in the dbt Fusion engine CLI is now in beta. For more information, refer to[Salesforce Data 360 setup](/docs/fusion/connect-data-platform-fusion/salesforce-data-cloud-setup) .
+- **Beta** : The`dbt-salesforce` adapter available in the dbt Fusion engine CLI is now in beta. For more information, refer to[Salesforce Data 360 setup](/docs/local/connect-data-platform/salesforce-data-cloud-setup) .
 - **Enhancement:** The Analyst permission now has the project-level access to read repositories. Review[Project access for project permissions](/docs/platform/manage-access/enterprise-permissions#project-access-for-project-permissions) for more information.
 - **Enhancement:** After a user accepts an email[invite](/docs/platform/manage-access/invite-users) to access an[SSO-protected](/docs/platform/manage-access/sso-overview) dbt platform account, the UI now prompts them to log in with SSO to complete the process. This replaces the previous "Joined successfully" message, helping avoid confusion when users accept an invite but do not complete the SSO login flow.
 - **New:**[Profiles](/docs/platform/about-profiles) let you define and manage connections, credentials, and attributes for deployment environments at the project level. dbt automatically creates profiles for existing projects and environments based on the current configurations, so you don't need to take any action. This is being rolled out in phases during the coming weeks.
@@ -267,7 +278,7 @@ The Invites endpoints of the dbt platform Admin v2 API now include these additio
 ## January 2026
 
 - 
-**Enhancement:** The`defer-env-id` setting for choosing which deployment environment to defer to is[now available](/docs/platform/about-defer#configure-deferral-environment-id) in the Studio IDE. Previously, this configuration only worked for the dbt CLI
+**Enhancement:** The`defer-env-id` setting for choosing which deployment environment to defer to is[now available](/docs/platform/about-defer#configure-deferral-environment-id) in the Studio IDE. Previously, this configuration only worked for the dbt platform CLI
 - 
 **Beta:** The[Analyst agent](/docs/explore/navigate-dbt-insights#dbt-copilot) in dbt Insights is now in beta.
   - dbt dbt Wizard's AI assistant in Insights now uses a dropdown menu to select between **Agent** and**Generate SQL** , replacing the previous tab interface.

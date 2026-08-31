@@ -3,7 +3,7 @@ type: Web Page
 title: Account settings in dbt | dbt Developer Hub
 description: Learn how to enable account settings for your dbt users.
 resource: https://docs.getdbt.com/docs/platform/account-settings
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # Account settings in dbt
@@ -64,7 +64,7 @@ When **Enable global account discovery** is on, users can discover all accounts 
 
 `login.dbt.com` is currently available for multi-tenant accounts with an account-specific domain (for example, `abc123.us1.dbt.com`). Support for single-tenant accounts is coming soon. In the meantime, single-tenant users can sign in directly using their account **Access URL** (like `MY_COMPANY.us1.dbt.com`).
 
-OAuth clients such as [dbt CLI](/docs/platform/dbt-cli-installation), the [dbt VS Code extension](/docs/about-dbt-extension?version=2.0), and [dbt MCP](/docs/dbt-ai/about-mcp) have not yet been updated to use `login.dbt.com` and continue to authenticate through their account [**Access URL**](/docs/platform/about-platform/access-regions-ip-addresses).
+OAuth clients such as [dbt platform CLI](/docs/platform/dbt-cli-installation), the [dbt VS Code extension](/docs/about-dbt-extension?version=2.0), and [dbt MCP](/docs/dbt-ai/about-mcp) have not yet been updated to use `login.dbt.com` and continue to authenticate through their account [**Access URL**](/docs/platform/about-platform/access-regions-ip-addresses).
 
 Disabling this setting means users must know their [account URL](/docs/platform/about-platform/access-regions-ip-addresses#accessing-your-account) to log in; they will not see a list of accounts at login.
 

@@ -2,11 +2,11 @@
 type: Web Page
 title: Version upgrade guides | dbt Developer Hub
 description: Learn what's new in the latest version of dbt.
-resource: https://docs.getdbt.com/docs/dbt-versions/core-upgrade
-timestamp: '2026-07-27T09:26:00.902932+00:00'
+resource: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
-## 📄️ Fusion readiness checklist
+## 📄️ v2 readiness checklist
 
 Your to-do list for preparing for Fusion
 
@@ -44,4 +44,4 @@ New features and changes in dbt Core v1.7
 
 # Citations
 
-1. Source page: https://docs.getdbt.com/docs/dbt-versions/core-upgrade
+1. Source page: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade

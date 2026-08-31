@@ -1,13 +1,13 @@
 ---
 type: Web Page
-title: Fusion networking requirements | dbt Developer Hub
+title: dbt v2 networking requirements | dbt Developer Hub
 description: Outbound network access requirements for the dbt Fusion engine, including
   adapter drivers, telemetry, and manifest downloads.
-resource: https://docs.getdbt.com/docs/local/fusion-networking-requirements
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+resource: https://docs.getdbt.com/docs/local/dbt-networking-requirements
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
-# Fusion networking requirements [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+# dbt v2 networking requirements [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
 Fusion requires outbound HTTPS access to several endpoints depending on your usage. This page describes each requirement and provides guidance for enterprise environments that restrict outbound traffic.
 
@@ -48,11 +48,11 @@ If your environment cannot access `public.cdn.getdbt.com` for adapter driver dow
 
 When you assemble a bundle for air-gapped or firewall-restricted machines:
 
-1. Use the [version compatibility matrix](/docs/dbt-versions/fusion-version-compatibility#compatibility-matrix) to choose a Fusion version that matches the dbt VS Code extension your users run.
-2. Verify the binary against its published SHA-256 checksum before distributing it. Refer to [Verify binaries for manual and air-gapped installs](/docs/dbt-versions/fusion-version-compatibility#verify-binaries-for-manual-and-air-gapped-installs) .
+1. Use the [version compatibility matrix](/docs/dbt-versions/dbt-version-compatibility#compatibility-matrix) to choose a Fusion version that matches the dbt VS Code extension your users run.
+2. Verify the binary against its published SHA-256 checksum before distributing it. Refer to [Verify binaries for manual and air-gapped installs](/docs/dbt-versions/dbt-version-compatibility#verify-binaries-for-manual-and-air-gapped-installs) .
 3. Point the dbt VS Code extension at the bundled binary with the `dbt.fusionPath` setting. Refer to[dbt extension settings](/docs/configure-dbt-extension#dbt-extension-settings) .
 
-For supported adapters, refer to [Fusion requirements](/docs/fusion/supported-features#requirements).
+For supported adapters, refer to [Fusion requirements](/docs/dbt/supported-features#requirements).
 
 ## Telemetry
 
@@ -88,4 +88,4 @@ This site is protected by reCAPTCHA and the Google [Privacy Policy](https://poli
 
 # Citations
 
-1. Source page: https://docs.getdbt.com/docs/local/fusion-networking-requirements
+1. Source page: https://docs.getdbt.com/docs/local/dbt-networking-requirements

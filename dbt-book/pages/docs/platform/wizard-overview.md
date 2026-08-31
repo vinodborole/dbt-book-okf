@@ -4,7 +4,7 @@ title: Overview of dbt Wizard | dbt Developer Hub
 description: dbt Wizard is an AI agent purpose-built for governed data development
   in dbt — available in the dbt platform and from your terminal.
 resource: https://docs.getdbt.com/docs/platform/wizard-overview
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # About dbt Wizard
@@ -29,7 +29,7 @@ For recommended workflows on real project tasks — understanding a project, val
 
 dbt Wizard is for anyone doing dbt development — from analytics engineers working in a self-hosted setup in the terminal to teams building in the dbt platform. You can use it in the platform with managed or bring-your-own-key (BYOK) credentials, or in the terminal with your own key, with or without a dbt platform account.
 
-dbt Wizard is data warehouse agnostic and works with both the [dbt Fusion engine](/docs/fusion/about-fusion) and [dbt Core](/docs/local/install-dbt) — no specific engine is required.
+dbt Wizard is data warehouse agnostic and works with both the [dbt Fusion engine](/docs/introduction) and [dbt Core](/docs/local/install-dbt) — no specific engine is required.
 
 The following table shows where dbt Wizard is available, the AI keys each surface uses, and how usage is billed:
 
@@ -127,17 +127,13 @@ Now that you know where to start, continue with **[Use self-hosted dbt Wizard](/
 - [Use skills in the dbt platform](/docs/dbt-ai/wizard-platform-skills) — give dbt Wizard reusable instructions for your project
 - [Use MCP servers with dbt Wizard CLI](/docs/dbt-ai/wizard-mcp) — connect the dbt Wizard CLI to more tools and context
 - [Migrate to dbt Wizard](/docs/dbt-ai/wizard-migrate) — switch from Claude Code, Cursor, or another AI agent to dbt Wizard
-- [Data & Privacy in the dbt platform](/docs/dbt-ai/wizard-platform-privacy-data) — understand how dbt Wizard in the dbt platform handles privacy and data
+- [Privacy and data FAQs](/docs/dbt-ai/dbt-ai-faqs#privacy-and-data) — understand how dbt Wizard handles privacy and data
 
 Want to see dbt Wizard in action? Check out the [demo video](https://www.youtube.com/watch?v=-lIzh1xQWMA).
 
 We'd love to hear how dbt Wizard is working for you. Share your feedback by either running the `/feedback` slash command in your interactive terminal session or by going to the [#dbt-wizard](https://getdbt.slack.com/archives/C0B6KLW6T26) channel in the [dbt Community Slack](https://docs.getdbt.com/community/join?version=2.0).
 
 Thanks so much for your help in improving dbt Wizard and dbt data development!
-
-*dbt Wizard is available in Studio IDE as a public preview feature, and as a standalone beta feature across the managed dbt platform. However, certain customers may have disabled experimental features, in which case, they can use Wizard CLI via terminal-access and will continue to have access to dbt Copilot until dbt Wizard is released as generally available to all customers. [Contact dbt Support](mailto:support@getdbt.com) with any questions.*
-
-Please contact dbt Support with any questions
 
 ## Was this page helpful?
 

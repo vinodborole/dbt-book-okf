@@ -3,7 +3,7 @@ type: Web Page
 title: Changelog 2019 and 2020 | dbt Developer Hub
 description: 2019 and 2020 Changelog for the dbt Cloud application
 resource: https://docs.getdbt.com/docs/dbt-versions/release-notes/dbt-cloud-changelog-2019-2020
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # Changelog 2019 and 2020
@@ -186,7 +186,7 @@ This release adds native support for Okta SSO and dbt v0.18.0. It also adds init
 ## dbt Cloud v1.1.7 [September 3, 2020]
 
 This release adds a Release Candidate for [dbt
-v0.18.0](/docs/dbt-versions/core-upgrade) and
+v0.18.0](/docs/dbt-versions/dbt-upgrade) and
 includes bugfixes and improvements to the Cloud IDE
 and job scheduler.
 

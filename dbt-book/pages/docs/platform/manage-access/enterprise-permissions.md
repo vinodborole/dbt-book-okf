@@ -3,7 +3,7 @@ type: Web Page
 title: Enterprise permissions | dbt Developer Hub
 description: Permission sets for Enterprise plans.
 resource: https://docs.getdbt.com/docs/platform/manage-access/enterprise-permissions
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # Enterprise permissions
@@ -27,7 +27,7 @@ This ensures that license restrictions are always enforced, regardless of group 
 Permissions:
 
 - **Account-level permissions** — Permissions related to the management of the dbt account. For example, billing and account settings.
-- **Project-level permissions** — Permissions related to the projects in dbt. For example, repos and access to the Studio IDE or dbt CLI.
+- **Project-level permissions** — Permissions related to the projects in dbt. For example, repos and access to the Studio IDE or dbt platform CLI.
 
 Some permissions sets have read-only access to environment settings that can be overriden with more privileged access if the user is assigned to a group with [Environment write access](/docs/platform/manage-access/about-user-access#environment-write-access) configured.
 
@@ -90,7 +90,7 @@ An admin can grant `user_credential_write` to any group, regardless of which per
 
 ### Project permissions
 
-The project permission sets enable you to work within the projects in various capacities. They primarily provide access to project-level permissions such as repos and the Studio IDE or dbt CLI, but may also provide some account-level permissions.
+The project permission sets enable you to work within the projects in various capacities. They primarily provide access to project-level permissions such as repos and the Studio IDE or dbt platform CLI, but may also provide some account-level permissions.
 
 Key:
 

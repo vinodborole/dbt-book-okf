@@ -4,14 +4,14 @@ title: About dbt versions | dbt Developer Hub
 description: Learn about semantic versioning for dbt engines, and how long those versions
   are supported.
 resource: https://docs.getdbt.com/docs/dbt-versions
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # About dbt versions
 
 v2 is the current generation of dbt — installing or upgrading gives you dbt Fusion engine, the default experience. dbt Core 2.0 is the Apache 2.0 foundation underneath Fusion. dbt Core v1.x (Python-based, open-source) remains on the 1.x series and follows semantic versioning; v2 uses the 2.x series. This page covers versioning for local dbt installations.
 
-If you're using the dbt platform (including the dbt CLI), you don't need to manage dbt versions yourself. [Release tracks](/docs/dbt-versions/dbt-release-tracks) automatically keep you up to date and provide early access to new features.
+If you're using the dbt platform (including the dbt platform CLI), you don't need to manage dbt versions yourself. [Release tracks](/docs/dbt-versions/dbt-release-tracks) automatically keep you up to date and provide early access to new features.
 
 ## dbt Fusion engine versioning
 
@@ -37,7 +37,7 @@ Fusion is distributed through release channels during the preview period:
 
 Run `dbt system update` to get the latest stable release, or specify a channel with `dbt system update --version canary`.
 
-For current versions and release history, see [Fusion releases](/docs/fusion/fusion-releases).
+For current versions and release history, see [Fusion releases](/docs/dbt/dbt-releases).
 
 ### Checking your version
 
@@ -50,8 +50,8 @@ dbt Fusion 2.0.0-preview.126
 ### Further reading
 
 - [Install Fusion](/docs/local/install-dbt?version=2) : Install or update the dbt Fusion engine.
-- [Fusion releases](/docs/fusion/fusion-releases) : View current versions and release history.
-- [Get started with Fusion](/docs/fusion/get-started-fusion) : Learn about Fusion features and migration.
+- [Fusion releases](/docs/dbt/dbt-releases) : View current versions and release history.
+- [Get started with Fusion](/docs/dbt/get-started-dbt) : Learn about Fusion features and migration.
 
 ## dbt Core versioning
 
@@ -66,20 +66,20 @@ The dbt Core engine uses semantic versioning for the 1.x release series. To inst
 
 | dbt Core | Initial release | Support level and end date | 
 |---|---|---|
-| [**v2.0**](/docs/dbt-versions/core-upgrade/upgrading-to-v2) | Currently in [beta](/docs/dbt-versions/product-lifecycles) | TBD | 
-| [**v1.12**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.12) | Jul 16, 2026 | **Active support — July 15, 2027** | 
-| [**v1.11**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.11) | Dec 19, 2025 | **Critical support — Dec 18, 2026** | 
-| [**v1.10**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.10) | Jun 16, 2025 | Deprecated ⛔️ | 
-| [**v1.9**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.9) | Dec 9, 2024 | Deprecated ⛔️ | 
-| [**v1.8**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.8) | May 9, 2024 | Deprecated ⛔️ | 
-| [**v1.7**](/docs/dbt-versions/core-upgrade/upgrading-to-v1.7) | Nov 2, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
-| [**v1.6**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.6>) | Jul 31, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
-| [**v1.5**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.5>) | Apr 27, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
-| [**v1.4**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.4>) | Jan 25, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
-| [**v1.3**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.3>) | Oct 12, 2022 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
-| [**v1.2**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.2>) | Jul 26, 2022 | Deprecated ⛔️ | 
-| [**v1.1**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.1>) | Apr 28, 2022 | Deprecated ⛔️ | 
-| [**v1.0**](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.0>) | Dec 3, 2021 | Deprecated ⛔️ | 
+| [**v2.0**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) | Currently in [beta](/docs/dbt-versions/product-lifecycles) | TBD | 
+| [**v1.12**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.12) | Jul 16, 2026 | **Active support — July 15, 2027** | 
+| [**v1.11**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.11) | Dec 19, 2025 | **Critical support — Dec 18, 2026** | 
+| [**v1.10**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.10) | Jun 16, 2025 | Deprecated ⛔️ | 
+| [**v1.9**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.9) | Dec 9, 2024 | Deprecated ⛔️ | 
+| [**v1.8**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.8) | May 9, 2024 | Deprecated ⛔️ | 
+| [**v1.7**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.7) | Nov 2, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
+| [**v1.6**](</docs/dbt-versions/dbt-upgrade/Older versions/upgrading-to-v1.6>) | Jul 31, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
+| [**v1.5**](</docs/dbt-versions/dbt-upgrade/Older versions/upgrading-to-v1.5>) | Apr 27, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
+| [**v1.4**](</docs/dbt-versions/dbt-upgrade/Older versions/upgrading-to-v1.4>) | Jan 25, 2023 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
+| [**v1.3**](</docs/dbt-versions/dbt-upgrade/Older versions/upgrading-to-v1.3>) | Oct 12, 2022 | End of Life ⚠️ Deprecation date: January 31, 2027 | 
+| [**v1.2**](</docs/dbt-versions/dbt-upgrade/Older versions/upgrading-to-v1.2>) | Jul 26, 2022 | Deprecated ⛔️ | 
+| [**v1.1**](</docs/dbt-versions/dbt-upgrade/Older versions/upgrading-to-v1.1>) | Apr 28, 2022 | Deprecated ⛔️ | 
+| [**v1.0**](</docs/dbt-versions/dbt-upgrade/Older versions/upgrading-to-v1.0>) | Dec 3, 2021 | Deprecated ⛔️ | 
 | **v0.X** ⛔️ | (Various dates) | Deprecated ⛔️ | 
 
 All functionality in dbt Core since the v1.7 release is available in [dbt release tracks](/docs/dbt-versions/dbt-release-tracks), which provide automated upgrades at a cadence appropriate for your team.

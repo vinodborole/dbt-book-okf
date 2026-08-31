@@ -3,7 +3,7 @@ type: Web Page
 title: 2025 dbt platform release notes | dbt Developer Hub
 description: 2025 dbt platform release notes
 resource: https://docs.getdbt.com/docs/dbt-versions/2025-release-notes
-timestamp: '2026-08-10T07:06:50.708313+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # 2025 dbt platform release notes
@@ -68,7 +68,7 @@ The following features are new or enhanced as part of [dbt's Coalesce analytics 
 - **New** :[dbt Insights](/docs/explore/dbt-insights) is now generally available (GA)!
   - **Private beta** : The[Analyst agent](/docs/explore/navigate-dbt-insights#dbt-copilot) is now available in dbt Insights. The Analyst agent is a conversational AI feature where you can ask natural language prompts and receive analysis in real-time. For more information, see[Analyze data with the Analyst agent](/docs/dbt-ai/analyst-agent) .
   - **Beta** : The[Semantic Layer querying](/docs/explore/navigate-dbt-insights#semantic-layer-querying) within dbt Insights is now available in beta. With this feature, you can build SQL queries against the Semantic Layer without writing SQL code. It guides you in creating queries based on available metrics, dimensions, and entities.
-  - **Enhancement** : In[dbt Insights](/docs/explore/dbt-insights) , projects upgraded to the[dbt Fusion engine](/docs/fusion/about-fusion) get[Language Server Protocol (LSP) features](/docs/explore/navigate-dbt-insights#lsp-features) and their compilation running on Fusion.
+  - **Enhancement** : In[dbt Insights](/docs/explore/dbt-insights) , projects upgraded to the[dbt Fusion engine](/docs/introduction) get[Language Server Protocol (LSP) features](/docs/explore/navigate-dbt-insights#lsp-features) and their compilation running on Fusion.
 - **New** :[MetricFlow](/docs/build/about-metricflow) is now developed and maintained as part of the[Open Semantic Interchange (OSI)](https://www.snowflake.com/en/blog/open-semantic-interchange-ai-standard/) initiative, and is distributed under the[Apache 2.0 license](https://github.com/dbt-labs/metricflow/blob/main/LICENSE) . For more information, see the blog post about[Open sourcing MetricFlow](https://www.getdbt.com/blog/open-source-metricflow-governed-metrics) .
 
 ### Pre-Coalesce
@@ -109,7 +109,7 @@ The following features are new or enhanced as part of [dbt's Coalesce analytics 
 - **New:** You can now view the history of settings changes for[projects](/docs/platform/account-settings) ,[environments](/docs/dbt-platform-environments) , and[jobs](/docs/deploy/deploy-jobs) .
 - **New:** Added support for the latest version of BigQuery credentials in Semantic Layer and MetricFlow.
 - **New:** Snowflake External OAuth is now supported for Semantic Layer queries.
-Snowflake connections that use External OAuth for user credentials can now emit queries for Insights, dbt CLI, and Studio IDE through the Semantic Layer Gateway. This enables secure, identity-aware access via providers like Okta or Microsoft Entra ID.
+Snowflake connections that use External OAuth for user credentials can now emit queries for Insights, dbt platform CLI, and Studio IDE through the Semantic Layer Gateway. This enables secure, identity-aware access via providers like Okta or Microsoft Entra ID.
 - **New:** You can now[download your managed Git repo](/docs/platform/git/managed-repository#download-managed-repository) from the dbt platform.
 - **New** : The Semantic Layer now supports Trino as a data platform. For more details, see[Set up the Semantic Layer](/docs/use-dbt-semantic-layer/setup-sl) .
 - **New** : The dbt Fusion engine supports Databricks in beta.
@@ -123,9 +123,9 @@ Snowflake connections that use External OAuth for user credentials can now emit 
 The following features are new or enhanced as part of our [dbt Launch Showcase](https://www.getdbt.com/resources/webinars/2025-dbt-cloud-launch-showcase) on May 28th, 2025:
 
 - **New** : The dbt Fusion engine is the brand new dbt engine re-written from the ground up to provide incredible speed, cost-savings tools, and comprehensive SQL language tools. The dbt Fusion engine is now available in beta for Snowflake users.
-  - Read more [about Fusion](/docs/fusion/about-fusion) .
-  - Understand what actions you need to take to get your projects Fusion-ready with the [upgrade guide](/docs/dbt-versions/core-upgrade/upgrading-to-v2) .
-  - Begin testing today with the [quickstart guide](/guides/fusion) .
+  - Read more [about Fusion](/docs/introduction) .
+  - Understand what actions you need to take to get your projects Fusion-ready with the [upgrade guide](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) .
+  - Begin testing today with the [quickstart guide](/guides/dbt) .
   - Know [where we're headed with the dbt Fusion engine](https://getdbt.com/blog/where-we-re-headed-with-the-dbt-fusion-engine) .
 - Read more 
 - **New** : The dbt VS Code extension is a powerful new tool that brings the speed and productivity of the dbt Fusion engine into your Visual Studio Code editor. This is a free download that will forever change your dbt development workflows. The dbt VS Code extension is now available as beta[alongside Fusion](https://getdbt.com/blog/get-to-know-the-new-dbt-fusion-engine-and-vs-code-extension) . Check out the[installation instructions](/docs/install-dbt-extension) and read more[about the features](/docs/about-dbt-extension) to get started enhancing your dbt workflows today!

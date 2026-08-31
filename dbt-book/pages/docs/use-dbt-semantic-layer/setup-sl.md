@@ -4,7 +4,7 @@ title: Administer the Semantic Layer | dbt Developer Hub
 description: Seamlessly set up the credentials and tokens to start querying the dbt
   Semantic Layer.
 resource: https://docs.getdbt.com/docs/use-dbt-semantic-layer/setup-sl
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # Administer the Semantic Layer
@@ -185,6 +185,7 @@ The following are the additional flexible configurations for Semantic Layer cred
 
 ## Next steps
 
+- If you haven't created metrics yet, follow the [Quickstart for the Semantic Layer](/guides/sl-qs) .
 - Now that you've set up your credentials and tokens, start querying your metrics with the [available integrations](/docs/platform-integrations/avail-sl-integrations) .
 - [Optimize querying performance](/docs/use-dbt-semantic-layer/sl-cache) using declarative caching.
 - [Validate semantic nodes in CI](/docs/deploy/ci-jobs#semantic-validations-in-ci) to ensure code changes made to dbt models don't break these metrics.

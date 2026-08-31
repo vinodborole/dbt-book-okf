@@ -3,8 +3,8 @@ type: Web Page
 title: Version compatibility | dbt Developer Hub
 description: Understand how the dbt Fusion engine, language server, and VS Code extension
   versions map together, and how to verify compatible binaries.
-resource: https://docs.getdbt.com/docs/dbt-versions/fusion-version-compatibility
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+resource: https://docs.getdbt.com/docs/dbt-versions/dbt-version-compatibility
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # Version compatibility [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -69,7 +69,7 @@ Compare the printed hash against the value in the checksum file.
 4. 
 Point the dbt VS Code extension at the verified binary using the `dbt.fusionPath` setting. Refer to[dbt extension settings](/docs/configure-dbt-extension#dbt-extension-settings) .
 
-For network and proxy requirements, and how to pre-build an offline bundle, refer to [Networking requirements](/docs/local/fusion-networking-requirements#restricted-network-installation).
+For network and proxy requirements, and how to pre-build an offline bundle, refer to [Networking requirements](/docs/local/dbt-networking-requirements#restricted-network-installation).
 
 ## Known-bad releases
 
@@ -87,4 +87,4 @@ This site is protected by reCAPTCHA and the Google [Privacy Policy](https://poli
 
 # Citations
 
-1. Source page: https://docs.getdbt.com/docs/dbt-versions/fusion-version-compatibility
+1. Source page: https://docs.getdbt.com/docs/dbt-versions/dbt-version-compatibility

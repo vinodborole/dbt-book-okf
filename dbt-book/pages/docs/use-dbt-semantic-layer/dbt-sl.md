@@ -4,7 +4,7 @@ title: dbt Semantic Layer | dbt Developer Hub
 description: Learn how the dbt Semantic Layer enables data teams to centrally define
   and query metrics.
 resource: https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # dbt Semantic Layer
@@ -27,7 +27,7 @@ This page points to various resources available to help you understand, configur
 
 Refer to the following resources to get started with the Semantic Layer:
 
-- [Quickstart with the Semantic Layer](/guides/sl-snowflake-qs) — Build and define metrics, set up the Semantic Layer, and query them using our first-class integrations.
+- [Quickstart with the Semantic Layer](/guides/sl-qs) : Build and define metrics, set up the Semantic Layer, and query them in Google Sheets and other tools.
 - [Build your metrics](/docs/build/build-metrics-intro) — Use MetricFlow in dbt to centrally define your metrics.
 - [Semantic Layer FAQs](/docs/use-dbt-semantic-layer/sl-faqs) — Discover answers to frequently asked questions about the Semantic Layer, such as availability, integrations, and more.
 

@@ -3,7 +3,7 @@ type: Web Page
 title: Authentication tokens | dbt Developer Hub
 description: Learn how to authenticate with user tokens and service account tokens
 resource: https://docs.getdbt.com/docs/dbt-apis/authentication
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # Authentication tokens
@@ -20,7 +20,7 @@ You should use service tokens broadly for any production workflow where you need
 
 - **Connecting a partner integration to dbt** — Some examples include the[Semantic Layer Google Sheets integration](/docs/platform-integrations/avail-sl-integrations) , Hightouch, Datafold, a custom app you’ve created, etc. These types of integrations should use a service token instead of a PAT because service tokens give you visibility, and you can scope them to only what the integration needs and ensure the least privilege. We highly recommend switching to a service token if you’re using a personal access token for these integrations today.
 - **Production Terraform** — Use a service token since this is a production workflow and is acting as a service account and not a user account.
-- **dbt CLI** — Use a PAT since the dbt CLI works within the context of a user (the user is making the requests and has to operate within the context of their user account).
+- **dbt platform CLI** — Use a PAT since the dbt platform CLI works within the context of a user (the user is making the requests and has to operate within the context of their user account).
 - **Testing a custom script and staging Terraform or Postman** — We recommend using a PAT as this is a developmental workflow and is scoped to the user making the changes. When you push this script or Terraform into production, use a service token instead.
 - **API endpoints requiring user context** — Use PATs to authenticate to any API endpoint that requires user context (for example, endpoints to create and update user credentials).
 

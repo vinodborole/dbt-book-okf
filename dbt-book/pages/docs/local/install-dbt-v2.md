@@ -1,12 +1,12 @@
 ---
 type: Web Page
-title: Install dbt Core 2.0 | dbt Developer Hub
-description: Install dbt Core 2.0, the open-source foundation behind Fusion.
-resource: https://docs.getdbt.com/docs/local/install-dbt-core-v2
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+title: Install dbt open source v2 | dbt Developer Hub
+description: Install open source dbt v2, the open-source foundation behind Fusion.
+resource: https://docs.getdbt.com/docs/local/install-dbt-v2
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
-# Install dbt Core 2.0
+# Install dbt open source v2
 
 dbt Core 2.0 is under active development and not recommended for production use. Features and APIs may change before the stable release.
 
@@ -47,7 +47,7 @@ The [standard dbt install](/docs/local/install-dbt) gives you Fusion, which adds
 - `dbt lint` and error diagnostics
 - dbt VS Code extension integration
 
-For the full picture of what you get with dbt, refer to [Fusion availability](/docs/fusion/fusion-availability).
+For the full picture of what you get with dbt, refer to [Fusion availability](/docs/dbt/dbt-availability).
 
 ## Contributing
 
@@ -60,7 +60,7 @@ dbt Core 2.0 is licensed under Apache 2.0. Refer to the [LICENSE file](https://g
 ## Related
 
 - [Install dbt](/docs/local/install-dbt) (standard install)
-- [Upgrade to v2](/docs/dbt-versions/core-upgrade/upgrading-to-v2)
+- [Upgrade to v2](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2)
 - [`dbt-core` repository on GitHub](https://github.com/dbt-labs/dbt-core)
 
 ## Was this page helpful?
@@ -69,4 +69,4 @@ This site is protected by reCAPTCHA and the Google [Privacy Policy](https://poli
 
 # Citations
 
-1. Source page: https://docs.getdbt.com/docs/local/install-dbt-core-v2
+1. Source page: https://docs.getdbt.com/docs/local/install-dbt-v2

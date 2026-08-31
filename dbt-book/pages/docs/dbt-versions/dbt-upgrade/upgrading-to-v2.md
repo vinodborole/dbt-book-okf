@@ -2,8 +2,8 @@
 type: Web Page
 title: Upgrading to v2 | dbt Developer Hub
 description: New features and changes in v2
-resource: https://docs.getdbt.com/docs/dbt-versions/core-upgrade/upgrading-to-v2
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+resource: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # Upgrading to v2 [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -18,7 +18,7 @@ Join the conversation in our Community Slack channel [`#dbt-fusion-engine`](http
 
 Read the [Fusion Diaries](https://github.com/dbt-labs/dbt-core/discussions/categories/announcements?discussions_q=is:open+diaries+category:Announcements) for the latest updates.
 
-## More information about Fusion
+## More information about dbt v2
 
 ## Install dbt
 
@@ -30,6 +30,8 @@ python -m pip install --pre dbt
 For full instructions, including Homebrew, winget, and additional options, refer to [Install dbt](/docs/local/install-dbt).
 
 ## What to know before upgrading
+
+If you have an older project that isn't ready to move to v2, or you need compatibility with existing tooling, packages, or workflows that haven't moved to v2 yet, you can stay on dbt v1.x, which remains fully supported. Over time, new capabilities will land in v2 only, so most people will eventually want to upgrade. To install or continue using v1.x, refer to [Install dbt v1.x](/docs/local/install-dbt?version=1.12).
 
 This new major version is an opportunity to *strengthen the framework* by removing deprecated functionality, rationalizing confusing behavior, and providing more rigorous validation on erroneous inputs. This means that there is some work involved in preparing an existing dbt project for v2.
 
@@ -58,7 +60,7 @@ The following adapters are supported in v2:
 
 v2 will not support any deprecated functionality (see the [Changes overview](/reference/changes-overview) for details):
 
-- All [deprecation warnings](/reference/deprecations) must be resolved before upgrading to the new engine. This includes historic deprecations and[new ones as of dbt Core v1.10](/docs/dbt-versions/core-upgrade/upgrading-to-v1.10#deprecation-warnings) .
+- All [deprecation warnings](/reference/deprecations) must be resolved before upgrading to the new engine. This includes historic deprecations and[new ones as of dbt Core v1.10](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.10#deprecation-warnings) .
 - Some [behavior change flags](/reference/global-configs/behavior-changes#behavior-change-flags) will be removed (generally enabled). You can no longer opt out of them using`flags:` in your`dbt_project.yml` .
 
 ### Ecosystem packages
@@ -174,7 +176,7 @@ The following deprecated flags require updates in your job definitions or script
 - 
 **`--resource-type` / `--exclude-resource-type`:** Use`--resource-types` /`--exclude-resource-types` . For more information, see[Resource type flags](/reference/global-configs/resource-type) .
 
-Fusion job runs no longer support the `--partial-parse` and `--no-partial-parse` CLI flags. If you pass them (for example, from a dbt Core command or script), dbt logs deprecation warning `dbt1700`. Remove these flags from your Fusion job commands. For more information, refer to [Deprecated flags](/docs/dbt-versions/core-upgrade/upgrading-to-v2#deprecated-flags) in the guide to upgrading to the dbt Fusion engine.
+Fusion job runs no longer support the `--partial-parse` and `--no-partial-parse` CLI flags. If you pass them (for example, from a dbt Core command or script), dbt logs deprecation warning `dbt1700`. Remove these flags from your Fusion job commands. For more information, refer to [Deprecated flags](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#deprecated-flags) in the guide to upgrading to the dbt Fusion engine.
 
 #### Conflicting package versions when a local package depends on a hub package which the root package also wants will error
 
@@ -421,12 +423,12 @@ from {{ ref('my_table') }}
 ```
 ### Package support
 
-To determine if a package is compatible with the dbt Fusion engine, visit the [dbt package hub](https://hub.getdbt.com/) and look for the Fusion-compatible badge, or review the package's [`require-dbt-version` configuration](/reference/project-configs/require-dbt-version#pin-to-a-range).
+To determine if a package is compatible with dbt v2, visit the [dbt package hub](https://hub.getdbt.com/) and look for the Fusion-compatible badge, or review the package's [`require-dbt-version` configuration](/reference/project-configs/require-dbt-version#pin-to-a-range).
 
 - 
-Packages with a `require-dbt-version` that equals or contains`2.0.0` are compatible with Fusion. For example,`require-dbt-version: ">=1.10.0,<3.0.0"` .Even if a package doesn't reflect compatibility in the package hub, it may still work with Fusion. Work with package maintainers to track updates, and [thoroughly test packages](https://docs.getdbt.com/guides/fusion-package-compat?step=5) that aren't clearly compatible before deploying.
+Packages with a `require-dbt-version` that equals or contains`2.0.0` are compatible with dbt v2. For example,`require-dbt-version: ">=1.10.0,<3.0.0"` .Even if a package doesn't reflect compatibility in the package hub, it may still work with v2. Work with package maintainers to track updates, and [thoroughly test packages](https://docs.getdbt.com/guides/dbt-package-compat?step=5) that aren't clearly compatible before deploying.
 - 
-Package maintainers who would like to make their package compatible with Fusion can refer to the [Fusion package upgrade guide](/guides/fusion-package-compat) for instructions.
+Package maintainers who would like to make their package compatible with v2 can refer to the [dbt v2 package upgrade guide](/guides/dbt-package-compat) for instructions.
 
 Fivetran package considerations:
 
@@ -436,21 +438,21 @@ Fivetran package considerations:
 #### Package compatibility messages
 
 `dbt-autofix` logs
-Fusion warnings and `dbt-autofix` logs may show different messages about package compatibility.
+dbt v2 warnings and `dbt-autofix` logs may show different messages about package compatibility.
 
-If you use [`dbt-autofix`](https://github.com/dbt-labs/dbt-autofix) while upgrading to Fusion in the Studio IDE or dbt VS Code extension, you may see different messages about package compatibility between `dbt-autofix` and Fusion warnings.
+If you use [`dbt-autofix`](https://github.com/dbt-labs/dbt-autofix) while upgrading to v2 in the Studio IDE or dbt VS Code extension, you may see different messages about package compatibility between `dbt-autofix` and v2 warnings.
 
 Here's why:
 
-- Fusion warnings are emitted based on a package's `require-dbt-version` and whether`require-dbt-version` contains`2.0.0` .
-- Some packages are already Fusion-compatible even though package maintainers haven't yet updated `require-dbt-version` .
+- dbt v2 warnings are emitted based on a package's `require-dbt-version` and whether`require-dbt-version` contains`2.0.0` .
+- Some packages are already v2-compatible even though package maintainers haven't yet updated `require-dbt-version` .
 - `dbt-autofix` knows about these compatible packages and will not try to upgrade a package that it knows is already compatible.
 
-This means that even if you see a Fusion warning for a package that `dbt-autofix` identifies as compatible, you don't need to change the package.
+This means that even if you see a v2 warning for a package that `dbt-autofix` identifies as compatible, you don't need to change the package.
 
-The message discrepancy is temporary while we implement and roll out `dbt-autofix`'s enhanced compatibility detection to Fusion warnings.
+The message discrepancy is temporary while we implement and roll out `dbt-autofix`'s enhanced compatibility detection to v2 warnings.
 
-Here's an example of a Fusion warning in the Studio IDE that says a package isn't compatible with Fusion but `dbt-autofix` indicates it is compatible:
+Here's an example of a dbt v2 warning in the Studio IDE that says a package isn't compatible with v2 but `dbt-autofix` indicates it is compatible:
 
 ```
 dbt1065: Package 'dbt_utils' requires dbt version [>=1.30,<2.0.0], but current version is 2.0.0-preview.72. This package may not be compatible with your dbt version. dbt(1065) [Ln 1, Col 1]
@@ -462,7 +464,7 @@ v2 is available in two distributions. For more information, refer to [dbt licens
 | Distribution | Package | Use it when | 
 |---|---|---|
 | Fusion | `dbt` | You want the recommended v2 experience, with Fusion installed by default. | 
-| dbt Core 2.0 | `dbt-core` | Your organization has a strict requirement to use the Apache 2.0 [open-source runtime](/docs/local/install-dbt-core-v2) . | 
+| dbt Core 2.0 | `dbt-core` | Your organization has a strict requirement to use the Apache 2.0 [open-source runtime](/docs/local/install-dbt-v2) . | 
 
 If you have a older project that isn’t ready to move to v2, continue using `dbt-core` v1.x for compatibility. For new or upgraded projects, we recommend v2.
 
@@ -472,4 +474,4 @@ This site is protected by reCAPTCHA and the Google [Privacy Policy](https://poli
 
 # Citations
 
-1. Source page: https://docs.getdbt.com/docs/dbt-versions/core-upgrade/upgrading-to-v2
+1. Source page: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2

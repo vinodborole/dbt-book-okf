@@ -3,7 +3,7 @@ type: Web Page
 title: dbt licensing | dbt Developer Hub
 description: Learn about dbt Core and Fusion licensing.
 resource: https://docs.getdbt.com/docs/dbt-licensing
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # dbt licensing
@@ -19,7 +19,7 @@ If you have a older project that isn’t ready to move to v2, continue using `db
 
 ## Which one should I use?
 
-For most people: Fusion. It has more [capabilities](/docs/fusion/fusion-availability?version=2.0#what-you-get-with-fusion) out of the box than dbt Core 2.0 — including a built-in high-performance SQL linter — even if you never create a dbt account.
+For most people: Fusion. It has more [capabilities](/docs/dbt/dbt-availability?version=2.0#what-you-get-with-fusion) out of the box than dbt Core 2.0 — including a built-in high-performance SQL linter — even if you never create a dbt account.
 
 We recommend everyone to just [install dbt](/docs/local/install-dbt) and get Fusion by default.
 

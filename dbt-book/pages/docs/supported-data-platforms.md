@@ -3,16 +3,27 @@ type: Web Page
 title: Supported data platforms | dbt Developer Hub
 description: Connect dbt to any data platform in dbt, using a dedicated adapter plugin
 resource: https://docs.getdbt.com/docs/supported-data-platforms
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # Supported data platforms
 
 dbt connects to and runs SQL against your database, warehouse, lake, or query engine. These SQL-speaking platforms are collectively referred to as *data platforms*. dbt connects with data platforms by using a dedicated adapter plugin for each. Plugins are built as Python modules that dbt Core discovers if they are installed on your system. Refer to the [Build, test, document, and promote adapters](/guides/adapter-creation) guide for details.
 
-You can [connect](/docs/connect-adapters) to adapters and data platforms natively in dbt or install them manually using dbt Core.
+## Adapter lifecycle
 
-You can also further customize how dbt works with your specific data platform via configuration: see [Configuring Postgres](/reference/resource-configs/postgres-configs) for an example.
+dbt v2 is available across adapters (data warehouse connectors). Track status by adapter using the following table:
+
+| Adapter | Lifecycle | 
+|---|---|
+| Snowflake | Preview | 
+| BigQuery | Preview | 
+| Databricks | Preview | 
+| Redshift | Preview | 
+| Apache Spark (CLI only) | Beta | 
+| DuckDB (CLI only) | Beta | 
+
+*Note that adapter lifecycle may differ between the dbt platform and local development. An adapter can reach GA in the dbt platform before it reaches GA for local use.*
 
 ## Types of Adapters
 
@@ -33,6 +44,8 @@ There are two types of adapters available today:
 ## Was this page helpful?
 
 This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
+
+0
 
 # Citations
 

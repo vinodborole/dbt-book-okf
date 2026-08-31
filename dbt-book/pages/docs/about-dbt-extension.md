@@ -4,7 +4,7 @@ title: About the dbt VS Code extension | dbt Developer Hub
 description: Bring all the speed and power of the self-hosted dbt Fusion engine to
   your local dbt development workflow.
 resource: https://docs.getdbt.com/docs/about-dbt-extension
-timestamp: '2026-08-10T07:06:50.708313+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # About the dbt VS Code extension [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -18,7 +18,7 @@ The dbt VS Code extension is available in the [VS Code Marketplace](https://mark
 
 The dbt VS Code extension works with Fusion, the default free-to-use product you get when you install dbt.
 
-Check out the [Fusion quickstart guide](/guides/fusion?step=1) to try the dbt VS Code extension in action.
+Check out the [Fusion quickstart guide](/guides/dbt?step=1) to try the dbt VS Code extension in action.
 
 ## Navigating the dbt extension
 
@@ -42,7 +42,7 @@ When you register or sign in for advanced features, authentication is handled by
 
 The dbt logo on the sidebar (or the **dbt Extension** text on the bottom tray) launches the main menu for the extension. This menu contains helpful information and actions you can take:
 
-- **Get started button:** Launches the[Fusion upgrade](/docs/upgrade-to-fusion-extension) workflow.
+- **Get started button:** Launches the[Fusion upgrade](/docs/upgrade-to-dbt-extension) workflow.
 - **Extension info:** Information about the extension, Fusion, and your dbt project. Includes configuration options and actions.
 - **Help:** Quick links to support, bug submissions, and documentation.
 
@@ -56,7 +56,7 @@ The dbt extension caches important schema information from your data warehouse t
 
 ## Using the extension
 
-Your dbt environment must be using the dbt Fusion engine in order to use this extension. See [the Fusion documentation](/docs/fusion/about-fusion) for more on eligibility and upgrading.
+Your dbt environment must be using the dbt Fusion engine in order to use this extension. See [the Fusion documentation](/docs/introduction) for more on eligibility and upgrading.
 
 Once installed, the dbt extension automatically activates when you open any `.sql` or `.yml` file inside of a dbt project directory.
 
@@ -123,9 +123,9 @@ We welcome feedback as we work to continuously improve the extension, and would 
 
 For more information regarding support and acceptable use of the dbt VS Code extension, refer to our [Acceptable Use Policy](https://www.getdbt.com/dbt-assets/vscode-plugin-aup).
 
-See the [Hybrid development with dbt platform  and Fusion](/guides/fusion-platform-local-workflow) guide for how to keep credentials, environment variables, and Fusion versions in sync between your local extension and dbt platform
+See the [Hybrid development with dbt platform  and Fusion](/guides/dbt-platform-local-workflow) guide for how to keep credentials, environment variables, and Fusion versions in sync between your local extension and dbt platform
 
-## More information about Fusion
+## More information about dbt v2
 
 ## Was this page helpful?
 

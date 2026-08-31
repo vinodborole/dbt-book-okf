@@ -4,7 +4,7 @@ title: Install dbt | dbt Developer Hub
 description: Learn how to install the dbt CLI and other tools in your Windows, macOS,
   or Linux environment
 resource: https://docs.getdbt.com/docs/local/install-dbt?version=1
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # Install dbt
@@ -62,19 +62,19 @@ dbt login
 
 Refer to the [dbt VS Code extension docs](/docs/about-dbt-extension) for more info.
 
-If you or your org has a strict requirement to use the open-source runtime, install it [here](/docs/local/install-dbt-core-v2).
+If you or your org has a strict requirement to use the open-source runtime, install it [here](/docs/local/install-dbt-v2).
 
 ## Troubleshooting
 
 Common issues and resolutions:
 
 - **dbt command not found:** Add the installation location to your`$PATH` .
-- **Version conflicts:** Check that no other dbt Core or dbt CLI versions are installed or active on your machine.
+- **Version conflicts:** Check that no other dbt Core or dbt platform CLI versions are installed or active on your machine.
 - **Installation permissions:** Make sure your user account can install software locally.
 
 ## FAQs
 
-## More information about Fusion
+## More information about dbt v2
 
 ## Next steps
 

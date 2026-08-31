@@ -1,12 +1,12 @@
 # /pages/docs — directory listing
 
 - [build/](/pages/docs/build/index.md)
+- [dbt/](/pages/docs/dbt/index.md)
 - [dbt-ai/](/pages/docs/dbt-ai/index.md)
 - [dbt-apis/](/pages/docs/dbt-apis/index.md)
 - [dbt-versions/](/pages/docs/dbt-versions/index.md)
 - [deploy/](/pages/docs/deploy/index.md)
 - [explore/](/pages/docs/explore/index.md)
-- [fusion/](/pages/docs/fusion/index.md)
 - [local/](/pages/docs/local/index.md)
 - [mesh/](/pages/docs/mesh/index.md)
 - [platform/](/pages/docs/platform/index.md)

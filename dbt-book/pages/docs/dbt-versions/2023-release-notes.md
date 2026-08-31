@@ -3,7 +3,7 @@ type: Web Page
 title: 2023 dbt platform release notes | dbt Developer Hub
 description: dbt platform release notes for 2023
 resource: https://docs.getdbt.com/docs/dbt-versions/2023-release-notes
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # 2023 dbt platform release notes
@@ -43,7 +43,7 @@ For users on dbt version 1.5 and lower using dbt Metrics without Snowflake proxy
   - Feedback and community support — Engage and share feedback with the dbt Labs team and dbt Community slack using channels like [#dbt-cloud-semantic-layer](https://getdbt.slack.com/archives/C046L0VTVR6) and[#dbt-metricflow](https://getdbt.slack.com/archives/C02CCBBBR1D) . Or reach out to your dbt Cloud account representative.
   - Resources for upgrading — Refer to some additional info and resources to help you upgrade your dbt version:
   - [Upgrade version in dbt Cloud](/docs/dbt-versions/upgrade-dbt-platform-version)
-  - [Version migration guides](/docs/dbt-versions/core-upgrade)
+  - [Version migration guides](/docs/dbt-versions/dbt-upgrade)
 
 ## November 2023
 
@@ -147,7 +147,7 @@ If you had set up a CI job before October 2, 2023, the job might've been misclas
   - Added a page to describe [experimental and beta features](/docs/dbt-versions/experimental-features) in dbt Cloud and what you need to know about them.
   - Added a section to introduce a new beta feature [**Extended Attributes**](/docs/dbt-platform-environments#extended-attributes-beta) , which allows users to set a flexible`profiles.yml` snippet in their dbt Cloud Environment settings.
  ## 🎯 Core projects
-  - We released [dbt 1.6](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.6>) ! We added docs for the new commands`dbt retry` and`dbt clone`
+  - We released [dbt 1.6](</docs/dbt-versions/dbt-upgrade/Older versions/upgrading-to-v1.6>) ! We added docs for the new commands`dbt retry` and`dbt clone`
  ## New 📚 Guides, ✏️ blog posts, and FAQs
   - Learn how to [join the dbt community](/community/join) .
   - Blog posts published this summer include [Optimizing Materialized Views with dbt](/blog/announcing-materialized-views) ,[Data Vault 2.0 with dbt Cloud](/blog/data-vault-with-dbt-cloud) , and[Create dbt Documentation and Tests 10x faster with ChatGPT](/blog/create-dbt-documentation-10x-faster-with-ChatGPT)
@@ -428,7 +428,7 @@ Example of query after deprecation:
     - Check out the April dbt [Cloud release notes](/docs/dbt-versions/release-notes)
  ## 🎯 Core projects
     - Clearer descriptions in the [Jinja functions page](/reference/dbt-jinja-functions-context-variables) , that improve content for each card.
-    - [1.5 Docs](</docs/dbt-versions/core-upgrade/Older versions/upgrading-to-v1.5>) have been released as a Release Candidate (RC)!
+    - [1.5 Docs](</docs/dbt-versions/dbt-upgrade/Older versions/upgrading-to-v1.5>) have been released as a Release Candidate (RC)!
     - See the beautiful [work captured in Core v 1.5](https://github.com/dbt-labs/docs.getdbt.com/issues?q=is%3Aissue+label%3A%22dbt-core+v1.5%22+is%3Aclosed) .
  ## New 📚 Guides and ✏️ blog posts
   - Enhanced 

@@ -4,7 +4,7 @@ title: About dbt Wizard in the dbt platform | dbt Developer Hub
 description: dbt Wizard in the dbt platform helps teams investigate, change, validate,
   and ship trusted dbt work with warehouse-aware AI.
 resource: https://docs.getdbt.com/docs/platform/wizard-platform
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-08-31T12:02:36.702022+00:00'
 ---
 
 # About dbt Wizard in the dbt platform [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -64,10 +64,6 @@ For more examples, visit [Use cases and examples](/docs/dbt-ai/wizard-use-cases)
 Most of the workflows in [How to use dbt Wizard in your dbt project](/best-practices/how-to-use-wizard/wizard-1-intro) apply here too — the prompts work the same in Studio IDE and the Wizard home tab.
 
 Always review AI-generated content, as it may be incorrect. For prompt best practices, refer to the [Prompt cookbook](/guides/prompt-cookbook).
-
-*dbt Wizard is available in Studio IDE as a public preview feature, and as a standalone beta feature across the managed dbt platform. However, certain customers may have disabled experimental features, in which case, they can use Wizard CLI via terminal-access and will continue to have access to dbt Copilot until dbt Wizard is released as generally available to all customers. [Contact dbt Support](mailto:support@getdbt.com) with any questions.*
-
-Please contact dbt Support with any questions
 
 ## Get started in the dbt platform
 
