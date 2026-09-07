@@ -7,7 +7,7 @@ description: Our Frequently Asked Questions (FAQs) section is a space where you 
   emailing support@getdbt.com or clicking on the chat widget, and we’ll do our best
   to help out.
 resource: https://docs.getdbt.com/docs/faqs
-timestamp: '2026-07-07T12:26:22.375929+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 ## 🗃️ Accounts
@@ -64,7 +64,7 @@ timestamp: '2026-07-07T12:26:22.375929+00:00'
 
 ## 🗃️ State
 
-9 items
+10 items
 
 ## 🗃️ Tests
 

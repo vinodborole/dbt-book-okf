@@ -3,7 +3,7 @@ type: Web Page
 title: Available tools | dbt Developer Hub
 description: Complete list of tools available in the dbt MCP server.
 resource: https://docs.getdbt.com/docs/dbt-ai/mcp-available-tools
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # Available tools
@@ -27,6 +27,12 @@ The following sections list every tool by category, along with which server type
 | [MCP Server Metadata Tools](#mcp-server-metadata) | ✅ | ✅ | 
 
 Note that access to the Discovery API and the Semantic Layer API is limited depending on your [plan type](https://www.getdbt.com/pricing).
+
+### Tools that require AI features
+
+`text_to_sql` is the only tool that depends on [AI features](/docs/platform/manage-dbt-ai) being enabled for your account.
+
+If an admin turns AI features off, `text_to_sql` doesn't appear in the tool list for the remote MCP server. Every other tool keeps working. Turning off AI features doesn't disable remote MCP.
 
 ## dbt MCP server tool list
 
@@ -99,6 +105,7 @@ To learn more about the dbt Administrative API, click [here](https://docs.getdbt
 
 - `cancel_job_run` : Cancels a running job.
 - `get_job_details` : Gets job configuration including triggers, schedule, and dbt commands.
+- `get_job_run_artifacts` : Downloads a specific artifact from a job run; large artifacts return a guidance message to retry with a jq_filter; supports jq filtering for targeted extraction.
 - `get_job_run_details` : Gets run details including status, timing, steps, and artifacts.
 - `get_job_run_error` : Gets error and/or warning details for a job run; option to include or show warnings only.
 - `list_job_run_artifacts` : Lists available artifacts from a job run.

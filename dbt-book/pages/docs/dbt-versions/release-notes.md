@@ -3,7 +3,7 @@ type: Web Page
 title: dbt release notes | dbt Developer Hub
 description: dbt release notes
 resource: https://docs.getdbt.com/docs/dbt-versions/release-notes
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # dbt release notes
@@ -15,12 +15,31 @@ dbt release notes for recent and historical changes. Release notes fall into one
 - **Fix:** Bug and security fixes
 - **Behavior change:** A change to existing behavior that doesn't fit into the other categories, such as feature deprecations or changes to default settings
 
-Release notes are grouped by month for both multi-tenant and virtual private cloud (VPC) environments. Subscribe to release note updates via [RSS](/assets/files/release-notes-rss-068aada89f96da4d87f4fca58bfae8a2.xml), [Atom](/assets/files/release-notes-atom-3dfe4a14b72428f300b30ee94bb3e643.xml), or [JSON Feed](/assets/files/release-notes-rss-33bb2ec3822c4e6ba95466ed23f4e80a.json).
+Release notes are grouped by month for both multi-tenant and virtual private cloud (VPC) environments. Subscribe to release note updates via [RSS](/assets/files/release-notes-rss-49475018c79805e7351fe5b3f5227b83.xml), [Atom](/assets/files/release-notes-atom-78c7d9ff5c18eef0b3cece35aabf68cb.xml), or [JSON Feed](/assets/files/release-notes-rss-15a44a9349c64f09e5c6a2e02952c701.json).
 
 For dbt Fusion engine updates, refer to the [dbt-fusion changelog](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md).
 
+## September 2026
+
+- **Preview:** Explore mode is now available in the dbt Wizard[home tab](/docs/platform/wizard-home#ask-questions-in-explore-mode) and[Studio IDE](/docs/dbt-ai/wizard-ide#ask-questions-in-explore-mode) . Explore mode lets users ask questions of governed production data in plain language, with the SQL or metric definition behind every answer. Read-only users can now be[invited](/docs/platform/wizard-read-only-users) to ask questions about your data without a developer license in the Wizard home tab.
+- **New:** Jobs with[dbt State](/docs/deploy/dbt-state-about) enabled now include an**Explain** tab on the run details page. This tab shows why dbt State rebuilt, reused, or cloned each resource in the run, so you can audit State behavior and debug unexpected decisions directly on the dbt platform. Refer to[Monitor dbt State activity](/docs/deploy/dbt-state-interface#explain-tab) for more information.
+- **Behavior change:** The following behavior change flags on the dbt platform**Latest** release track have reached maturity, switching their default values from`false` to`true` . To preserve the previous behavior for any of these flags, set them to`false` in your`dbt_project.yml` .
+- **Behavior change:** AI features in the dbt platform are being enabled by default. They're already on for new accounts and are rolling out soon to existing accounts. Organizations that opted out stay off, and admins can turn AI features on or off anytime in**Account settings** . Refer to[AI features in dbt platform](/docs/platform/manage-dbt-ai) .
+- **New:** dbt Wizard now uses usage-based billing for dbt-managed AI. Usage is metered per token against your consumption pool, with monthly included usage or a trial to start and admin-set spend limits. Refer to[Trial and billing](/docs/dbt-ai/pricing-billing/trial-and-billing) and the[Billing and access FAQs](/docs/dbt-ai/wizard-billing-faqs) .
+- **New:**[dbt State](/docs/deploy/dbt-state-about) onboarding and billing updates:
+  - **New:** New users can now sign up for a free dbt platform account and start a 30-day dbt State trial through a guided onboarding flow. For details, refer to[Setting up dbt State](/docs/deploy/dbt-state-setup?type=platform-signup) .
+  - **New:** dbt v1.7-1.12 users who are using the dbt State plugin can now create a free dbt platform account to start a 30-day dbt State trial. For details, refer to[Setting up dbt State](/docs/deploy/dbt-state-setup) .
+  - **New:** dbt State billing is now available for self-serve accounts. You can set up usage-based billing in the**Usage-based features** dashboard. Note that you're billed per target table that dbt State reuses each day, not per dbt platform seat. Refer to[Setting up usage-based billing](/docs/deploy/dbt-state-trial#setting-up-usage-based-billing) for more information.
+  - **Behavior change** : The standalone dbt State app (`app.state.dbt.com` ) is being retired and is no longer accepting new users. Existing dbt State app users should[create a free dbt platform account](http://us1.dbt.com/register?_dbtsrc=dbt-state) to continue using dbt State — your free trial will be extended upon account creation.
+
 ## August 2026
 
+- **New:** A new "State explain" tab on the run details page shows dbt State's decision for each model in a run (rebuilt, reused, or cloned), with expandable details, search, and Comma-Separated Values (CSV) download. You can use this tab to investigate why each model was rebuilt or reused. Contact your account manager to enable.
+- **Enhancement:** Non-admin users now see an "Ask an admin to enable" message on the dbt Wizard and dbt State cards in Billing & Usage when a trial is available but they lack permission to start it, instead of a blank space. The same message appears if a non-admin tries to start a trial from a dbt State or dbt Wizard link.
+- **Enhancement:** dbt State is now available for jobs running on the Compatible, Fusion Extended, and Fusion Fallback release tracks, in addition to previously supported tracks.
+- **Enhancement:** When compare results are larger than 50 MB, pull request comments now show a "too large to summarize" notice with a link to the full compare report, instead of failing with no message.
+- **Enhancement:** The Studio IDE browser tab now displays "dbt Studio" instead of a generic editor title.
+- **Enhancement:** When you connect an MCP client with OAuth, more clients can now complete sign-in successfully.
 - **Enhancement:**[dbt State](/docs/deploy/dbt-state-about) now reuses views that only use`select *` on CTEs. Previously, any`select *` anywhere in a view caused a rebuild. Views that use`select *` directly on a`ref()` or`source()` still force a rebuild, because dbt cannot safely determine the output columns at parse time. For more information, refer to[Views with `select *`](/faqs/State/views-rebuilt#views-with-select) .
 - **Enhancement:** dbt State now fetches table metadata in the background at the start of each run, so execution doesn't stall. Any node that is ready to skip or clone proceeds immediately, without waiting for the fetch to complete. Previously, dbt waited for the entire metadata fetch to complete before any node could execute. For more details, refer to[About dbt State](/docs/deploy/dbt-state-about) .
 - **Enhancement:** On Snowflake, when[`metadata_warehouse`](/reference/resource-configs/metadata-warehouse) is configured, dbt State now issues multiple, individual queries (one per schema) in parallel on the dedicated warehouse — faster than the single, consolidated query dbt runs by default. Without a dedicated warehouse, dbt now emits a warning if the metadata fetch takes longer than 15 seconds.
@@ -157,7 +176,7 @@ To simplify the docs experience, clarify availability, and make it easier to fin
 - **Enhancement** : You can[download OpenTelemetry (OTel) logs](/docs/deploy/run-visibility#access-logs) for individual dbt command steps in Fusion job runs.
 - **Enhancement** : You can now configure[dbt State](/docs/deploy/dbt-state-about) for the Studio IDE directly in the dbt platform UI — either as a team-wide default on your development environment, or as a personal override. For more information, refer to[Enabling dbt State in Studio](/docs/deploy/dbt-state-enable-studio) .
 - **New:**[Model query history](/docs/explore/model-query-history) for Redshift and Databricks is now generally available (GA).
-- **Behavior change:** On September 1, 2026, several behavior change flags on the dbt platform**Latest** release track will reach maturity (enabled by default). Refer to[Flags reaching maturity](/reference/global-configs/behavior-changes#flags-reaching-maturity) to see which flags may affect your project and how to opt out before then.
+- **Behavior change:** On September 1, 2026, several behavior change flags on the dbt platform**Latest** release track will reach maturity (enabled by default). Refer to[About behavior changes](/reference/global-configs/behavior-changes) to see which flags may affect your project and how to opt out before then.
 - **Beta:** The dbt Fusion engine now supports the Salesforce Data 360 connection in the dbt platform. For more information, refer to[Connect Salesforce Data 360](/docs/platform/connect-data-platform/connect-salesforce) .
 - **Private beta** : The[Analyst read](/docs/platform/manage-access/enterprise-permissions#analyst-read) permission set is available for Enterprise plans.
   - Analyst read is a project-level permission set that provides read-only access to analyze dbt models and project resources. The OAuth integration that lets read-only users connect to analysis features (such as the [dbt MCP server](/docs/dbt-ai/about-mcp) ) is available to use, while the Analyst read permission set and read-only permission changes are in private beta. To enable them, contact your account manager.
@@ -187,7 +206,7 @@ The following features are new or enhanced as part of dbt Labs announcements at 
   - **Behavior change** : State-aware orchestration is no longer being enabled for new customers. Refer to[Migrate to dbt State](/docs/deploy/dbt-state-migration) for more information.
 - 
 **New** : dbt Wizard is available in dbt platform as a public preview. Introducing dbt Wizard CLI as a public beta. Purpose-built for agentic governed data development in dbt, dbt Wizard understands your project through a[native metadata engine](/docs/dbt-ai/wizard-how-it-works#native-metadata-engine) , unlike general-purpose coding agents.
-  - **New** :[Support for Anthropic as a BYOK provider for dbt AI](/docs/platform/enable-dbt-ai#configure-your-ai-provider) .
+  - **New** :[Support for Anthropic as a BYOK provider for dbt AI](/docs/platform/manage-dbt-ai#configure-ai-provider) .
   - **New** :[`dbt login`](/reference/commands/login?version=2.0) is a new CLI command available in dbt Core 2.0 and later. It opens browser-based authentication and shares your login state across the CLI, dbt VS Code extension, dbt State, and dbt Wizard CLI with no separate sign-in flows needed.
 - 
 **New:** OAuth client registrations now accept custom-scheme redirect URIs (for example,`cursor://` or`vscode://` ), so you can build native app OAuth integrations with Cursor and VS Code.

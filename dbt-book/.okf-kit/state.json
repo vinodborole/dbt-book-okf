@@ -2,7 +2,7 @@
   "generator": "okf-kit",
   "okf_version": "0.1",
   "root_url": "https://docs.getdbt.com/docs/introduction",
-  "updated_at": "2026-08-31T12:02:36.820908+00:00",
+  "updated_at": "2026-09-07T10:56:44.129741+00:00",
   "config": {
     "max_depth": 3,
     "max_pages": 90,
@@ -23,12 +23,6 @@
       "url": "https://docs.getdbt.com/docs/about-setup",
       "title": "dbt setup and installation | dbt Developer Hub",
       "hash": "5b3343ca32dbb02b52cbfa93e6c8269cd1b63edd885a50f9c1f0bf6a2d010783"
-    },
-    {
-      "path": "pages/docs/build/about-static-analysis.md",
-      "url": "https://docs.getdbt.com/docs/build/about-static-analysis",
-      "title": "About static analysis | dbt Developer Hub",
-      "hash": "b91d5c7c37538b69de64f9a7444e7ea8e70ec28304e4d73e3014a7db91fdb96a"
     },
     {
       "path": "pages/docs/build/data-tests.md",
@@ -88,7 +82,7 @@
       "path": "pages/docs/dbt-ai/about-dbt-ai.md",
       "url": "https://docs.getdbt.com/docs/dbt-ai/about-dbt-ai",
       "title": "About AI and dbt | dbt Developer Hub",
-      "hash": "4de6391691de9443fa2968f4d506364e94685b28da22b9fbf1974ad5ea0bcf89"
+      "hash": "1d898e871802b0ef96fe4eafd858063fc07ef5853075d51bc6ddfa5791ebbcf2"
     },
     {
       "path": "pages/docs/dbt-ai/about-mcp.md",
@@ -100,19 +94,37 @@
       "path": "pages/docs/dbt-ai/copilot-overview.md",
       "url": "https://docs.getdbt.com/docs/dbt-ai/copilot-overview",
       "title": "dbt Copilot | dbt Developer Hub",
-      "hash": "bb6cd4c151e63b6eb8307914612ca4f9dddb401d65934d4d2b4ea81679f48e6c"
+      "hash": "eeefcaff2089c4852a67c2aaf9176345b749c405d336e760eedcfe0a7a8f6e87"
     },
     {
       "path": "pages/docs/dbt-ai/dbt-ai-faqs.md",
       "url": "https://docs.getdbt.com/docs/dbt-ai/dbt-ai-faqs",
       "title": "dbt AI FAQs | dbt Developer Hub",
-      "hash": "6d6fa2cad8c6a6fc242d6fd4505184a3174a2f7cf469bce439ebaa7b73661719"
+      "hash": "8ca8da83d31f472bfb05345ca4443a8f48fe271ec894a77cde0825f74fb56591"
     },
     {
       "path": "pages/docs/dbt-ai/mcp-available-tools.md",
       "url": "https://docs.getdbt.com/docs/dbt-ai/mcp-available-tools",
       "title": "Available tools | dbt Developer Hub",
-      "hash": "15a82ac83d5dcbb7fe57ec6d6cd8ac4385a5019e760484415e0c81d968543ac1"
+      "hash": "a42a44c374ec2c50aedcf8260a0c89a9250c67430e0f26ac50c595d802ebbc71"
+    },
+    {
+      "path": "pages/docs/dbt-ai/pricing-billing/trial-and-billing.md",
+      "url": "https://docs.getdbt.com/docs/dbt-ai/pricing-billing/trial-and-billing",
+      "title": "Trial and billing | dbt Developer Hub",
+      "hash": "37cfb65e901d8a2a9fcb9bb099dbeaced445c0c9a413f7f255cb2875258d75ea"
+    },
+    {
+      "path": "pages/docs/dbt-ai/wizard-billing-faqs.md",
+      "url": "https://docs.getdbt.com/docs/dbt-ai/wizard-billing-faqs",
+      "title": "dbt Wizard billing and AI access FAQs | dbt Developer Hub",
+      "hash": "b80af7694254a1328558a1b7c756f16406f41534e6231a102b0880597abaea1b"
+    },
+    {
+      "path": "pages/docs/dbt-ai/wizard-ide.md",
+      "url": "https://docs.getdbt.com/docs/dbt-ai/wizard-ide",
+      "title": "dbt Wizard in Studio IDE | dbt Developer Hub",
+      "hash": "0749c381a050811991d8a616d54fe3c19b17596900e8dd9b4e1aace4d6e098e1"
     },
     {
       "path": "pages/docs/dbt-apis/admin-api.md",
@@ -208,7 +220,7 @@
       "path": "pages/docs/dbt-versions/2025-release-notes.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/2025-release-notes",
       "title": "2025 dbt platform release notes | dbt Developer Hub",
-      "hash": "739b64c415b5c4e8f30dcba110d30de25c3b58ed0c2e5917f0ecb05ae6aafca8"
+      "hash": "2745e3d2d426ec0dc53824ae6b0231b4da95e9dc72f1cfda6cb7a1275589aa1d"
     },
     {
       "path": "pages/docs/dbt-versions/about-versions.md",
@@ -250,7 +262,7 @@
       "path": "pages/docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2",
       "title": "Upgrading to v2 | dbt Developer Hub",
-      "hash": "8b71fc69a34e564fc38528712252aef4e4b7d4787b8f385c2b31fb4ec80a8f30"
+      "hash": "4eafe78139ce5a5abe8ff40a90a27f6ee5fce1a4c2268fe59da84117928d4405"
     },
     {
       "path": "pages/docs/dbt-versions/dbt-version-compatibility.md",
@@ -274,7 +286,7 @@
       "path": "pages/docs/dbt-versions/release-notes.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/release-notes",
       "title": "dbt release notes | dbt Developer Hub",
-      "hash": "9175317df6b99896c1a279fd017dbc3335db9eca84416be926a2c851c18a6bf9"
+      "hash": "92b4d9db837cb651b561241af41c59e133334b1e3e01617e91e03d90081169eb"
     },
     {
       "path": "pages/docs/dbt-versions/release-notes/dbt-cloud-changelog-2019-2020.md",
@@ -292,13 +304,7 @@
       "path": "pages/docs/dbt-versions/upgrade-dbt-platform-version.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version",
       "title": "Upgrade versions in dbt platform | dbt Developer Hub",
-      "hash": "af9d3299839e66788c75bdc1462987757d58bd56a1d0d995116c605d3f56dd78"
-    },
-    {
-      "path": "pages/docs/dbt/dbt-availability-q-92ffbeeb.md",
-      "url": "https://docs.getdbt.com/docs/dbt/dbt-availability?version=2.0",
-      "title": "Feature availability | dbt Developer Hub",
-      "hash": "094641b9f068bd9281e22b098c8bb0f8f626996aa8b262dde2aeed04821c8ee8"
+      "hash": "e01e4f34c5f98201bd977aae7b874ca1b4edd40debc84487b5cb6ab23b376757"
     },
     {
       "path": "pages/docs/dbt/dbt-availability.md",
@@ -310,7 +316,13 @@
       "path": "pages/docs/dbt/dbt-releases.md",
       "url": "https://docs.getdbt.com/docs/dbt/dbt-releases",
       "title": "dbt-releases | dbt Developer Hub",
-      "hash": "028a7b33ec0a8f70e7e13afeba71dfa0f662e503629bb20b00e6da9821b3557c"
+      "hash": "4c87979aa31ed6a986202d7bc36d8a056d715a305625e7044ba69e57f0b0892a"
+    },
+    {
+      "path": "pages/docs/dbt/get-started-dbt-q-aa44a64e.md",
+      "url": "https://docs.getdbt.com/docs/dbt/get-started-dbt?version=2",
+      "title": "Get started with dbt | dbt Developer Hub",
+      "hash": "060f83a54b6941ffc20062bf3809affb4e30ce9a1770d38c217d61f294468d61"
     },
     {
       "path": "pages/docs/dbt/get-started-dbt.md",
@@ -322,31 +334,37 @@
       "path": "pages/docs/dbt/supported-features.md",
       "url": "https://docs.getdbt.com/docs/dbt/supported-features",
       "title": "Supported features | dbt Developer Hub",
-      "hash": "506e8c53f2e9988f85e691eb516ed23d75ab958c236f0679e4379835c4558fb8"
+      "hash": "c09919de5620f58f5a99f5721cb2aa8e81c613f2f6ffa4bd78b077056bb5aa55"
     },
     {
       "path": "pages/docs/deploy/dbt-state-about.md",
       "url": "https://docs.getdbt.com/docs/deploy/dbt-state-about",
       "title": "About dbt State | dbt Developer Hub",
-      "hash": "d750c04cdf9a837e8c09d72671e1d914433a412af18a507545c3e38ab2e89b71"
-    },
-    {
-      "path": "pages/docs/deploy/dbt-state-enable-jobs.md",
-      "url": "https://docs.getdbt.com/docs/deploy/dbt-state-enable-jobs",
-      "title": "Enabling dbt State on individual jobs | dbt Developer Hub",
-      "hash": "aa4f6bfc46700a344515e6f85050cb9d131b5fd630c77d930ee22bf3ea2c89b7"
+      "hash": "49dc04d8158191cb2da95fe53174c5befaa38471b872f76ce0bb1846c6a50e44"
     },
     {
       "path": "pages/docs/deploy/dbt-state-interface.md",
       "url": "https://docs.getdbt.com/docs/deploy/dbt-state-interface",
       "title": "Monitoring dbt State activity in dbt platform | dbt Developer Hub",
-      "hash": "a4c50cb20f5c2f8a8bdb12ad8cd9b4a33359c4ee9b15b2a21c6678b1b4568ec0"
+      "hash": "502599c2beee574144215aacef96f885352f396c59f0302f6a2aa1dcc9ff5562"
+    },
+    {
+      "path": "pages/docs/deploy/dbt-state-setup-q-e8a43e00.md",
+      "url": "https://docs.getdbt.com/docs/deploy/dbt-state-setup?type=platform-signup",
+      "title": "Setting up dbt State | dbt Developer Hub",
+      "hash": "ed799a78b39a169611a9ecd150926d5fca1f952ed11fc8f74a8dc13212fe705e"
+    },
+    {
+      "path": "pages/docs/deploy/dbt-state-setup.md",
+      "url": "https://docs.getdbt.com/docs/deploy/dbt-state-setup",
+      "title": "Setting up dbt State | dbt Developer Hub",
+      "hash": "ed799a78b39a169611a9ecd150926d5fca1f952ed11fc8f74a8dc13212fe705e"
     },
     {
       "path": "pages/docs/deploy/dbt-state-trial.md",
       "url": "https://docs.getdbt.com/docs/deploy/dbt-state-trial",
       "title": "dbt State trial and billing | dbt Developer Hub",
-      "hash": "a5b8efd44483f07effd874596af9d09151e05380888c956d31c9a1fb6aa4728c"
+      "hash": "e7b3342554423c5df088cc4f652e66012ed17d190addaed1c48e614021843493"
     },
     {
       "path": "pages/docs/deploy/deploy-environments.md",
@@ -364,13 +382,13 @@
       "path": "pages/docs/deploy/hybrid-projects.md",
       "url": "https://docs.getdbt.com/docs/deploy/hybrid-projects",
       "title": "About Hybrid projects | dbt Developer Hub",
-      "hash": "1ed481282c5ad45a55acf566efee9c354d98ca8622752925c6f87273d12c535a"
+      "hash": "7dc881f141e3133bf8cf2192048eeac856125244c1108faa1ab04e6b073f760a"
     },
     {
       "path": "pages/docs/deploy/run-visibility.md",
       "url": "https://docs.getdbt.com/docs/deploy/run-visibility",
       "title": "Run visibility | dbt Developer Hub",
-      "hash": "fc98fa6db64c17ea8c09506c0d0e3fead039228222d99939ed627a25bf6f7c20"
+      "hash": "4806995fc0c4a3bcf6e903b79b326bdeb5c6b868cefa6811d53f9a5dd403a645"
     },
     {
       "path": "pages/docs/deploy/webhooks.md",
@@ -383,18 +401,6 @@
       "url": "https://docs.getdbt.com/docs/explore/cost-insights",
       "title": "Cost Insights in the dbt platform | dbt Developer Hub",
       "hash": "684825104d1d22113df447d33588a6a3a87b8dafc12cc829631025ebeef1b892"
-    },
-    {
-      "path": "pages/docs/explore/explore-cost-data.md",
-      "url": "https://docs.getdbt.com/docs/explore/explore-cost-data",
-      "title": "Explore cost data | dbt Developer Hub",
-      "hash": "3a80a2f35829b80b6d0269b7e6be3f77b65bb2793b2300a3fd5ed75d6134e054"
-    },
-    {
-      "path": "pages/docs/explore/explore-projects.md",
-      "url": "https://docs.getdbt.com/docs/explore/explore-projects",
-      "title": "Discover data with Catalog | dbt Developer Hub",
-      "hash": "40dcff2d00b188d5ed2459604d6f93f450d729c4c0b11c2f75f8d02a9debfc79"
     },
     {
       "path": "pages/docs/explore/explore-your-data.md",
@@ -412,7 +418,7 @@
       "path": "pages/docs/faqs.md",
       "url": "https://docs.getdbt.com/docs/faqs",
       "title": "Frequently asked questions | dbt Developer Hub",
-      "hash": "25e18b82ec7917ece98348a58326f696eb1f2d8fab34b11cfacf4d989e620378"
+      "hash": "ea13219e81759380e8f6449d975bf3abdcdcd5076317a3e18bae5b74710bc33c"
     },
     {
       "path": "pages/docs/get-started-dbt.md",
@@ -424,19 +430,13 @@
       "path": "pages/docs/introduction.md",
       "url": "https://docs.getdbt.com/docs/introduction",
       "title": "What is dbt? | dbt Developer Hub",
-      "hash": "d6307b6615691711963f9919b01becae150dec876a07155d9a8b1f2e200cd057"
+      "hash": "b8ba2fdc937903d8a1533a9fd248eb66d6172c95b1ec741603169fd77b8c3dfd"
     },
     {
       "path": "pages/docs/local/connect-data-platform/bigquery-setup.md",
       "url": "https://docs.getdbt.com/docs/local/connect-data-platform/bigquery-setup",
       "title": "BigQuery | dbt Developer Hub",
       "hash": "c8314e36bdba86190746e49f136115011821dafa77ee01629828d0a739766a8f"
-    },
-    {
-      "path": "pages/docs/local/dbt-networking-requirements.md",
-      "url": "https://docs.getdbt.com/docs/local/dbt-networking-requirements",
-      "title": "dbt v2 networking requirements | dbt Developer Hub",
-      "hash": "919e1719c2696566857b08052f3378a354d4da4880f76eb605df19a35a77377b"
     },
     {
       "path": "pages/docs/local/install-dbt-q-4efcecb7.md",
@@ -454,7 +454,7 @@
       "path": "pages/docs/local/install-dbt-v2.md",
       "url": "https://docs.getdbt.com/docs/local/install-dbt-v2",
       "title": "Install dbt open source v2 | dbt Developer Hub",
-      "hash": "8a6c840bcc9955a62b6765f1927b5204d8da64a4e07213b0b07385eda70c30ad"
+      "hash": "881802b4a81ee63a2b638675d082bd5d27335f8ecb0a9ed7e5135d847e7ecf2b"
     },
     {
       "path": "pages/docs/local/install-dbt.md",
@@ -499,34 +499,40 @@
       "hash": "253048bab39ce4189d2f43f29067463ce45d08e632a396c6f541ca4c23ad18f3"
     },
     {
-      "path": "pages/docs/platform/manage-access/redshift-external-oauth.md",
-      "url": "https://docs.getdbt.com/docs/platform/manage-access/redshift-external-oauth",
-      "title": "Set up external OAuth for Redshift | dbt Developer Hub",
-      "hash": "2479e163d46941f93560344c9780e2fcf12c30a044138dce8b07254f4e14a36f"
+      "path": "pages/docs/platform/manage-dbt-ai.md",
+      "url": "https://docs.getdbt.com/docs/platform/manage-dbt-ai",
+      "title": "Manage AI features in dbt platform | dbt Developer Hub",
+      "hash": "028d1ff28138a5f4f8d88f5878b6f3043acad356ea1f2f12eeb4db17df270a5a"
     },
     {
       "path": "pages/docs/platform/studio-ide/develop-in-studio.md",
       "url": "https://docs.getdbt.com/docs/platform/studio-ide/develop-in-studio",
       "title": "About the Studio IDE | dbt Developer Hub",
-      "hash": "e95a9dff000d05debd8f767b0bd307740ed20fb467f712c629fb993b84704698"
+      "hash": "e41abf3e7c513435ab942feb0de5528f7f4fb30fab50c1b26298175e3a57f61b"
     },
     {
       "path": "pages/docs/platform/wizard-home.md",
       "url": "https://docs.getdbt.com/docs/platform/wizard-home",
       "title": "dbt Wizard home tab | dbt Developer Hub",
-      "hash": "253d06be4d48fad7fc8820a21a5ce66c47e93d9ce566e5a6e0c7afdfcbe4797f"
+      "hash": "191022bb28d40b28ca8ee39e6e843a2891bdedfbd862c17a837a621b7cae83bd"
     },
     {
       "path": "pages/docs/platform/wizard-overview.md",
       "url": "https://docs.getdbt.com/docs/platform/wizard-overview",
       "title": "Overview of dbt Wizard | dbt Developer Hub",
-      "hash": "7500ac4ece56ba9cc9d50e9e87deadecd3d8e89c3252c9a7e23f6b155e704e27"
+      "hash": "768107aa111025bcd00daac99bbaf348cdf9f110844eccc0a324e7d1297a0af8"
     },
     {
       "path": "pages/docs/platform/wizard-platform.md",
       "url": "https://docs.getdbt.com/docs/platform/wizard-platform",
       "title": "About dbt Wizard in the dbt platform | dbt Developer Hub",
-      "hash": "7371da9b7c64874cdb1dbb33dc18621b9e3ea9b1f5e02f33c272c32f416be0a7"
+      "hash": "1787915b3beed829505269cc8e244ce63707c8a3cf5a27785e572720a754e9c0"
+    },
+    {
+      "path": "pages/docs/platform/wizard-read-only-users.md",
+      "url": "https://docs.getdbt.com/docs/platform/wizard-read-only-users",
+      "title": "Invite read-only users to dbt Wizard | dbt Developer Hub",
+      "hash": "ea4835fd0ffc0ce294fa1bd84b9275ee36047122d5ac199c42e0d9c2bd5f391f"
     },
     {
       "path": "pages/docs/supported-data-platforms.md",
@@ -539,12 +545,6 @@
       "url": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl",
       "title": "dbt Semantic Layer | dbt Developer Hub",
       "hash": "4895d9b29c5646b4e7d366408b7df9ec893eb483fe96b6b5eb077bd1457c4d0a"
-    },
-    {
-      "path": "pages/docs/use-dbt-semantic-layer/setup-sl.md",
-      "url": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/setup-sl",
-      "title": "Administer the Semantic Layer | dbt Developer Hub",
-      "hash": "53fc93bdfa8e84e675524c463b210107ed0574a3d5ba5ea5ce23f41bbbb70f0d"
     }
   ],
   "edges": [
@@ -559,10 +559,6 @@
     [
       "pages/docs/about-dbt-extension.md",
       "pages/docs/dbt/supported-features.md"
-    ],
-    [
-      "pages/docs/about-dbt-extension.md",
-      "pages/docs/explore/explore-projects.md"
     ],
     [
       "pages/docs/about-dbt-extension.md",
@@ -583,22 +579,6 @@
     [
       "pages/docs/about-setup.md",
       "pages/docs/platform/about-platform/dbt-platform-features.md"
-    ],
-    [
-      "pages/docs/build/about-static-analysis.md",
-      "pages/docs/about-dbt-extension.md"
-    ],
-    [
-      "pages/docs/build/about-static-analysis.md",
-      "pages/docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md"
-    ],
-    [
-      "pages/docs/build/about-static-analysis.md",
-      "pages/docs/dbt/supported-features.md"
-    ],
-    [
-      "pages/docs/build/about-static-analysis.md",
-      "pages/docs/local/install-dbt.md"
     ],
     [
       "pages/docs/build/data-tests.md",
@@ -623,10 +603,6 @@
     [
       "pages/docs/build/documentation.md",
       "pages/docs/dbt-versions/product-lifecycles.md"
-    ],
-    [
-      "pages/docs/build/documentation.md",
-      "pages/docs/explore/explore-projects.md"
     ],
     [
       "pages/docs/build/documentation.md",
@@ -714,6 +690,10 @@
     ],
     [
       "pages/docs/dbt-ai/about-dbt-ai.md",
+      "pages/docs/dbt-ai/wizard-billing-faqs.md"
+    ],
+    [
+      "pages/docs/dbt-ai/about-dbt-ai.md",
       "pages/docs/platform/wizard-overview.md"
     ],
     [
@@ -750,6 +730,14 @@
     ],
     [
       "pages/docs/dbt-ai/copilot-overview.md",
+      "pages/docs/dbt-ai/wizard-billing-faqs.md"
+    ],
+    [
+      "pages/docs/dbt-ai/copilot-overview.md",
+      "pages/docs/platform/manage-dbt-ai.md"
+    ],
+    [
+      "pages/docs/dbt-ai/copilot-overview.md",
       "pages/docs/platform/wizard-overview.md"
     ],
     [
@@ -762,11 +750,79 @@
     ],
     [
       "pages/docs/dbt-ai/dbt-ai-faqs.md",
+      "pages/docs/dbt-ai/wizard-billing-faqs.md"
+    ],
+    [
+      "pages/docs/dbt-ai/dbt-ai-faqs.md",
+      "pages/docs/dbt-ai/wizard-ide.md"
+    ],
+    [
+      "pages/docs/dbt-ai/dbt-ai-faqs.md",
+      "pages/docs/platform/manage-dbt-ai.md"
+    ],
+    [
+      "pages/docs/dbt-ai/dbt-ai-faqs.md",
       "pages/docs/platform/wizard-home.md"
     ],
     [
       "pages/docs/dbt-ai/mcp-available-tools.md",
+      "pages/docs/platform/manage-dbt-ai.md"
+    ],
+    [
+      "pages/docs/dbt-ai/mcp-available-tools.md",
       "pages/docs/use-dbt-semantic-layer/dbt-sl.md"
+    ],
+    [
+      "pages/docs/dbt-ai/pricing-billing/trial-and-billing.md",
+      "pages/docs/dbt-ai/wizard-billing-faqs.md"
+    ],
+    [
+      "pages/docs/dbt-ai/pricing-billing/trial-and-billing.md",
+      "pages/docs/deploy/dbt-state-about.md"
+    ],
+    [
+      "pages/docs/dbt-ai/wizard-billing-faqs.md",
+      "pages/docs/dbt-ai/wizard-ide.md"
+    ],
+    [
+      "pages/docs/dbt-ai/wizard-billing-faqs.md",
+      "pages/docs/platform/manage-dbt-ai.md"
+    ],
+    [
+      "pages/docs/dbt-ai/wizard-billing-faqs.md",
+      "pages/docs/platform/wizard-read-only-users.md"
+    ],
+    [
+      "pages/docs/dbt-ai/wizard-ide.md",
+      "pages/docs/dbt-ai/about-dbt-ai.md"
+    ],
+    [
+      "pages/docs/dbt-ai/wizard-ide.md",
+      "pages/docs/dbt-ai/mcp-available-tools.md"
+    ],
+    [
+      "pages/docs/dbt-ai/wizard-ide.md",
+      "pages/docs/dbt-ai/pricing-billing/trial-and-billing.md"
+    ],
+    [
+      "pages/docs/dbt-ai/wizard-ide.md",
+      "pages/docs/dbt-ai/wizard-billing-faqs.md"
+    ],
+    [
+      "pages/docs/dbt-ai/wizard-ide.md",
+      "pages/docs/platform/manage-dbt-ai.md"
+    ],
+    [
+      "pages/docs/dbt-ai/wizard-ide.md",
+      "pages/docs/platform/studio-ide/develop-in-studio.md"
+    ],
+    [
+      "pages/docs/dbt-ai/wizard-ide.md",
+      "pages/docs/platform/wizard-home.md"
+    ],
+    [
+      "pages/docs/dbt-ai/wizard-ide.md",
+      "pages/docs/platform/wizard-platform.md"
     ],
     [
       "pages/docs/dbt-apis/admin-api.md",
@@ -879,10 +935,6 @@
     [
       "pages/docs/dbt-apis/user-tokens.md",
       "pages/docs/dbt-apis/service-tokens.md"
-    ],
-    [
-      "pages/docs/dbt-licensing.md",
-      "pages/docs/dbt/dbt-availability-q-92ffbeeb.md"
     ],
     [
       "pages/docs/dbt-licensing.md",
@@ -1030,10 +1082,6 @@
     ],
     [
       "pages/docs/dbt-versions/2023-release-notes.md",
-      "pages/docs/explore/explore-projects.md"
-    ],
-    [
-      "pages/docs/dbt-versions/2023-release-notes.md",
       "pages/docs/platform/account-settings.md"
     ],
     [
@@ -1094,10 +1142,6 @@
     ],
     [
       "pages/docs/dbt-versions/2024-release-notes.md",
-      "pages/docs/explore/explore-projects.md"
-    ],
-    [
-      "pages/docs/dbt-versions/2024-release-notes.md",
       "pages/docs/local/connect-data-platform/bigquery-setup.md"
     ],
     [
@@ -1121,10 +1165,6 @@
       "pages/docs/use-dbt-semantic-layer/dbt-sl.md"
     ],
     [
-      "pages/docs/dbt-versions/2024-release-notes.md",
-      "pages/docs/use-dbt-semantic-layer/setup-sl.md"
-    ],
-    [
       "pages/docs/dbt-versions/2025-release-notes.md",
       "pages/docs/about-dbt-extension.md"
     ],
@@ -1135,6 +1175,10 @@
     [
       "pages/docs/dbt-versions/2025-release-notes.md",
       "pages/docs/dbt-ai/mcp-available-tools.md"
+    ],
+    [
+      "pages/docs/dbt-versions/2025-release-notes.md",
+      "pages/docs/dbt-ai/wizard-ide.md"
     ],
     [
       "pages/docs/dbt-versions/2025-release-notes.md",
@@ -1186,15 +1230,15 @@
     ],
     [
       "pages/docs/dbt-versions/2025-release-notes.md",
+      "pages/docs/platform/manage-dbt-ai.md"
+    ],
+    [
+      "pages/docs/dbt-versions/2025-release-notes.md",
       "pages/docs/platform/wizard-platform.md"
     ],
     [
       "pages/docs/dbt-versions/2025-release-notes.md",
       "pages/docs/use-dbt-semantic-layer/dbt-sl.md"
-    ],
-    [
-      "pages/docs/dbt-versions/2025-release-notes.md",
-      "pages/docs/use-dbt-semantic-layer/setup-sl.md"
     ],
     [
       "pages/docs/dbt-versions/about-versions.md",
@@ -1361,10 +1405,6 @@
       "pages/docs/local/install-dbt.md"
     ],
     [
-      "pages/docs/dbt-versions/dbt-version-compatibility.md",
-      "pages/docs/local/dbt-networking-requirements.md"
-    ],
-    [
       "pages/docs/dbt-versions/experimental-features.md",
       "pages/docs/dbt-versions/product-lifecycles.md"
     ],
@@ -1386,10 +1426,6 @@
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
-      "pages/docs/build/about-static-analysis.md"
-    ],
-    [
-      "pages/docs/dbt-versions/release-notes.md",
       "pages/docs/build/ossie-semantic-models.md"
     ],
     [
@@ -1403,6 +1439,18 @@
     [
       "pages/docs/dbt-versions/release-notes.md",
       "pages/docs/dbt-ai/mcp-available-tools.md"
+    ],
+    [
+      "pages/docs/dbt-versions/release-notes.md",
+      "pages/docs/dbt-ai/pricing-billing/trial-and-billing.md"
+    ],
+    [
+      "pages/docs/dbt-versions/release-notes.md",
+      "pages/docs/dbt-ai/wizard-billing-faqs.md"
+    ],
+    [
+      "pages/docs/dbt-versions/release-notes.md",
+      "pages/docs/dbt-ai/wizard-ide.md"
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
@@ -1438,19 +1486,19 @@
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
-      "pages/docs/dbt/dbt-availability-q-92ffbeeb.md"
-    ],
-    [
-      "pages/docs/dbt-versions/release-notes.md",
       "pages/docs/deploy/dbt-state-about.md"
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
-      "pages/docs/deploy/dbt-state-enable-jobs.md"
+      "pages/docs/deploy/dbt-state-interface.md"
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
-      "pages/docs/deploy/dbt-state-interface.md"
+      "pages/docs/deploy/dbt-state-setup-q-e8a43e00.md"
+    ],
+    [
+      "pages/docs/dbt-versions/release-notes.md",
+      "pages/docs/deploy/dbt-state-setup.md"
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
@@ -1470,23 +1518,11 @@
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
-      "pages/docs/explore/explore-cost-data.md"
-    ],
-    [
-      "pages/docs/dbt-versions/release-notes.md",
-      "pages/docs/explore/explore-projects.md"
-    ],
-    [
-      "pages/docs/dbt-versions/release-notes.md",
       "pages/docs/explore/set-up-cost-insights.md"
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
       "pages/docs/introduction.md"
-    ],
-    [
-      "pages/docs/dbt-versions/release-notes.md",
-      "pages/docs/local/dbt-networking-requirements.md"
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
@@ -1498,7 +1534,7 @@
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
-      "pages/docs/platform/manage-access/redshift-external-oauth.md"
+      "pages/docs/platform/manage-dbt-ai.md"
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
@@ -1514,11 +1550,11 @@
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
-      "pages/docs/use-dbt-semantic-layer/dbt-sl.md"
+      "pages/docs/platform/wizard-read-only-users.md"
     ],
     [
       "pages/docs/dbt-versions/release-notes.md",
-      "pages/docs/use-dbt-semantic-layer/setup-sl.md"
+      "pages/docs/use-dbt-semantic-layer/dbt-sl.md"
     ],
     [
       "pages/docs/dbt-versions/release-notes/dbt-cloud-changelog-2019-2020.md",
@@ -1539,6 +1575,10 @@
     [
       "pages/docs/dbt-versions/release-notes/dbt-cloud-changelog-2021.md",
       "pages/docs/dbt-versions/upgrade-dbt-platform-version.md"
+    ],
+    [
+      "pages/docs/dbt-versions/upgrade-dbt-platform-version.md",
+      "pages/docs/dbt-ai/wizard-ide.md"
     ],
     [
       "pages/docs/dbt-versions/upgrade-dbt-platform-version.md",
@@ -1589,22 +1629,6 @@
       "pages/docs/platform/manage-access/enterprise-permissions.md"
     ],
     [
-      "pages/docs/dbt/dbt-availability-q-92ffbeeb.md",
-      "pages/docs/about-dbt-extension.md"
-    ],
-    [
-      "pages/docs/dbt/dbt-availability-q-92ffbeeb.md",
-      "pages/docs/dbt-versions/upgrade-dbt-platform-version.md"
-    ],
-    [
-      "pages/docs/dbt/dbt-availability-q-92ffbeeb.md",
-      "pages/docs/dbt/dbt-availability.md"
-    ],
-    [
-      "pages/docs/dbt/dbt-availability-q-92ffbeeb.md",
-      "pages/docs/local/install-dbt.md"
-    ],
-    [
       "pages/docs/dbt/dbt-availability.md",
       "pages/docs/about-dbt-extension.md"
     ],
@@ -1631,6 +1655,26 @@
     [
       "pages/docs/dbt/dbt-releases.md",
       "pages/docs/deploy/deploy-environments.md"
+    ],
+    [
+      "pages/docs/dbt/get-started-dbt-q-aa44a64e.md",
+      "pages/docs/about-dbt-extension.md"
+    ],
+    [
+      "pages/docs/dbt/get-started-dbt-q-aa44a64e.md",
+      "pages/docs/dbt-versions/product-lifecycles.md"
+    ],
+    [
+      "pages/docs/dbt/get-started-dbt-q-aa44a64e.md",
+      "pages/docs/dbt/get-started-dbt.md"
+    ],
+    [
+      "pages/docs/dbt/get-started-dbt-q-aa44a64e.md",
+      "pages/docs/introduction.md"
+    ],
+    [
+      "pages/docs/dbt/get-started-dbt-q-aa44a64e.md",
+      "pages/docs/local/install-dbt.md"
     ],
     [
       "pages/docs/dbt/get-started-dbt.md",
@@ -1690,39 +1734,75 @@
     ],
     [
       "pages/docs/deploy/dbt-state-about.md",
-      "pages/docs/deploy/dbt-state-trial.md"
+      "pages/docs/deploy/dbt-state-interface.md"
     ],
     [
-      "pages/docs/deploy/dbt-state-enable-jobs.md",
-      "pages/docs/deploy/dbt-state-about.md"
+      "pages/docs/deploy/dbt-state-about.md",
+      "pages/docs/deploy/dbt-state-setup.md"
     ],
     [
-      "pages/docs/deploy/dbt-state-interface.md",
-      "pages/docs/deploy/dbt-state-about.md"
-    ],
-    [
-      "pages/docs/deploy/dbt-state-interface.md",
+      "pages/docs/deploy/dbt-state-about.md",
       "pages/docs/deploy/dbt-state-trial.md"
     ],
     [
       "pages/docs/deploy/dbt-state-interface.md",
-      "pages/docs/explore/explore-projects.md"
+      "pages/docs/deploy/dbt-state-about.md"
+    ],
+    [
+      "pages/docs/deploy/dbt-state-interface.md",
+      "pages/docs/deploy/dbt-state-setup.md"
+    ],
+    [
+      "pages/docs/deploy/dbt-state-interface.md",
+      "pages/docs/deploy/dbt-state-trial.md"
+    ],
+    [
+      "pages/docs/deploy/dbt-state-setup-q-e8a43e00.md",
+      "pages/docs/dbt-versions.md"
+    ],
+    [
+      "pages/docs/deploy/dbt-state-setup-q-e8a43e00.md",
+      "pages/docs/deploy/dbt-state-about.md"
+    ],
+    [
+      "pages/docs/deploy/dbt-state-setup-q-e8a43e00.md",
+      "pages/docs/deploy/dbt-state-setup.md"
+    ],
+    [
+      "pages/docs/deploy/dbt-state-setup-q-e8a43e00.md",
+      "pages/docs/deploy/dbt-state-trial.md"
+    ],
+    [
+      "pages/docs/deploy/dbt-state-setup-q-e8a43e00.md",
+      "pages/docs/deploy/run-visibility.md"
+    ],
+    [
+      "pages/docs/deploy/dbt-state-setup.md",
+      "pages/docs/dbt-versions.md"
+    ],
+    [
+      "pages/docs/deploy/dbt-state-setup.md",
+      "pages/docs/deploy/dbt-state-about.md"
+    ],
+    [
+      "pages/docs/deploy/dbt-state-setup.md",
+      "pages/docs/deploy/dbt-state-trial.md"
+    ],
+    [
+      "pages/docs/deploy/dbt-state-setup.md",
+      "pages/docs/deploy/run-visibility.md"
     ],
     [
       "pages/docs/deploy/dbt-state-trial.md",
       "pages/docs/deploy/dbt-state-about.md"
     ],
     [
+      "pages/docs/deploy/dbt-state-trial.md",
+      "pages/docs/deploy/dbt-state-setup.md"
+    ],
+    [
       "pages/docs/deploy/deploy-environments.md",
       "pages/docs/dbt-platform-environments.md"
-    ],
-    [
-      "pages/docs/deploy/deploy-environments.md",
-      "pages/docs/explore/explore-projects.md"
-    ],
-    [
-      "pages/docs/deploy/deploy-environments.md",
-      "pages/docs/use-dbt-semantic-layer/setup-sl.md"
     ],
     [
       "pages/docs/deploy/deployments.md",
@@ -1758,15 +1838,11 @@
     ],
     [
       "pages/docs/deploy/hybrid-projects.md",
-      "pages/docs/explore/explore-projects.md"
-    ],
-    [
-      "pages/docs/deploy/hybrid-projects.md",
       "pages/docs/platform/manage-access/enterprise-permissions.md"
     ],
     [
       "pages/docs/deploy/run-visibility.md",
-      "pages/docs/explore/explore-projects.md"
+      "pages/docs/deploy/dbt-state-about.md"
     ],
     [
       "pages/docs/deploy/webhooks.md",
@@ -1782,63 +1858,11 @@
     ],
     [
       "pages/docs/explore/cost-insights.md",
-      "pages/docs/explore/explore-cost-data.md"
-    ],
-    [
-      "pages/docs/explore/cost-insights.md",
       "pages/docs/explore/set-up-cost-insights.md"
-    ],
-    [
-      "pages/docs/explore/explore-cost-data.md",
-      "pages/docs/dbt-versions/product-lifecycles.md"
-    ],
-    [
-      "pages/docs/explore/explore-cost-data.md",
-      "pages/docs/explore/set-up-cost-insights.md"
-    ],
-    [
-      "pages/docs/explore/explore-projects.md",
-      "pages/docs/build/data-tests.md"
-    ],
-    [
-      "pages/docs/explore/explore-projects.md",
-      "pages/docs/build/documentation.md"
-    ],
-    [
-      "pages/docs/explore/explore-projects.md",
-      "pages/docs/build/projects.md"
-    ],
-    [
-      "pages/docs/explore/explore-projects.md",
-      "pages/docs/dbt-apis/discovery-api.md"
-    ],
-    [
-      "pages/docs/explore/explore-projects.md",
-      "pages/docs/deploy/deploy-environments.md"
-    ],
-    [
-      "pages/docs/explore/explore-projects.md",
-      "pages/docs/deploy/deployments.md"
-    ],
-    [
-      "pages/docs/explore/explore-projects.md",
-      "pages/docs/deploy/hybrid-projects.md"
-    ],
-    [
-      "pages/docs/explore/explore-projects.md",
-      "pages/docs/platform/manage-access/enterprise-permissions.md"
-    ],
-    [
-      "pages/docs/explore/explore-projects.md",
-      "pages/docs/platform/studio-ide/develop-in-studio.md"
     ],
     [
       "pages/docs/explore/explore-your-data.md",
       "pages/docs/explore/cost-insights.md"
-    ],
-    [
-      "pages/docs/explore/explore-your-data.md",
-      "pages/docs/explore/explore-projects.md"
     ],
     [
       "pages/docs/explore/explore-your-data.md",
@@ -1854,7 +1878,7 @@
     ],
     [
       "pages/docs/explore/set-up-cost-insights.md",
-      "pages/docs/explore/explore-cost-data.md"
+      "pages/docs/deploy/dbt-state-setup.md"
     ],
     [
       "pages/docs/explore/set-up-cost-insights.md",
@@ -1867,6 +1891,10 @@
     [
       "pages/docs/get-started-dbt.md",
       "pages/docs/dbt-ai/about-dbt-ai.md"
+    ],
+    [
+      "pages/docs/get-started-dbt.md",
+      "pages/docs/dbt-ai/wizard-ide.md"
     ],
     [
       "pages/docs/get-started-dbt.md",
@@ -1961,18 +1989,6 @@
       "pages/docs/platform/wizard-overview.md"
     ],
     [
-      "pages/docs/local/dbt-networking-requirements.md",
-      "pages/docs/dbt-versions/dbt-version-compatibility.md"
-    ],
-    [
-      "pages/docs/local/dbt-networking-requirements.md",
-      "pages/docs/dbt/supported-features.md"
-    ],
-    [
-      "pages/docs/local/dbt-networking-requirements.md",
-      "pages/docs/platform/about-platform/dbt-platform-features.md"
-    ],
-    [
       "pages/docs/local/install-dbt-q-4efcecb7.md",
       "pages/docs/about-dbt-extension.md"
     ],
@@ -2065,10 +2081,6 @@
       "pages/docs/local/install-dbt-v2.md"
     ],
     [
-      "pages/docs/mesh/about-mesh.md",
-      "pages/docs/explore/explore-projects.md"
-    ],
-    [
       "pages/docs/platform-integrations/overview.md",
       "pages/docs/about-dbt-extension.md"
     ],
@@ -2099,10 +2111,6 @@
     [
       "pages/docs/platform/about-platform/dbt-platform-features.md",
       "pages/docs/explore/cost-insights.md"
-    ],
-    [
-      "pages/docs/platform/about-platform/dbt-platform-features.md",
-      "pages/docs/explore/explore-projects.md"
     ],
     [
       "pages/docs/platform/about-platform/dbt-platform-features.md",
@@ -2145,12 +2153,44 @@
       "pages/docs/explore/set-up-cost-insights.md"
     ],
     [
-      "pages/docs/platform/manage-access/redshift-external-oauth.md",
-      "pages/docs/platform/manage-access/enterprise-permissions.md"
+      "pages/docs/platform/manage-access/enterprise-permissions.md",
+      "pages/docs/platform/wizard-home.md"
+    ],
+    [
+      "pages/docs/platform/manage-access/enterprise-permissions.md",
+      "pages/docs/platform/wizard-read-only-users.md"
+    ],
+    [
+      "pages/docs/platform/manage-dbt-ai.md",
+      "pages/docs/dbt-ai/copilot-overview.md"
+    ],
+    [
+      "pages/docs/platform/manage-dbt-ai.md",
+      "pages/docs/dbt-ai/dbt-ai-faqs.md"
+    ],
+    [
+      "pages/docs/platform/manage-dbt-ai.md",
+      "pages/docs/dbt-ai/pricing-billing/trial-and-billing.md"
+    ],
+    [
+      "pages/docs/platform/manage-dbt-ai.md",
+      "pages/docs/dbt-versions/dbt-release-tracks.md"
+    ],
+    [
+      "pages/docs/platform/manage-dbt-ai.md",
+      "pages/docs/platform/wizard-platform.md"
     ],
     [
       "pages/docs/platform/studio-ide/develop-in-studio.md",
       "pages/docs/dbt-ai/dbt-ai-faqs.md"
+    ],
+    [
+      "pages/docs/platform/studio-ide/develop-in-studio.md",
+      "pages/docs/dbt-ai/wizard-billing-faqs.md"
+    ],
+    [
+      "pages/docs/platform/studio-ide/develop-in-studio.md",
+      "pages/docs/dbt-ai/wizard-ide.md"
     ],
     [
       "pages/docs/platform/studio-ide/develop-in-studio.md",
@@ -2178,7 +2218,23 @@
     ],
     [
       "pages/docs/platform/wizard-home.md",
+      "pages/docs/dbt-ai/pricing-billing/trial-and-billing.md"
+    ],
+    [
+      "pages/docs/platform/wizard-home.md",
+      "pages/docs/dbt-ai/wizard-billing-faqs.md"
+    ],
+    [
+      "pages/docs/platform/wizard-home.md",
+      "pages/docs/dbt-ai/wizard-ide.md"
+    ],
+    [
+      "pages/docs/platform/wizard-home.md",
       "pages/docs/dbt-versions/experimental-features.md"
+    ],
+    [
+      "pages/docs/platform/wizard-home.md",
+      "pages/docs/platform/manage-dbt-ai.md"
     ],
     [
       "pages/docs/platform/wizard-home.md",
@@ -2189,8 +2245,20 @@
       "pages/docs/platform/wizard-platform.md"
     ],
     [
+      "pages/docs/platform/wizard-home.md",
+      "pages/docs/platform/wizard-read-only-users.md"
+    ],
+    [
       "pages/docs/platform/wizard-overview.md",
       "pages/docs/dbt-ai/dbt-ai-faqs.md"
+    ],
+    [
+      "pages/docs/platform/wizard-overview.md",
+      "pages/docs/dbt-ai/pricing-billing/trial-and-billing.md"
+    ],
+    [
+      "pages/docs/platform/wizard-overview.md",
+      "pages/docs/dbt-ai/wizard-ide.md"
     ],
     [
       "pages/docs/platform/wizard-overview.md",
@@ -2202,54 +2270,78 @@
     ],
     [
       "pages/docs/platform/wizard-overview.md",
-      "pages/docs/local/install-dbt.md"
+      "pages/docs/platform/manage-dbt-ai.md"
     ],
     [
       "pages/docs/platform/wizard-overview.md",
       "pages/docs/platform/wizard-home.md"
     ],
     [
+      "pages/docs/platform/wizard-overview.md",
+      "pages/docs/platform/wizard-read-only-users.md"
+    ],
+    [
       "pages/docs/platform/wizard-platform.md",
+      "pages/docs/dbt-ai/copilot-overview.md"
+    ],
+    [
+      "pages/docs/platform/wizard-platform.md",
+      "pages/docs/dbt-ai/dbt-ai-faqs.md"
+    ],
+    [
+      "pages/docs/platform/wizard-platform.md",
+      "pages/docs/dbt-ai/pricing-billing/trial-and-billing.md"
+    ],
+    [
+      "pages/docs/platform/wizard-platform.md",
+      "pages/docs/dbt-ai/wizard-billing-faqs.md"
+    ],
+    [
+      "pages/docs/platform/wizard-platform.md",
+      "pages/docs/dbt-ai/wizard-ide.md"
+    ],
+    [
+      "pages/docs/platform/wizard-platform.md",
+      "pages/docs/platform/manage-dbt-ai.md"
+    ],
+    [
+      "pages/docs/platform/wizard-platform.md",
+      "pages/docs/platform/wizard-home.md"
+    ],
+    [
+      "pages/docs/platform/wizard-platform.md",
+      "pages/docs/platform/wizard-read-only-users.md"
+    ],
+    [
+      "pages/docs/platform/wizard-read-only-users.md",
+      "pages/docs/dbt-ai/wizard-billing-faqs.md"
+    ],
+    [
+      "pages/docs/platform/wizard-read-only-users.md",
+      "pages/docs/dbt-ai/wizard-ide.md"
+    ],
+    [
+      "pages/docs/platform/wizard-read-only-users.md",
+      "pages/docs/platform/manage-access/enterprise-permissions.md"
+    ],
+    [
+      "pages/docs/platform/wizard-read-only-users.md",
+      "pages/docs/platform/manage-dbt-ai.md"
+    ],
+    [
+      "pages/docs/platform/wizard-read-only-users.md",
       "pages/docs/platform/wizard-home.md"
     ],
     [
       "pages/docs/use-dbt-semantic-layer/dbt-sl.md",
       "pages/docs/dbt-apis/sl-api-overview.md"
-    ],
-    [
-      "pages/docs/use-dbt-semantic-layer/dbt-sl.md",
-      "pages/docs/use-dbt-semantic-layer/setup-sl.md"
-    ],
-    [
-      "pages/docs/use-dbt-semantic-layer/setup-sl.md",
-      "pages/docs/dbt-apis/service-tokens.md"
-    ],
-    [
-      "pages/docs/use-dbt-semantic-layer/setup-sl.md",
-      "pages/docs/dbt-apis/sl-api-overview.md"
-    ],
-    [
-      "pages/docs/use-dbt-semantic-layer/setup-sl.md",
-      "pages/docs/dbt-apis/user-tokens.md"
-    ],
-    [
-      "pages/docs/use-dbt-semantic-layer/setup-sl.md",
-      "pages/docs/dbt-platform-environments.md"
-    ],
-    [
-      "pages/docs/use-dbt-semantic-layer/setup-sl.md",
-      "pages/docs/dbt-versions/upgrade-dbt-platform-version.md"
-    ],
-    [
-      "pages/docs/use-dbt-semantic-layer/setup-sl.md",
-      "pages/docs/platform/manage-access/enterprise-permissions.md"
     ]
   ],
   "last_sync": {
-    "synced_at": "2026-08-31T12:02:36.729797+00:00",
-    "added": 11,
-    "changed": 32,
-    "removed": 11,
+    "synced_at": "2026-09-07T10:56:44.035556+00:00",
+    "added": 8,
+    "changed": 22,
+    "removed": 8,
     "pages": 89
   }
 }

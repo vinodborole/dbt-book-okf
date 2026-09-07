@@ -4,7 +4,7 @@ title: About dbt State | dbt Developer Hub
 description: Learn about dbt State, its benefits, and key concepts for running only
   what has changed in your dbt project.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-about
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # About dbt State [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -13,9 +13,12 @@ dbt State makes dbt smarter about what to build. Instead of rebuilding every nod
 
 With dbt State, dbt first compares the logic and data of each node to previous builds across multiple environments on every run — whether orchestrated in the dbt platform, through your own orchestrator, or in development. If the logic is the same and the data is still fresh, dbt reuses an existing object. It will either clone an existing node from elsewhere, or skip executing a model that already exists, rather than building it anew. Additionally, it will automatically defer to production state without the need to manually set the `--defer` or `--state` flags.
 
-dbt State can reuse all node types that create relations in the database (such as models, snapshots, seeds) and data tests.
+dbt State can reuse all node types that create relations in the database (such as SQL models, snapshots, seeds) and data tests. Note that the following models are not eligible for reuse:
 
-dbt State works with dbt Core, the dbt platform, and dbt Fusion engine, across all environments and orchestrators, making it a flexible approach regardless of how you run dbt. It requires authentication either through a dbt platform account or a [standalone dbt State account](https://app.state.dbt.com). For pricing details, refer to [dbt State usage and pricing](/docs/platform/billing/dbt-state-usage).
+- **Python models** : dbt State builds Python models on every run, even if their code and upstream data have not changed.
+- **Models with custom materializations** : dbt State builds these models on every run because custom materializations may have side effects (for example, modifying table properties or writing to other schemas), and dbt State cannot safely determine whether skipping the run would produce the same result.
+
+dbt State works with dbt (v1 and v2) and the dbt platform, across all environments and orchestrators, making it a flexible approach regardless of how you run dbt. It requires authentication through a dbt platform account. For pricing details, refer to [dbt State usage and pricing](/docs/platform/billing/dbt-state-usage).
 
 ## Benefits
 
@@ -41,22 +44,15 @@ dbt State fetches table metadata (for example, last-modified timestamps) in the 
 
 Without dbt State, every selected node rebuilds on every run regardless of whether anything has changed.
 
-To see which decision dbt State made for each node after a run and why, you can run the (Applies to dbt v2.0 and later) [`dbt state explain`](/reference/commands/state-explain) command.
+To see which decision dbt State made for each node after a run and why, you can run the (Applies to dbt v2.0 and later) [`dbt state explain`](/reference/commands/state-explain) command. If you use the dbt platform, the same information is available without running a command — go to the [**Explain** tab](/docs/deploy/dbt-state-interface#explain-tab) on the job run details page to see the full decision breakdown for each node.
 
 For the full list of available configs, see [dbt State configs](/reference/resource-configs/dbt-state-configs).
 
 ## Signing up for dbt State
 
-When you sign up for dbt State, you'll choose one of two paths:
+dbt State is connected to your existing dbt platform account. Your dbt State credentials are the same as your platform credentials, and dbt State has access to your platform environments and jobs.
 
-- **dbt platform account** — dbt State is connected to your existing dbt platform account. Your dbt State credentials are the same as your platform credentials, and dbt State has access to your platform environments and jobs.
-- **Standalone account ([app.state.dbt.com](https://app.state.dbt.com))** — A standalone dbt State account is independent of any dbt platform account. You manage dbt State credentials separately, and dbt State has no visibility into your platform environments or jobs.
-
-A standalone account makes sense if you:
-
-- Don't have a dbt platform account
-- Don't have admin permissions to enable dbt State in your dbt platform account
-- Want to test dbt State without connecting it to your dbt platform account yet
+The standalone dbt State app (`app.state.dbt.com`) is being retired and is no longer accepting new users. If you have an existing dbt State app account, [create a free dbt platform account](http://us1.dbt.com/register?_dbtsrc=dbt-state) to continue using dbt State — your free trial will be extended upon account creation.
 
 ## FAQs
 

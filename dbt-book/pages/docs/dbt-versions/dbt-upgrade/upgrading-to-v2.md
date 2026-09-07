@@ -3,7 +3,7 @@ type: Web Page
 title: Upgrading to v2 | dbt Developer Hub
 description: New features and changes in v2
 resource: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # Upgrading to v2 [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -163,7 +163,6 @@ Some historic CLI flags from v1 will no longer do anything in v2. If you pass th
 | `--populate-cache` /`--no-populate-cache` | No action required | 
 | `--static-parser` /`--no-static-parser` | No action required | 
 | `--use-fast-test-edges` /`--no-use-fast-test-edges` | No action required | 
-| [`--introspect` / `--no-introspect`](/reference/commands/compile#introspective-queries) | No action required | 
 | `--inject-ephemeral-ctes` /`--no-inject-ephemeral-ctes` |  | 
 | [`--partial-parse` / `--no-partial-parse`](/reference/parsing#partial-parsing) | Refer to [CLI flags that need changes](#cli-flags-that-need-changes) . | 
 

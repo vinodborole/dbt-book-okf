@@ -4,18 +4,16 @@ title: dbt Copilot | dbt Developer Hub
 description: dbt Copilot is dbt's inline AI assistance experience, providing single-click
   generation of SQL, documentation, tests, and semantic models.
 resource: https://docs.getdbt.com/docs/dbt-ai/copilot-overview
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # dbt Copilot
 
 dbt Copilot helps you generate SQL, documentation, tests, and semantic models in the dbt platform.
 
-dbt Wizard is the new and recommended AI agent for governed data development in dbt. It handles the full development lifecycle — investigation, building, validation, and shipping — grounded in your dbt project's lineage, tests, contracts, and metric definitions.
+dbt Wizard is the recommended AI agent for governed data development in dbt. It handles the full development lifecycle — investigation, building, validation, and shipping — grounded in your dbt project's lineage, tests, contracts, and metric definitions.
 
-dbt Copilot is separate from dbt Wizard and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in Studio IDE, Canvas, and Insights.
-
-Refer to [dbt AI FAQs](/docs/dbt-ai/dbt-ai-faqs#is-dbt-wizard-the-same-as-dbt-copilot), [Billing](/docs/platform/billing), and [dbt's Terms of Use](https://www.getdbt.com/terms-of-use) for more information.
+Refer to [dbt AI FAQs](/docs/dbt-ai/dbt-ai-faqs#is-dbt-wizard-the-same-as-dbt-copilot), [Billing](/docs/dbt-ai/wizard-billing-faqs), and [dbt's Terms of Use](https://www.getdbt.com/terms-of-use) for more information.
 
 *The earlier version of dbt Copilot in the Studio IDE is available only to a limited set of accounts. dbt Wizard is available to all accounts and is the recommended way to develop with AI in the Studio IDE — it covers everything dbt Copilot's quick actions did, plus multi-step changes with built-in validation.*
 
@@ -41,12 +39,67 @@ Enterprise and Enterprise+ limits don't apply if you [bring your own key (BYOK)]
 
 Refer to [dbt AI usage](/docs/platform/billing/dbt-ai-usage) for what counts as an action, what happens when you hit the limit, and how to check your usage.
 
+## Configure AI provider for dbt Copilot
+
+You need dbt admin permissions to change account settings and configure providers. dbt Copilot is configured separately from dbt Wizard — for dbt Wizard providers, refer to [Manage AI features](/docs/platform/manage-dbt-ai#configure-ai-provider).
+
+dbt Copilot supports fewer providers than dbt Wizard, including bring your own key (BYOK) on any plan:
+
+- dbt Labs-managed OpenAI API key
+- BYOK OpenAI API key
+- BYOK Azure OpenAI API key
+
+Snowflake Cortex, AWS Bedrock, Azure AI Foundry, and Anthropic aren't supported for dbt Copilot.
+
+dbt Copilot is available for inline assistance in Studio IDE, Canvas, and Insights. Configure it separately from dbt Wizard if your team uses these inline AI experiences.
+
+**To configure a provider:**
+
+1. Click your account name and select **Account settings** in the side menu.
+2. Under **Settings** , click**Copilot** .
+3. Under **AI providers** , click**Edit** to configure the AI integration.
+4. Select your **Key management** option from the dropdown, then follow the steps for your provider below.
+
+- dbt Labs OpenAI
+- OpenAI
+- Azure OpenAI
+
+1. Select the toggle for **dbt Labs** to use dbt Labs' managed OpenAI key.
+2. Click **Save** .
+
+1. Select the toggle for **OpenAI** to use your own OpenAI key.
+2. Enter the API key.
+3. Click **Save** .
+
+OpenAI projects with [data residency controls](https://platform.openai.com/docs/guides/your-data#data-residency-controls) enabled and configured for the United States (project region set to US) don't currently support BYOK. These projects can only use the API key in the dbt platform configuration. Specifying custom endpoints required for data residency isn’t yet supported, and we’re evaluating a solution for this.
+
+To use BYOK, ensure your OpenAI project doesn’t have data residency controls enabled. Projects without project region settings will use the standard OpenAI endpoint (`https://api.openai.com`) and support BYOK.
+
+To learn about deploying your own OpenAI model on Azure, refer to [Deploy models on Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-studio/how-to/deploy-models-openai).
+
+Configure credentials for your Azure OpenAI deployment in dbt as follows:
+
+1. Locate your Azure OpenAI configuration in your Azure Deployment details page.
+2. Enter your Azure OpenAI API key.
+3. Enter the **Endpoint** ,**API Version** , and**Deployment / Model Name** .
+4. Click **Save** .
+
+For the **Endpoint** field, enter the full Azure Target URI from Azure — not just the base endpoint. Entering only the base endpoint, for example `https://<resource>.openai.azure.com`, prevents credential validation and blocks setup.
+
+Supported formats include:
+
+- `https://<resource>.openai.azure.com/openai/deployments/<deployment>/chat/completions?api-version=<version>`
+- `https://<resource>.openai.azure.com/openai/responses?api-version=<version>`
+
+- For BYOK, enable the latest text generation models as well as the `text-embedding-3-small` model.
+- Ensure your project doesn't have data residency controls enabled.
+
 ## Considerations
 
 - dbt Copilot is a separate experience from dbt Wizard. For agentic, full-lifecycle AI development, use [dbt Wizard](/docs/platform/wizard-overview) .
+- AI features are enabled by default. Admins can [turn them off or back on anytime](/docs/platform/manage-dbt-ai) .
 - Certain features are only available on Enterprise and Enterprise+ plans. Refer to [Billing](/docs/platform/billing) for details.
 - dbt Copilot doesn't yet support generating semantic models with the latest YAML spec.
-- dbt Copilot requires AI features to be [enabled](/docs/platform/enable-dbt-ai) for your account.
 
 ## Was this page helpful?
 

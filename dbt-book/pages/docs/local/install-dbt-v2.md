@@ -3,7 +3,7 @@ type: Web Page
 title: Install dbt open source v2 | dbt Developer Hub
 description: Install open source dbt v2, the open-source foundation behind Fusion.
 resource: https://docs.getdbt.com/docs/local/install-dbt-v2
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # Install dbt open source v2
@@ -28,7 +28,7 @@ During beta, you must target either the pre-release version or an explicit pin. 
 
 Explicit pin:
 
-`python -m pip install dbt-core==2.0.0-b2`
+`python -m pip install dbt-core==2.0.0rc1`
 
 For adapter install details, refer to the [`dbt-core` repository](https://github.com/dbt-labs/dbt-core).
 

@@ -3,7 +3,7 @@ type: Web Page
 title: dbt-releases | dbt Developer Hub
 description: Track current versions and release history for v2.
 resource: https://docs.getdbt.com/docs/dbt/dbt-releases
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # Self-hosted dbt releases [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -56,7 +56,7 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 ### All releases
 
-**mishamsk**Aug 27, 2026, 11:17 PM
+**TimKlense**Sep 3, 2026, 09:03 PM
 
 **github-merge-queue**Aug 26, 2026, 08:59 AM
 
@@ -64,7 +64,9 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 **mach-kernel**Aug 25, 2026, 03:50 PM
 
-**jeremyhutt11**Aug 26, 2026, 11:47 PM
+[v2.0.0-preview.212](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview212)GoodDevnightlyCanarystablest-monday-stableLatestst-wednesday-stableextendedst-thursday-stable
+
+**TimKlense**Sep 3, 2026, 09:03 PM
 
 **jeremyhutt11**Aug 26, 2026, 11:46 PM
 
@@ -80,9 +82,9 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 **akbog**Aug 3, 2026, 08:18 PM
 
-[v2.0.0-preview.203](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview203)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableextendedst-wednesday-stableST Thursdayst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extended
+[v2.0.0-preview.203](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview203)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableextendedst-wednesday-stableST Thursdayst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extendedfallback
 
-**jeremyhutt11**Aug 26, 2026, 11:47 PM
+**TimKlense**Sep 3, 2026, 09:03 PM
 
 [v2.0.0-preview.202](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview202)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 
@@ -102,7 +104,7 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 [v2.0.0-preview.194](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview194)GoodDevCanarystableextendedst-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
 
-**jeremyhutt11**Aug 26, 2026, 11:47 PM
+**TimKlense**Sep 3, 2026, 09:03 PM
 
 [v2.0.0-preview.193](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview193)GoodDevCanaryLatestnightlystableST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 

@@ -4,7 +4,7 @@ title: About Hybrid projects | dbt Developer Hub
 description: Learn how to upload dbt Core artifacts into the dbt platform to create
   and set up hybrid projects.
 resource: https://docs.getdbt.com/docs/deploy/hybrid-projects
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # About Hybrid projects
@@ -15,7 +15,7 @@ Hybrid projects is available in public preview to [dbt Enterprise accounts](http
 
 dbt Core users can seamlessly upload [artifacts](/reference/artifacts/dbt-artifacts) like [run results.json](/reference/artifacts/run-results-json), [manifest.json](/reference/artifacts/manifest-json), [catalog.json](/reference/artifacts/catalog-json), [sources.json](/reference/artifacts/sources-json), and so on — into dbt after executing a run in the dbt Core command line interface (CLI), which helps:
 
-- Collaborate with dbt + dbt Core users by enabling them to visualize and perform [cross-project references](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref) to dbt models that live in Core projects.
+- Collaborate with dbt + dbt Core users by enabling them to visualize and perform [cross-project references](/docs/mesh/govern/project-dependencies#how-to-write-cross-project-ref) to dbt models that live in dbt Core projects.
 - (Coming soon) New users interested in the [Canvas](/docs/platform/canvas) can build off of dbt models already created by a central data team in dbt Core rather than having to start from scratch.
 - dbt Core and dbt users can navigate to [Catalog](/docs/explore/explore-projects) and view their models and assets. To view Catalog, you must have a[read-only seat](/docs/platform/manage-access/seats-and-users) .
 

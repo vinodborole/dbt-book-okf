@@ -1,6 +1,5 @@
 # /pages/docs/build — directory listing
 
-- [About static analysis | dbt Developer Hub](/pages/docs/build/about-static-analysis.md)
 - [Add data tests to your DAG | dbt Developer Hub](/pages/docs/build/data-tests.md)
 - [About documentation | dbt Developer Hub](/pages/docs/build/documentation.md)
 - [Hooks and operations | dbt Developer Hub](/pages/docs/build/hooks-operations.md)

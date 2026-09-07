@@ -4,7 +4,7 @@ title: About the Studio IDE | dbt Developer Hub
 description: Develop, test, run, and build in the Studio IDE. You can compile dbt
   code into SQL and run it against your database directly
 resource: https://docs.getdbt.com/docs/platform/studio-ide/develop-in-studio
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # About the Studio IDE
@@ -46,7 +46,7 @@ To understand how to navigate the Studio IDE and its user interface elements, re
 | [**Studio IDE shortcuts**](/docs/platform/studio-ide/keyboard-shortcuts) | You can access a variety of [commands and actions](/docs/platform/studio-ide/keyboard-shortcuts) in the Studio IDE by choosing the appropriate keyboard shortcut. Use the shortcuts for common tasks like building modified models or resuming builds from the last failure. | 
 | **IDE version control** | The Studio IDE version control section and git button allow you to apply the concept of [version control](/docs/platform/git/version-control-basics) to your project directly into the Studio IDE.- Create or change branches, execute git commands using the git button. - Commit or revert individual files by right-clicking the edited file - [Resolve merge conflicts](/docs/platform/git/merge-conflicts)- Link to the repo directly by clicking the branch name - Edit, format, or lint files and execute dbt commands in your primary protected branch, and commit to a new branch. - Use Git diff view to view what has been changed in a file before you make a pull request. - Use the **Prune branches**[button](/docs/platform/studio-ide/ide-user-interface#prune-branches-modal) to delete local branches that have been deleted from the remote repository, keeping your branch management tidy.- Sign your [git commits](/docs/platform/studio-ide/git-commit-signing) to mark them as 'Verified'.[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing) | 
 | **Preview and Compile button** | You can [compile or preview](/docs/platform/studio-ide/ide-user-interface#console-section) code, a snippet of dbt code, or one of your dbt models after editing and saving. | 
-| [**dbt Wizard**](/docs/dbt-ai/wizard-ide) | Governed agentic development in the Studio IDE. Ask project-aware questions, generate resources, and write or refactor models from natural language — grounded in your project’s lineage, tests, and model health. [Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing) | 
+| [**dbt Wizard**](/docs/dbt-ai/wizard-ide) | Governed agentic development in the Studio IDE. Ask project-aware questions, generate resources, and write or refactor models from natural language — grounded in your project’s lineage, tests, and model health. | 
 | **Build, test, and run button** | Build, test, and run your project with the click of a button or by using the command bar. | 
 | **Command bar** | You can enter and run commands from the command bar at the bottom of the Studio IDE. Use the [rich model selection syntax](/reference/node-selection/syntax) to execute[dbt commands](/reference/dbt-commands) directly within dbt. You can also view the history, status, and logs of previous runs by clicking History on the left of the bar. | 
 | **Drag and drop** | Drag and drop files located in the file explorer, and use the file breadcrumb on the top of the Studio IDE for quick, linear navigation. Access adjacent files in the same file by right-clicking on the breadcrumb file. | 
@@ -84,11 +84,9 @@ For data practitioners, this means less time context-switching between files, le
 
 To get started, refer to [dbt Wizard in the Studio IDE](/docs/dbt-ai/wizard-ide).
 
-dbt Wizard is the new and recommended AI agent for governed data development in dbt. It handles the full development lifecycle — investigation, building, validation, and shipping — grounded in your dbt project's lineage, tests, contracts, and metric definitions.
+dbt Wizard is the recommended AI agent for governed data development in dbt. It handles the full development lifecycle — investigation, building, validation, and shipping — grounded in your dbt project's lineage, tests, contracts, and metric definitions.
 
-dbt Copilot is separate from dbt Wizard and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in Studio IDE, Canvas, and Insights.
-
-Refer to [dbt AI FAQs](/docs/dbt-ai/dbt-ai-faqs#is-dbt-wizard-the-same-as-dbt-copilot), [Billing](/docs/platform/billing), and [dbt's Terms of Use](https://www.getdbt.com/terms-of-use) for more information.
+Refer to [dbt AI FAQs](/docs/dbt-ai/dbt-ai-faqs#is-dbt-wizard-the-same-as-dbt-copilot), [Billing](/docs/dbt-ai/wizard-billing-faqs), and [dbt's Terms of Use](https://www.getdbt.com/terms-of-use) for more information.
 
 ## Get started with the Studio IDE
 
@@ -127,7 +125,7 @@ The Studio IDE's idle session timeout is one hour.
   - Leverage [environments variables](/docs/build/environment-variables#special-environment-variables) to dynamically use the Git branch name. For example, using the branch name as a prefix for a development schema.
   - Run [MetricFlow commands](/docs/build/metricflow-commands) to create and manage metrics in your project with the[Semantic Layer](/docs/use-dbt-semantic-layer/dbt-sl) .
 - 
-**Develop with dbt Wizard:**[dbt Wizard](/docs/platform/wizard-platform) is the new and recommended AI agent for governed data development in dbt. It uses your project context to help you develop governed dbt changes faster.[Starter](https://www.getdbt.com/pricing)[Enterprise](https://www.getdbt.com/pricing)[Enterprise +](https://www.getdbt.com/pricing)[dbt Copilot](/docs/platform/studio-ide/develop-studio-ai#dbt-copilot-in-studio-ide) is separate from dbt Wizard and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in Studio IDE, Canvas, and Insights.
+**Develop with dbt Wizard:**[dbt Wizard](/docs/platform/wizard-platform) is the new and recommended AI agent for governed data development in dbt. It uses your project context to help you develop governed dbt changes faster.[dbt Copilot](/docs/platform/studio-ide/develop-studio-ai#dbt-copilot-in-studio-ide) is separate from dbt Wizard and is dbt's inline AI assistance experience, providing single-click generation of SQL, documentation, tests, and semantic models in Studio IDE, Canvas, and Insights.
 - 
 **Build and view your project's docs** — The Studio IDE makes it possible to[build and view](/docs/explore/build-and-view-your-docs) documentation for your dbt project while your code is still in development. With this workflow, you can inspect and verify what your project's generated documentation will look like before your changes are released to production.
 

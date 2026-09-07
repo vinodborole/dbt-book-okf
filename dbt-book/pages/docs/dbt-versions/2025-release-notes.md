@@ -3,7 +3,7 @@ type: Web Page
 title: 2025 dbt platform release notes | dbt Developer Hub
 description: 2025 dbt platform release notes
 resource: https://docs.getdbt.com/docs/dbt-versions/2025-release-notes
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # 2025 dbt platform release notes
@@ -169,7 +169,7 @@ The following features are new or enhanced as part of our [dbt Developer day](ht
 
 #### Also available this month
 
-- **New** : Bringing your own[Azure OpenAI key](/docs/platform/enable-dbt-ai#enable-ai-features) for[dbt Wizard](/docs/platform/wizard-platform) is now generally available. Your organization can configure dbt Wizard to use your own Azure OpenAI keys, giving you more control over data governance and billing.
+- **New** : Bringing your own[Azure OpenAI key](/docs/platform/manage-dbt-ai#manage-ai-features) for[dbt Wizard](/docs/platform/wizard-platform) is now generally available. Your organization can configure dbt Wizard to use your own Azure OpenAI keys, giving you more control over data governance and billing.
 - **New** : The Semantic Layer supports Power BI as a[partner integration](/docs/platform-integrations/avail-sl-integrations) , available in private beta. To join the private beta, please reach out to your account representative. Check out the[Power BI](/docs/platform-integrations/semantic-layer/power-bi) integration for more information.
 - **New** :[dbt release tracks](/docs/dbt-versions/dbt-release-tracks) are Generally Available. Depending on their plan, customers may select among the Latest, Compatible, or Extended tracks to manage the update cadences for development and deployment environments.
 - **New:** The dbt-native integration with Azure DevOps now supports[Entra ID service principals](/docs/platform/git/setup-service-principal) . Unlike a services user, which represents a real user object in Entra ID, the service principal is a secure identity associated with your dbt app to access resources in Azure unattended. Please[migrate your service user](/docs/platform/git/setup-service-principal#migrate-to-service-principal) to a service principal for Azure DevOps  as soon as possible.

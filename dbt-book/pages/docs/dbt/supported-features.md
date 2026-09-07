@@ -3,7 +3,7 @@ type: Web Page
 title: Supported features | dbt Developer Hub
 description: Feature support and parity information for dbt.
 resource: https://docs.getdbt.com/docs/dbt/supported-features
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # Supported features
@@ -47,7 +47,7 @@ If your project uses any of the following, you can still use dbt v2, but full mi
 | Feature | This will affect you if... | GitHub issue | 
 |---|---|---|
 | [Programmatic invocations](/reference/programmatic-invocations) | You use dbt Core’s Python API for triggering invocations and registering callbacks on events/logs. Note that Fusion’s logging system is a work in progress. | [dbt-fusion#10](https://github.com/dbt-labs/dbt-fusion/issues/10) | 
-| [Linting using SQLFluff](/docs/deploy/continuous-integration#to-configure-sqlfluff-linting) | You use SQLFluff for linting in CI or local development. SQLFluff is not natively compatible with the dbt Fusion engine but we provide a [SQLFluff compatible high performance alternative](/reference/commands/lint?version=2.0) with Fusion. Support varies by where you run it:**dbt platform CI jobs** : SQLFluff linting is not available when running on Fusion.**Studio IDE** : SQLFluff linting works, but uses the dbt Core engine templater rather than Fusion.**Local development** : You can run SQLFluff locally using the standalone dbt Core engine templater as a workaround. A native Fusion linter is available with[`dbt lint` command](/reference/commands/lint?version=2.0) | [dbt-fusion#11](https://github.com/dbt-labs/dbt-fusion/issues/11) | 
+| [Linting using SQLFluff](/docs/deploy/continuous-integration#to-configure-sqlfluff-linting) | You use SQLFluff for linting in CI or local development. SQLFluff is not natively compatible with the dbt Fusion engine but we provide a [SQLFluff compatible high performance alternative](/reference/commands/lint?version=2.0) with Fusion. Support varies by where you run it:**dbt platform CI jobs** : CI jobs on a Fusion version invoke[`dbt lint`](/reference/commands/lint?version=2.0) instead of SQLFluff, so results can differ. Refer to[Rule parity with SQLFluff](/reference/commands/lint?version=2.0#rule-parity-with-sqlfluff) .**Studio IDE** : SQLFluff linting works, but uses the dbt Core engine templater rather than Fusion.**Local development** : You can run SQLFluff locally using the standalone dbt Core engine templater as a workaround. A native Fusion linter is available with[`dbt lint` command](/reference/commands/lint?version=2.0) | [dbt-fusion#11](https://github.com/dbt-labs/dbt-fusion/issues/11) | 
 
 ## Package support
 

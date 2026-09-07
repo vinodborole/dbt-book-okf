@@ -4,7 +4,7 @@ title: What is dbt? | dbt Developer Hub
 description: dbt transforms raw warehouse data into trusted data products and brings
   purpose-built AI to every stage of the analytics development lifecycle.
 resource: https://docs.getdbt.com/docs/introduction
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # What is dbt?
@@ -95,7 +95,7 @@ To get started quickly, try the [dbt quickstart](/guides/dbt).
 Other ways to run self-hosted dbt:
 
 - [dbt Core v1.x](/docs/local/install-dbt?version=1.0) : The original Python-based CLI.
-- [dbt Core v2.x](/docs/local/install-dbt-v2) : dbt Core 2.0, the free, fully open-source (Apache 2.0) distribution of the new Rust-based dbt engine. Typically for organizations with a strict requirement to use this OSS runtime.
+- [dbt Core 2.0](/docs/local/install-dbt-v2) : dbt Core 2.0, the free, fully open-source (Apache 2.0) distribution of the new Rust-based dbt engine. Typically for organizations with a strict requirement to use this OSS runtime.
 
 To contribute to the open-source project, refer to the [GitHub repo](https://github.com/dbt-labs/dbt-core).
 

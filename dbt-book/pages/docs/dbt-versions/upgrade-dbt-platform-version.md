@@ -4,7 +4,7 @@ title: Upgrade versions in dbt platform | dbt Developer Hub
 description: In , both jobs and environments are configured to use a specific version
   of . The version can be upgraded at any time.
 resource: https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # Upgrade versions in dbt platform
@@ -145,7 +145,7 @@ If you were using state-aware orchestration prior to June 1, 2026, you can conti
 
 Each job in dbt can be configured to inherit parameters from the environment it belongs to.
 
-The example job seen in the screenshot above belongs to the environment "Prod". It inherits the dbt version of its environment as shown by the **Inherited from ENVIRONMENT_NAME (DBT_VERSION)** selection. You may also manually override the dbt version of a specific job to be any of the current Core releases supported by Cloud by selecting another option from the dropdown.
+The example job seen in the screenshot above belongs to the environment "Prod". It inherits the dbt version of its environment as shown by the **Inherited from ENVIRONMENT_NAME (DBT_VERSION)** selection. You may also manually override the dbt version of a specific job to be any of the current dbt Core releases supported by Cloud by selecting another option from the dropdown.
 
 ## Supported versions
 
@@ -160,7 +160,7 @@ We provide different support levels for different versions, which may include ne
 - **[End of Life](/docs/dbt-versions#end-of-life-versions)** : Minor versions that have reached EOL no longer receive new patch releases.
 - **Deprecated** : dbt Core versions that are no longer maintained by dbt Labs, nor supported in the dbt platform.
 
-We'll continue to update the following release table so that users know when we plan to stop supporting different versions of Core in dbt.
+We'll continue to update the following release table so that users know when we plan to stop supporting different versions of dbt Core in dbt.
 
 ### Latest releases
 

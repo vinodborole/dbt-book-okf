@@ -4,7 +4,7 @@ title: dbt AI FAQs | dbt Developer Hub
 description: Answers to common questions about dbt AI features, including dbt Wizard
   and dbt Copilot.
 resource: https://docs.getdbt.com/docs/dbt-ai/dbt-ai-faqs
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-07T10:56:44.013464+00:00'
 ---
 
 # dbt AI FAQs
@@ -32,9 +32,13 @@ In the CLI, you can use dbt Wizard from your terminal for local development work
 dbt Wizard is available in the dbt platform and as a terminal CLI.
 
 - In the platform, you can use dbt Wizard in the [Studio IDE](/docs/dbt-ai/wizard-ide) for governed data development in dbt.
-- In the CLI, use the [dbt Wizard CLI](/docs/dbt-ai/about-dbt-wizard-cli) for local development and automation.
+- In the CLI, use the [dbt Wizard CLI](/docs/dbt-ai/wizard-cli) for local development and automation.
 
-To use dbt Wizard in the platform, you need a dbt [Starter, Enterprise, or Enterprise+ account](https://www.getdbt.com/contact), and an admin must [enable AI features](/docs/platform/enable-dbt-ai) for your account.
+To use dbt Wizard in the platform, you need any dbt [platform account](https://www.getdbt.com/contact).
+
+All dbt platform plans have access to dbt Wizard in Studio IDE and the [home tab](/docs/platform/wizard-home).
+
+AI features are enabled by default. Admins can [turn them off or back on anytime](/docs/platform/manage-dbt-ai).
 
 ## What are the benefits of using dbt Wizard?
 
@@ -66,32 +70,37 @@ No, dbt Copilot actions apply only to dbt Copilot usage. Refer to [dbt Wizard bi
 
 **In the dbt platform**:
 
-When enabled by an admin, dbt Wizard is available to users with a dbt [developer license](/docs/platform/manage-access/seats-and-users) on [Starter, Enterprise, and Enterprise+ accounts](https://www.getdbt.com/contact).
+When enabled by an admin, dbt Wizard is available to users with a dbt [developer license](/docs/platform/manage-access/seats-and-users) on any [dbt platform account](https://www.getdbt.com/contact).
 
 **In the CLI**:
 
-For dbt Wizard CLI, bring your own API key or credentials for a supported provider using [BYOK](/docs/dbt-ai/wizard-byok): OpenAI, Anthropic, Azure AI Foundry, AWS Bedrock, Google Gemini, or Snowflake Cortex (preview). Install and configure the CLI on your local machine. BYOK means any token costs will be billed directly by whichever provider you choose.
+dbt Wizard CLI uses dbt Labs-managed models (OpenAI, Anthropic, or open weight models), billed through dbt's spend-limit billing. You can also bring your own API key or credentials for a supported provider using [BYOK](/docs/dbt-ai/wizard-byok): OpenAI, Anthropic, Azure AI Foundry, AWS Bedrock, Google Gemini, or Snowflake Cortex (preview). BYOK is a good backup option if you want to manage AI costs directly — token costs are billed directly by whichever provider you choose. Install and configure the CLI on your local machine.
 
 Refer to [Use dbt Wizard locally](/docs/dbt-ai/wizard-quickstart) for more information.
 
 ## Is dbt Wizard available for all deployment types?
 
-Yes, dbt Wizard is deployed everywhere including [multi-tenant and single-tenant deployments](/docs/platform/about-platform/access-regions-ip-addresses).
+Yes, dbt Wizard is deployed everywhere, including [multi-tenant and single-tenant deployments](/docs/platform/about-platform/access-regions-ip-addresses).
 
 ## How it works
 
+## What data/code is used to train the AI model supporting dbt Wizard?
+
+dbt Wizard is supported by dbt Labs-managed models (OpenAI, Anthropic, or open weight models), or by several third-party pre-trained AI models at your discretion (BYOK OpenAI, BYOK Anthropic, BYOK Azure AI Foundry, and so on). When using managed OpenAI, our agreement with OpenAI prohibits OpenAI from retaining your data persistently. Refer to our [dbt Labs AI principles page](https://www.getdbt.com/legal/ai-principles) for more information.
+
 ## Which AI model providers does dbt Wizard use?
 
-- 
-For dbt-managed inference, Wizard can be used with several frontier models including models provided by OpenAI and Anthropic as well as several open weight models either in the dbt platform or the CLI. By default, accounts use managed OpenAI.
-- 
-For BYOK, you can bring your own key either in [dbt platform](/docs/platform/enable-dbt-ai#configure-ai-provider) or the[the CLI](/docs/dbt-ai/wizard-byok) .
+In the dbt platform, dbt Wizard uses a managed OpenAI model by default. dbt Labs also offers managed open weight models. On any plan, you can also [bring your own provider keys](/docs/platform/wizard-byok-platform) for OpenAI, Anthropic, or Azure AI Foundry.
 
-Refer to [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) and [Service Consumption Table](https://www.getdbt.com/legal/service-consumption-table) for more information.
+The [dbt Wizard CLI](/docs/dbt-ai/wizard-cli) supports the same dbt Labs-managed models, or OpenAI, Anthropic, Azure AI Foundry, AWS Bedrock, Google Gemini, and Snowflake Cortex (preview) in bring-your-own-key mode. Refer to [Configure BYOK](/docs/dbt-ai/wizard-byok) and [Supported AI providers](/docs/dbt-ai/pricing-billing/overview#supported-ai-providers) for more information.
+
+For how model choice affects cost, which models draw from your consumption pool, and how BYOK billing works, refer to [dbt Wizard billing and access FAQs](/docs/dbt-ai/wizard-billing-faqs).
+
+Refer to the [Model Provider Rate table](https://www.getdbt.com/legal/dbt-wizard-token-costs-by-model) and [Service Consumption Table](https://www.getdbt.com/legal/service-consumption-table) for more information.
 
 ## Do we support BYOK (bring your own key) at the project level?
 
-In dbt platform, the dbt Wizard BYOK option is currently an account-only configuration. However, there may be a future where we make this configurable on a project-level.
+In dbt platform, the dbt Wizard BYOK option is currently an account-only configuration. However, there may be a future where we make this configurable on a project-level. BYOK is a good option if you want to manage AI costs directly, rather than using a dbt Labs-managed model.
 
 dbt Wizard CLI supports BYOK locally for OpenAI, Anthropic, Azure AI Foundry, AWS Bedrock, Google Gemini, and Snowflake Cortex (preview).
 
