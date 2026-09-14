@@ -4,22 +4,24 @@ title: About dbt versions | dbt Developer Hub
 description: Learn about semantic versioning for dbt engines, and how long those versions
   are supported.
 resource: https://docs.getdbt.com/docs/dbt-versions
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # About dbt versions
 
-v2 is the current generation of dbt — installing or upgrading gives you dbt Fusion engine, the default experience. dbt Core 2.0 is the Apache 2.0 foundation underneath Fusion. dbt Core v1.x (Python-based, open-source) remains on the 1.x series and follows semantic versioning; v2 uses the 2.x series. This page covers versioning for local dbt installations.
+dbt v2 is the current generation of dbt and uses the 2.x release series. dbt v1 is the Python-based generation and stays on the 1.x series. Both follow semantic versioning. This page covers versioning for local dbt installations.
+
+v2 ships in two distributions. Install dbt v2 for the full, recommended experience. If your organization has a strict requirement for an Apache 2.0 licensed runtime, install dbt OSS instead. For more information, refer to [dbt licensing](https://github.com/docs/dbt-licensing).
 
 If you're using the dbt platform (including the dbt platform CLI), you don't need to manage dbt versions yourself. [Release tracks](/docs/dbt-versions/dbt-release-tracks) automatically keep you up to date and provide early access to new features.
 
-## dbt Fusion engine versioning
+## dbt v2 versioning
 
-The dbt Fusion engine uses semantic versioning starting with version 2.0. To install or update Fusion, see [Install dbt](/docs/local/install-dbt?version=2).
+dbt v2 uses semantic versioning starting with version 2.0. To install or update dbt v2, see [Install dbt](/docs/local/install-dbt?version=2).
 
 ### Semantic versioning
 
-Fusion follows [semantic versioning](https://semver.org/):
+dbt v2 follows [semantic versioning](https://semver.org/):
 
 - **Major versions** (for example, v2 to v3) may include breaking changes. Deprecated functionality will stop working.
 - **Minor versions** (for example, v2.0 to v2.1) add features and are backwards compatible. They will not break project code that relies on documented functionality.
@@ -27,7 +29,7 @@ Fusion follows [semantic versioning](https://semver.org/):
 
 ### Release channels
 
-Fusion is distributed through release channels during the preview period:
+dbt v2 is distributed through release channels during the preview period:
 
 | Channel | Description | Stability | 
 |---|---|---|
@@ -37,7 +39,7 @@ Fusion is distributed through release channels during the preview period:
 
 Run `dbt system update` to get the latest stable release, or specify a channel with `dbt system update --version canary`.
 
-For current versions and release history, see [Fusion releases](/docs/dbt/dbt-releases).
+For current versions and release history, see [dbt v2 releases](/docs/dbt/dbt-releases).
 
 ### Checking your version
 
@@ -49,22 +51,22 @@ dbt Fusion 2.0.0-preview.126
 ```
 ### Further reading
 
-- [Install Fusion](/docs/local/install-dbt?version=2) : Install or update the dbt Fusion engine.
-- [Fusion releases](/docs/dbt/dbt-releases) : View current versions and release history.
-- [Get started with Fusion](/docs/dbt/get-started-dbt) : Learn about Fusion features and migration.
+- [Install dbt v2](/docs/local/install-dbt?version=2) : Install or update dbt v2.
+- [dbt v2 releases](/docs/dbt/dbt-releases) : View current versions and release history.
+- [Get started with dbt v2](/docs/dbt/get-started-dbt) : Learn about dbt v2 features and migration.
 
-## dbt Core versioning
+## dbt v1 versioning
 
-The dbt Core engine uses semantic versioning for the 1.x release series. To install or update dbt Core, see [Install dbt](/docs/local/install-dbt?version=1).
+The dbt v1 engine uses semantic versioning for the 1.x release series. To install or update dbt v1, see [Install dbt](/docs/local/install-dbt?version=1).
 
 - **[Active](/docs/dbt-versions#current-version-support)** : In the first few months after a minor version's initial release, we patch it with bugfix releases. These include fixes for regressions, new bugs, and older bugs / quality-of-life improvements. We implement these changes when we have high confidence that they're narrowly scoped and won't cause unintended side effects.
 - **[Critical](/docs/dbt-versions#current-version-support)** : When a newer minor version ships, the previous one transitions to "Critical Support" for the remainder of its one-year window. Patches during this period are limited to critical security and installation fixes. After the one-year window ends, the version reaches end of life.
 - **[End of Life](/docs/dbt-versions#end-of-life-versions)** : Minor versions that have reached EOL no longer receive new patch releases.
-- **Deprecated** : dbt Core versions that are no longer maintained by dbt Labs, nor supported in the dbt platform.
+- **Deprecated** : dbt v1 versions that are no longer maintained by dbt Labs, nor supported in the dbt platform.
 
 ### Latest releases
 
-| dbt Core | Initial release | Support level and end date | 
+| dbt v1 | Initial release | Support level and end date | 
 |---|---|---|
 | [**v2.0**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) | Currently in [beta](/docs/dbt-versions/product-lifecycles) | TBD | 
 | [**v1.12**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.12) | Jul 16, 2026 | **Active support — July 15, 2027** | 
@@ -82,13 +84,13 @@ The dbt Core engine uses semantic versioning for the 1.x release series. To inst
 | [**v1.0**](</docs/dbt-versions/dbt-upgrade/Older versions/upgrading-to-v1.0>) | Dec 3, 2021 | Deprecated ⛔️ | 
 | **v0.X** ⛔️ | (Various dates) | Deprecated ⛔️ | 
 
-All functionality in dbt Core since the v1.7 release is available in [dbt release tracks](/docs/dbt-versions/dbt-release-tracks), which provide automated upgrades at a cadence appropriate for your team.
+All functionality in v1 since the v1.7 release is available in [dbt release tracks](/docs/dbt-versions/dbt-release-tracks), which provide automated upgrades at a cadence appropriate for your team.
 
-<sup>1</sup> Release tracks are required for the Developer and Starter plans on dbt. Accounts using older dbt versions will be migrated to the **Latest** release track.
+<sup>1</sup> Release tracks are required for the Developer and Starter plans on dbt. Accounts using older dbt versions will be migrated to the **v1 Latest** release track.
 
-For customers of dbt: dbt Labs strongly recommends migrating environments on older and unsupported versions to [release tracks](/docs/dbt-versions/dbt-release-tracks) or a supported version. On January 31, 2027, dbt Labs will deprecate dbt Core versions v1.3 through v1.7, removing them from availability in dbt platform.
+For customers of dbt: dbt Labs strongly recommends migrating environments on older and unsupported versions to [release tracks](/docs/dbt-versions/dbt-release-tracks) or a supported version. On January 31, 2027, dbt Labs will deprecate v1 versions v1.3 through v1.7, removing them from availability in dbt platform.
 
-### How dbt Core uses semantic versioning
+### How dbt v1 uses semantic versioning
 
 dbt follows [semantic versioning](https://semver.org/):
 
@@ -128,15 +130,15 @@ Refer to [Supported data platforms](/docs/supported-data-platforms) for the full
 
 ### Further reading
 
-- [Choosing a dbt Core version in dbt](/docs/dbt-versions/upgrade-dbt-platform-version) : Learn how to use dbt Core versions in dbt.
-- [Install dbt Core](/docs/local/install-dbt?version=1) : Install or update dbt Core.
+- [Choosing a dbt v1 version in dbt](/docs/dbt-versions/upgrade-dbt-platform-version) : Learn how to use dbt v1 versions in dbt.
+- [Install dbt v1](/docs/local/install-dbt?version=1) : Install or update dbt v1.
 - [`require-dbt-version`](/reference/project-configs/require-dbt-version) and[`dbt_version`](/reference/dbt-jinja-functions/dbt_version) : Restrict your project to work with a specific range of versions.
 
 ## End-of-life versions
 
-On January 31, 2027, dbt Core versions v1.3-v1.7 will be deprecated and removed from availability in dbt platform. Upgrade any environments still on these versions to a supported version or a [release track](/docs/dbt-versions/dbt-release-tracks) before then.
+On January 31, 2027, dbt versions v1.3-v1.7 will be deprecated and removed from availability in dbt platform. Upgrade any environments still on these versions to a supported version or a [release track](/docs/dbt-versions/dbt-release-tracks) before then.
 
-Once a dbt version reaches end-of-life (EOL), it no longer receives patches, including for known bugs. We recommend upgrading to a newer version in [dbt](/docs/dbt-versions/upgrade-dbt-platform-version), [Fusion](/docs/local/install-dbt?version=2), or [dbt Core](/docs/local/install-dbt). All versions prior to v1.0 have been deprecated.
+Once a dbt version reaches end-of-life (EOL), it no longer receives patches, including for known bugs. We recommend upgrading to a newer version in [dbt](/docs/dbt-versions/upgrade-dbt-platform-version), [dbt v2](/docs/local/install-dbt?version=2), or [dbt v1](/docs/local/install-dbt). All versions prior to v1.0 have been deprecated.
 
 ## Current version support
 
@@ -153,7 +155,7 @@ While a minor version is officially supported:
 
 Upgrade to new patch versions as soon as they're available. Upgrade to new minor versions when you're ready because you can only get some features and fixes on the latest minor version.
 
-dbt makes all versions available as prereleases before the final release. For minor versions, we aim to release one or more betas 4+ weeks before the final release so you can try new features and share feedback. Release candidates are available about two weeks before the final release for testing in production-like environments. Refer to the [`dbt-core` milestones](https://github.com/dbt-labs/dbt-core/milestones) for details.
+dbt makes all versions available as prereleases before the final release. For minor versions, we aim to release one or more betas 4+ weeks before the final release so you can try new features and share feedback. Release candidates are available about two weeks before the final release for testing in production-like environments. Refer to the [`dbt-labs/dbt` milestones](https://github.com/dbt-labs/dbt/milestones) for details.
 
 ## Was this page helpful?
 

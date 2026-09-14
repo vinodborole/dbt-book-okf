@@ -3,7 +3,7 @@ type: Web Page
 title: Hooks and operations | dbt Developer Hub
 description: Customize dbt workflows using hooks and operations.
 resource: https://docs.getdbt.com/docs/build/hooks-operations
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Hooks and operations
@@ -40,7 +40,7 @@ Hooks are a more-advanced capability that enable you to run custom SQL, and leve
 
 If (and only if) you can't leverage the [`grants` resource-config](/reference/resource-configs/grants), you can use `post-hook` to perform more advanced workflows:
 
-- Need to apply `grants` in a more complex way, which the dbt Core`grants` config doesn't (yet) support.
+- Need to apply `grants` in a more complex way, which the dbt`grants` config doesn't (yet) support.
 - Need to perform post-processing that dbt does not support out-of-the-box. For example, `analyze table` ,`alter table set property` ,`alter table ... add row access policy` , etc.
 
 ### Examples using hooks

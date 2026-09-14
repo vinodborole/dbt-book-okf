@@ -1,24 +1,44 @@
 ---
 type: Web Page
 title: About the dbt VS Code extension | dbt Developer Hub
-description: Bring all the speed and power of the self-hosted dbt Fusion engine to
-  your local dbt development workflow.
+description: Bring all the speed and power of self-hosted dbt to your local dbt development
+  workflow, whether you execute with dbt v1 or v2.
 resource: https://docs.getdbt.com/docs/about-dbt-extension
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # About the dbt VS Code extension [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
-The dbt VS Code extension brings a hyper-fast, intelligent, and cost-efficient dbt development experience to VS Code. This is the only way to enjoy all the power of the dbt Fusion engine while developing with a self-hosted installation.
+The dbt VS Code extension brings a hyper-fast, intelligent, and cost-efficient dbt development experience to VS Code. This is the only way to enjoy all the power of dbt v2 while developing with a self-hosted installation.
 
 - *Save time and resources* with near-instant parsing, live error detection, powerful IntelliSense capabilities, and more.
 - *Stay in flow* with a seamless, end-to-end dbt development experience designed from scratch for local dbt development.
 
 The dbt VS Code extension is available in the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dbtLabsInc.dbt). *Note, this is a public preview release. Behavior may change ahead of the broader generally available (GA) release.*
 
-The dbt VS Code extension works with Fusion, the default free-to-use product you get when you install dbt.
+The dbt VS Code extension works with v2, the default free-to-use product you get when you install dbt.
 
-Check out the [Fusion quickstart guide](/guides/dbt?step=1) to try the dbt VS Code extension in action.
+## Version compatibility
+
+dbt v1 and v2 both support the dbt VS Code extension.
+
+You get editor features out of the box as long as your project complies with the v2 language spec:
+
+- Autocomplete for `ref` , sources, macros, and doc blocks
+- Go to definition and find references for models, sources, macros, and docs
+- Jinja syntax error detection
+- Model renames that update `ref` calls, and source or table reference renames
+- View compiled SQL, and preview a model, selected SQL, or an individual CTE
+- Run `dbt run` ,`build` ,`test` , and selectors
+- Table descriptions, metadata, and metadata on hover
+- Production column types, descriptions, and tests
+- Visual and textual table lineage in the extension pane
+
+If your project isn't compliant with the v2 language spec yet, the extension has [dbt-autofix](https://github.com/dbt-labs/dbt-autofix) built in. Opt in to fix deprecations across your project in a single pull request. Each issue in the **Problems** pane also has an autofix action, available from the lightbulb or right-click menu.
+
+To unlock the full language server, including column-level lineage, column go-to definition and find references, nonexistent-column and type detection, warehouse-specific syntax checks, column renames that propagate downstream, and `SELECT *` expansion, enable [`static_analysis: strict`](/reference/resource-configs/static-analysis?version=2) and resolve your parse errors. Refer to [About dbt LSP](/docs/about-dbt-lsp) for the full feature list.
+
+Check out the [v2 quickstart guide](/guides/dbt?step=1) to try the dbt VS Code extension in action.
 
 ## Navigating the dbt extension
 
@@ -42,8 +62,8 @@ When you register or sign in for advanced features, authentication is handled by
 
 The dbt logo on the sidebar (or the **dbt Extension** text on the bottom tray) launches the main menu for the extension. This menu contains helpful information and actions you can take:
 
-- **Get started button:** Launches the[Fusion upgrade](/docs/upgrade-to-dbt-extension) workflow.
-- **Extension info:** Information about the extension, Fusion, and your dbt project. Includes configuration options and actions.
+- **Get started button:** Launches the[v2 upgrade](/docs/upgrade-to-dbt-extension) workflow.
+- **Extension info:** Information about the extension, v2, and your dbt project. Includes configuration options and actions.
 - **Help:** Quick links to support, bug submissions, and documentation.
 
 ### Caching
@@ -55,8 +75,6 @@ The dbt extension caches important schema information from your data warehouse t
 3. Click **Clear Cache** to update.
 
 ## Using the extension
-
-Your dbt environment must be using the dbt Fusion engine in order to use this extension. See [the Fusion documentation](/docs/introduction) for more on eligibility and upgrading.
 
 Once installed, the dbt extension automatically activates when you open any `.sql` or `.yml` file inside of a dbt project directory.
 
@@ -105,13 +123,13 @@ This could disable```
 
 ## dbt Wizard
 
-The dbt VS Code extension and [dbt Wizard](/docs/dbt-ai/wizard-quickstart) are designed to work together. The extension, powered by the dbt Fusion engine, gives you fast parsing, inline error detection, and IntelliSense. [dbt Wizard](/docs/dbt-ai/wizard-quickstart) adds an AI layer on top — one that works with a live understanding of your project through dbt's [native metadata engine](/docs/dbt-ai/about-dbt-ai), a structured index of your [lineage](/docs/explore/explore-projects), model health, test coverage, and semantic definitions.
+The dbt VS Code extension and [dbt Wizard](/docs/dbt-ai/wizard-quickstart) are designed to work together. The extension gives you fast parsing, inline error detection, and IntelliSense. [dbt Wizard](/docs/dbt-ai/wizard-quickstart) adds an AI layer on top — one that works with a live understanding of your project through dbt's [native metadata engine](/docs/dbt-ai/about-dbt-ai), a structured index of your [lineage](/docs/explore/explore-projects), model health, test coverage, and semantic definitions.
 
 - **Build and refactor from natural language** : Describe what you want, review the diff, approve or redirect before anything is saved.
 - **Validate changes before they land** : The agent compiles and runs against your warehouse in a tight loop — not just editor linting.
 - **Work with your full project map** : Traverse the[DAG](/docs/explore/explore-projects) , understand downstream impact, and keep tests and YAML in sync as models change.
 
-For data practitioners, combining the extension's Fusion-powered editor experience with dbt Wizard's project-aware agent means less manual YAML, fewer context switches, and faster iteration on complex modeling work. See [dbt Wizard quickstart](/docs/dbt-ai/wizard-quickstart) to get started.
+For data practitioners, combining the extension's dbt-powered editor experience with dbt Wizard's project-aware agent means less manual YAML, fewer context switches, and faster iteration on complex modeling work. See [dbt Wizard quickstart](/docs/dbt-ai/wizard-quickstart) to get started.
 
 ## Support
 
@@ -123,7 +141,7 @@ We welcome feedback as we work to continuously improve the extension, and would 
 
 For more information regarding support and acceptable use of the dbt VS Code extension, refer to our [Acceptable Use Policy](https://www.getdbt.com/dbt-assets/vscode-plugin-aup).
 
-See the [Hybrid development with dbt platform  and Fusion](/guides/dbt-platform-local-workflow) guide for how to keep credentials, environment variables, and Fusion versions in sync between your local extension and dbt platform
+Refer to the [Hybrid development with dbt platform and dbt v2](/guides/dbt-platform-local-workflow) guide for how to keep credentials, environment variables, and v2 versions in sync between your local extension and dbt platform.
 
 ## More information about dbt v2
 

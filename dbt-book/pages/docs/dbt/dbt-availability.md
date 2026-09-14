@@ -3,7 +3,7 @@ type: Web Page
 title: Feature availability | dbt Developer Hub
 description: Learn where dbt is available and what you get with v2.
 resource: https://docs.getdbt.com/docs/dbt/dbt-availability
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Feature availability
@@ -12,7 +12,7 @@ You can get started with many dbt features right away, and even more are availab
 
 ## What you get with v2
 
-Feature availability may change as the dbt v2 moves toward general availability.
+Feature availability may change as dbt v2 moves toward general availability.
 
 You can get started right away with many dbt features, free forever! You can also try advanced features by running [`dbt login`](/reference/commands/login?version=2.0) to create a free dbt platform account for the best experience:
 
@@ -23,7 +23,7 @@ Creating an account also unlocks additional free-tier access to dbt services.
 
 | Feature | Free forever (for real!) | Requires login to any dbt platform account, free or paid | 
 |---|---|---|
-| dbt Core v1.x workflows, except dbt docs v1 | ✅ | ✅ | 
+| dbt v1 workflows, except dbt docs v1 | ✅ | ✅ | 
 | Syntax error detection (Jinja, YAML, SQL) | ✅ | ✅ | 
 | dbt lint | ✅ | ✅ | 
 | dbt docs v2 (lite) | ✅ | ✅ | 
@@ -41,7 +41,7 @@ To learn more about VS Code-specific capabilities, refer to [dbt VS Code extensi
 
 - [Install dbt](/docs/local/install-dbt) locally
 - Install the [dbt VS Code extension](/docs/about-dbt-extension)
-- Upgrade environments in the [dbt platform](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-fusion-engine)
+- Upgrade environments in the [dbt platform](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-v2)
 
 ## Was this page helpful?
 

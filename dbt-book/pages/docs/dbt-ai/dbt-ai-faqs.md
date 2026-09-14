@@ -4,7 +4,7 @@ title: dbt AI FAQs | dbt Developer Hub
 description: Answers to common questions about dbt AI features, including dbt Wizard
   and dbt Copilot.
 resource: https://docs.getdbt.com/docs/dbt-ai/dbt-ai-faqs
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # dbt AI FAQs
@@ -107,6 +107,10 @@ dbt Wizard CLI supports BYOK locally for OpenAI, Anthropic, Azure AI Foundry, AW
 ## Privacy and data
 
 This section covers dbt Wizard in the dbt platform. For what the CLI collects and how to opt out, refer to [dbt Wizard CLI data use and telemetry](/docs/dbt-ai/wizard-telemetry).
+
+[How data flows when dbt Wizard runs in the dbt platform, and what is and isn't shared with the AI provider.](#)
+
+Your prompt, project metadata, and any query results you approve are sent to the AI provider over TLS. Warehouse credentials are never shared, queries run only after you approve them, and dbt Labs-managed providers can't retain your data or train on it.
 
 ## Does dbt Wizard access my warehouse data?
 

@@ -3,16 +3,16 @@ type: Web Page
 title: dbt-releases | dbt Developer Hub
 description: Track current versions and release history for v2.
 resource: https://docs.getdbt.com/docs/dbt/dbt-releases
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Self-hosted dbt releases [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
 This page shows release information for local builds of dbt v2 only. v2 releases on the dbt platform adhere to the [release tracks](/docs/dbt-versions/dbt-release-tracks) categories, giving you control over release cadence and stability.
 
-Track current versions and full release history for dbt v2. This data updates live from dbt release channels.
+Track current versions and full release history for v2. This data updates live from dbt release channels.
 
-Each of the versions on this page links to the matching section in the [dbt v2 changelog](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md) on GitHub.
+Each of the versions on this page links to the matching section in the [v2 changelog](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md) on GitHub.
 
 ## Release channels
 
@@ -32,13 +32,13 @@ If a shipped v2 release is later found to contain a regression, dbt Labs flags i
 
 On dbt platform, each [environment](/docs/deploy/deploy-environments) uses the account default or your chosen **release track**. Release tracks control how often that environment receives new v2 builds. They're separate from the local CLI release channels in the previous section.
 
-For cadence, plan availability, and API values (`nightly`, `stable`, and more), refer to [release tracks](/docs/dbt-versions/dbt-release-tracks#fusion-release-tracks). To change the release track for an environment, follow [Upgrade dbt in dbt platform](/docs/dbt-versions/upgrade-dbt-platform-version).
+For cadence, plan availability, and API values (`nightly`, `stable`, and more), refer to [release tracks](/docs/dbt-versions/dbt-release-tracks#dbt-v2-release-tracks). To change the release track for an environment, follow [Upgrade dbt in dbt platform](/docs/dbt-versions/upgrade-dbt-platform-version).
 
 The **Current versions** cards and full release list below pull the public v2 manifest used for *local* installs (`dev`, `canary`, `latest`). You should use [release tracks](/docs/dbt-versions/dbt-release-tracks) for dbt platform planning.
 
 ## Updating your self-hosted installation
 
-The following commands apply only to *local* installations of dbt. They don't affect which v2 build your dbt platform environments use. Instead, you can set a [release track](https://github.com/docs/dbt-versions/dbt-release-tracks#fusion-release-tracks) per environment in dbt platform.
+The following commands apply only to *local* installations of dbt. They don't affect which v2 build your dbt platform environments use. Instead, you can set a [release track](https://github.com/docs/dbt-versions/dbt-release-tracks#dbt-v2-release-tracks) per environment in dbt platform.
 
 Running the system update command without a version flag installs the `latest` stable release:
 
@@ -56,7 +56,9 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 ### All releases
 
-**TimKlense**Sep 3, 2026, 09:03 PM
+[v2.0.0-preview.218](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview218)GoodDevnightlyCanaryLatestST MondayST WednesdaystableST Thursdayst-monday-stablest-wednesday-stablest-thursday-stable
+
+**johnchappelledbt**Sep 9, 2026, 10:19 PM
 
 **github-merge-queue**Aug 26, 2026, 08:59 AM
 
@@ -64,49 +66,49 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 **mach-kernel**Aug 25, 2026, 03:50 PM
 
-[v2.0.0-preview.212](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview212)GoodDevnightlyCanarystablest-monday-stableLatestst-wednesday-stableextendedst-thursday-stable
+[v2.0.0-preview.212](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview212)GoodDevnightlyCanarystablest-monday-stableLatestst-wednesday-stableextendedst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extended
 
-**TimKlense**Sep 3, 2026, 09:03 PM
+**johnchappelledbt**Sep 9, 2026, 10:19 PM
 
 **jeremyhutt11**Aug 26, 2026, 11:46 PM
 
-[v2.0.0-preview.209](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview209)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
+[v2.0.0-preview.209](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview209)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 
 **TimKlense**Aug 20, 2026, 09:09 PM
 
 **github-merge-queue**Aug 8, 2026, 08:59 AM
 
-[v2.0.0-preview.205](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview205)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
+[v2.0.0-preview.205](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview205)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 
 **akbog**Aug 14, 2026, 02:44 AM
 
 **akbog**Aug 3, 2026, 08:18 PM
 
-[v2.0.0-preview.203](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview203)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableextendedst-wednesday-stableST Thursdayst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extendedfallback
+[v2.0.0-preview.203](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview203)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableextendedst-wednesday-stableST Thursdayst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
 
-**TimKlense**Sep 3, 2026, 09:03 PM
+**johnchappelledbt**Sep 9, 2026, 10:19 PM
 
-[v2.0.0-preview.202](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview202)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
+[v2.0.0-preview.202](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview202)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 
 **TimKlense**Jul 30, 2026, 09:26 PM
 
-[v2.0.0-preview.200](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview200)GoodDevnightlyCanaryLateststableST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
+[v2.0.0-preview.200](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview200)GoodDevnightlyCanaryLateststableST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 
 **TimKlense**Jul 23, 2026, 09:25 PM
 
-[v2.0.0-preview.199](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview199)GoodDevCanarynightlystableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
+[v2.0.0-preview.199](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview199)GoodDevCanarynightlystableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 
 **jeremyhutt11**Jul 16, 2026, 10:12 PM
 
-[v2.0.0-preview.196](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview196)GoodDevCanaryLateststableST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
+[v2.0.0-preview.196](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview196)GoodDevCanaryLateststableST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 
 **TimKlense**Jul 9, 2026, 09:31 PM
 
-[v2.0.0-preview.194](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview194)GoodDevCanarystableextendedst-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
+[v2.0.0-preview.194](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview194)GoodDevCanarystableextendedst-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
 
 **TimKlense**Sep 3, 2026, 09:03 PM
 
-[v2.0.0-preview.193](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview193)GoodDevCanaryLatestnightlystableST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
+[v2.0.0-preview.193](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview193)GoodDevCanaryLatestnightlystableST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 
 **TimKlense**Jul 2, 2026, 09:26 PM
 
@@ -114,7 +116,7 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 **akbog**Jun 12, 2026, 09:14 PM
 
-[v2.0.0-preview.190](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview190)GoodDevCanarynightlystableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
+[v2.0.0-preview.190](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview190)GoodDevCanarynightlystableLatestST Mondayst-monday-stableST Wednesdayst-wednesday-stableST Thursdayst-thursday-stable
 
 **TimKlense**Jun 25, 2026, 09:33 PM
 
@@ -122,7 +124,7 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 **fa-assistant**Jun 8, 2026, 07:05 PM
 
-[v2.0.0-preview.186](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview186)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableextendedST Thursdayst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
+[v2.0.0-preview.186](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview186)GoodDevnightlyCanarystableLatestST Mondayst-monday-stableextendedST Thursdayst-thursday-stablest-monday-extendedst-wednesday-extendedst-thursday-extendedfallbackst-monday-fallbackst-wednesday-fallbackst-thursday-fallback
 
 **laconc**Aug 6, 2026, 10:00 PM
 
@@ -138,15 +140,15 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 **fa-assistant**May 29, 2026, 01:12 PM
 
-[v2.0.0-preview.177](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview177)GoodDevCanarystableLatestnightlyst-thursday-stableST Mondayst-monday-stableST WednesdayST Thursday
+[v2.0.0-preview.177](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview177)GoodDevCanarystableLatestnightlyst-thursday-stableST Mondayst-monday-stableST WednesdayST Thursday
 
 **fa-assistant**May 29, 2026, 01:10 PM
 
-[v2.0.0-preview.176](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview176)GoodDevCanarynightlystableLatestst-wednesday-stablest-thursday-stableST MondayST WednesdayST Thursday
+[v2.0.0-preview.176](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview176)GoodDevCanarynightlystableLatestst-wednesday-stablest-thursday-stableST MondayST WednesdayST Thursday
 
 **fa-assistant**May 21, 2026, 09:31 PM
 
-[v2.0.0-preview.175](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview175)GoodDevCanaryLateststablest-thursday-stablest-monday-stablest-wednesday-stableST MondayextendedfallbacknightlyST WednesdayST Thursdayst-monday-extendedst-monday-fallbackst-wednesday-extendedst-wednesday-fallbackst-thursday-extendedst-thursday-fallback
+[v2.0.0-preview.175](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview175)GoodDevCanaryLateststablest-thursday-stablest-monday-stablest-wednesday-stableST MondayextendedfallbacknightlyST WednesdayST Thursdayst-monday-extendedst-monday-fallbackst-wednesday-extendedst-wednesday-fallbackst-thursday-extendedst-thursday-fallback
 
 **TimKlense**Jul 9, 2026, 09:31 PM
 
@@ -158,7 +160,7 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 **fa-assistant**Apr 16, 2026, 09:21 PM
 
-[v2.0.0-preview.170](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview170)GoodDevCanaryLatestextendedfallbackst-thursday-extendedst-thursday-fallbackst-monday-extendedst-monday-fallbackst-wednesday-extendedst-wednesday-fallback
+[v2.0.0-preview.170](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview170)GoodDevCanaryLatestextendedfallbackst-thursday-extendedst-thursday-fallbackst-monday-extendedst-monday-fallbackst-wednesday-extendedst-wednesday-fallback
 
 **agelber-dbt**May 1, 2026, 02:22 PM
 
@@ -222,7 +224,7 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 **github-merge-queue**Jan 16, 2026, 01:14 PM
 
-[2.0.0-preview.97](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview97)Known Bad
+[2.0.0-preview.97](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview97)Known Bad
 
 **fa-assistant**Jan 22, 2026, 10:10 PM
 
@@ -306,9 +308,9 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 
 **ddk-dbt**Oct 3, 2025, 03:26 PM
 
-[v2.0.0-preview.27](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview27)Known Bad
+[v2.0.0-preview.27](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview27)Known Bad
 
-[v2.0.0-preview.23](https://github.com/dbt-labs/dbt-core/blob/main/CHANGELOG-fusion.md#200-preview23)Known Bad
+[v2.0.0-preview.23](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview23)Known Bad
 
 **akbog**May 12, 2026, 08:21 PM
 

@@ -4,7 +4,7 @@ title: Add data tests to your DAG | dbt Developer Hub
 description: Configure dbt data tests to assess the quality of your input data and
   ensure accuracy in resulting datasets.
 resource: https://docs.getdbt.com/docs/build/data-tests
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Add data tests to your DAG
@@ -176,7 +176,7 @@ Done. PASS=2 WARN=0 ERROR=0 SKIP=0 TOTAL=2
 ```
 1. Check out the SQL dbt is running by either:
   - **dbt:** checking the Details tab.
-  - **dbt Core:** checking the`target/compiled` directory
+  - **dbt v1:** checking the`target/compiled` directory
 
 **Unique test**
 
@@ -222,12 +222,12 @@ where {{ column_name }} is null
 ```
 ## Running only data tests
 
-To run data tests while excluding unit tests, use the `test_type` selector — this works across all engines (dbt Core and Fusion):
+To run data tests while excluding unit tests, use the `test_type` selector — this works across all engines (dbt v1 and dbt v2):
 
 ```
 dbt test --select "test_type:data"
 ```
-In dbt Core (v1.9+), you can also use `dbt test --resource-type test`. For more options, refer to [test selection examples](/reference/node-selection/test-selection-examples).
+In dbt (v1.9+), you can also use `dbt test --resource-type test`. For more options, refer to [test selection examples](/reference/node-selection/test-selection-examples).
 
 ## Storing data test failures
 

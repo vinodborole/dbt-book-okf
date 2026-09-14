@@ -1,27 +1,27 @@
 ---
 type: Web Page
 title: Setting up dbt State | dbt Developer Hub
-description: Learn how to install and configure dbt State across dbt Core, dbt platform,
-  and Fusion.
+description: Learn how to install and configure dbt State across dbt v1, dbt platform,
+  and dbt v2.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-setup
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Setting up dbt State [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
-This page walks you through setting up dbt State across dbt Core, dbt platform, and Fusion.
+This page walks you through setting up dbt State across dbt v1, dbt platform, and dbt v2.
 
 ## Prerequisites
 
 Before you set up dbt State, make sure you have:
 
-- **A supported dbt version** : dbt State is natively available in dbt platform and the dbt Fusion engine. It's also available as a plugin for dbt Core v1.7–1.12.
+- **A supported dbt version** : dbt State is natively available in dbt platform and dbt v2. It's also available as a plugin for dbt v1.7–1.12.
 - **A supported data platform** : Snowflake, Databricks, BigQuery, or Redshift. More warehouses are on the roadmap.
 - **A dbt platform account** : Refer to[About dbt State](/docs/deploy/dbt-state-about#signing-up-for-dbt-state) for sign-up details, and[dbt State usage and pricing](/docs/platform/billing/dbt-state-usage) for pricing details. Note that dbt State isn't available on[legacy Starter](/docs/platform/billing/plans-and-billing#legacy-plans) plan. Please[contact dbt Labs](https://www.getdbt.com/contact) if that applies to you.
 
 ## Setting up dbt State
 
-Set up dbt State either in dbt platform or locally in dbt Core by using the following steps depending on how you're using dbt:
+Set up dbt State either in the dbt platform or self-hosted dbt by using the following steps depending on how you're using dbt:
 
 - Already logged in to dbt platform and managing your account? Use **dbt Account settings** .
 - Signing up or logging in through the [dbt platform sign-up page](http://us1.dbt.com/register?_dbtsrc=dbt-state) ? Use**dbt platform sign-up** .
@@ -96,7 +96,7 @@ To enable dbt State for everyone on your project, add [`manage_state: true`](/re
 flags:
   manage_state: true
 ```
-dbt State is available as a plugin for dbt Core v1.7+. If you are running on dbt Core v1.9 or older, we encourage you to upgrade to a [more recent version with ongoing support](/docs/dbt-versions#latest-releases).
+dbt State is available as a plugin for dbt v1.7+. If you are running on dbt v1.9 or older, we encourage you to upgrade to a [more recent version with ongoing support](/docs/dbt-versions#latest-releases).
 
 To install the plugin:
 
@@ -122,7 +122,7 @@ Agree to the dbt State Terms of Service and click **Start 30-day trial** .Once s
 
 dbt State is now enabled and will run automatically on every `dbt run` or `dbt build`.
 
-The CLI flags `--manage-state` and `--no-manage-state` are not available in older dbt Core versions. Use the environment variable (`DBT_ENGINE_ENABLE_STATE`) or project flag (`enable_state`) to enable or disable dbt State.
+The CLI flags `--manage-state` and `--no-manage-state` are not available in older dbt v1 versions. Use the environment variable (`DBT_ENGINE_ENABLE_STATE`) or project flag (`enable_state`) to enable or disable dbt State.
 
 To see how dbt State optimizes your runs, refer to [dbt State usage examples](/docs/deploy/dbt-state-examples).
 
@@ -139,11 +139,13 @@ In this example, models in the `prod` target rebuild only when upstream data is 
 
 For more details, refer to the [`lag_tolerance` config reference](/reference/resource-configs/lag-tolerance).
 
+To help you tune `lag_tolerance` values, the **dbt State** page on the dbt platform provides [lag tolerance recommendations](/docs/deploy/dbt-state-interface#lag-tolerance-recommendations) based on your models' 30-day build history, so you can see which models would benefit from a higher tolerance.
+
 ## Inviting team members
 
 The more team members you have using dbt State, the better it gets; more team members means more opportunities to clone existing nodes rather than rebuilding them. To invite colleagues:
 
-- From the dbt Core 2.0 CLI: Have your colleagues run [`dbt login`](/reference/commands/login?version=2.0) after dbt State is enabled on the account.
+- From the v2 CLI: Have your colleagues run [`dbt login`](/reference/commands/login?version=2.0) after dbt State is enabled on the account.
 - From dbt platform: Go to **Account settings** >**Users** and click**Invite users** . For more information, refer to[Invite new users](/docs/platform/manage-access/invite-users#invite-new-users) .
 
 ## Debugging dbt State

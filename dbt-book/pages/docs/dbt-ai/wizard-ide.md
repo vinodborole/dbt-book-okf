@@ -5,7 +5,7 @@ description: Use dbt Wizard in the Studio IDE to write or refactor dbt models fr
   natural language, validate with your dbt engine, and run against your warehouse
   with full project context.
 resource: https://docs.getdbt.com/docs/dbt-ai/wizard-ide
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # dbt Wizard in Studio IDE [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -83,29 +83,29 @@ Instead of hanging or showing a generic error, the agent returns a clear message
 
 You can then choose whether to retry the command, narrow the request, or take another action.
 
-### Fusion migration workflow
+### dbt v2 migration workflow
 
-If you have access to [dbt Wizard](/docs/dbt-ai/wizard-ide) with [AI features](/docs/platform/manage-dbt-ai) enabled, you can use the [Fusion migration workflow](/docs/dbt-ai/wizard-ide#fusion-migration-workflow) skill. This skill can help you fix compatibility errors directly from the Studio IDE using dbt Wizard — no manual log investigation needed. It classifies every error, applies validated fixes automatically, and surfaces what's blocked.
+If you have access to [dbt Wizard](/docs/dbt-ai/wizard-ide) with [AI features](/docs/platform/manage-dbt-ai) enabled, you can use the [dbt v2 migration workflow](/docs/dbt-ai/wizard-ide#fusion-migration-workflow) skill. This skill can help you fix compatibility errors directly from the Studio IDE using dbt Wizard — no manual log investigation needed. It classifies every error, applies validated fixes automatically, and surfaces what's blocked.
 
-The Fusion migration workflow is accessible through the dbt Wizard in the Studio IDE. If you're using VS Code or the dbt platform CLI, use the [autofix tool](https://docs.getdbt.com/guides/dbt-package-compat?step=4) instead.
+The dbt v2 migration workflow is accessible through the dbt Wizard in the Studio IDE. If you're using VS Code or the dbt platform CLI, use the [autofix tool](https://docs.getdbt.com/guides/dbt-package-compat?step=4) instead.
 
 1. From the job list, click the **Review job** button for a job with a successful run.
-  - If you don't see the **Review job** button, enable the**Show Fusion eligibility** toggle in the job list.
+  - If you don't see the **Review job** button, enable the**Show dbt v2 eligibility** toggle in the job list.
 2. If you don't see the 
-3. In the **Fusion eligibility unknown for this job** pop-up, click**Debug in Studio with dbt Wizard** .
-4. dbt redirects you to the Studio IDE and sets your personal development environment to Fusion.
-5. dbt Wizard opens and automatically triggers the Fusion migration skill with this prompt:
+3. In the **dbt v2 eligibility unknown for this job** pop-up, click**Debug in Studio with dbt Wizard** .
+4. dbt redirects you to the Studio IDE and sets your personal development environment to dbt v2.
+5. dbt Wizard opens and automatically triggers the dbt v2 migration skill with this prompt:
 ```
-I need help fixing Fusion compatibility issues in this project. Please investigate and resolve any deprecation warnings or incompatibilities. Please use the migrating-dbt-core-to-fusion skill to guide this.
+I need help fixing dbt v2 compatibility issues in this project. Please investigate and resolve any deprecation warnings or incompatibilities. Please use the migrating-dbt-core-to-fusion skill to guide this.
 ```
 6. Review and approve dbt Wizard's permission requests so it can run the commands it needs.
 7. The dbt Wizard iteratively runs `dbt compile` , reads the results, and applies fixes until it reaches a successful compile or encounters an error it can't resolve. If it gets blocked, it exits cleanly, explains what it could not fix, and creates and links to a markdown file summarizing all changes made.
 8. When the project compiles with no warnings or errors, commit and publish your changes.
-9. After you merge the changes, wait for the job to run again or run it manually on Fusion.
+9. After you merge the changes, wait for the job to run again or run it manually on dbt v2.
 
-[The Developer Agent's fusion migration workflow triaging and fixing Fusion compatibility errors in the Studio IDE.](#)
+[The Developer Agent's v2 migration workflow triaging and fixing v2 compatibility errors in the Studio IDE.](#)
 
-For more on how to prepare your project for Fusion and what to do when you hit compatibility errors, see the [dbt v2 readiness checklist](/docs/dbt/dbt-readiness) and the [Upgrade to Fusion guides](/guides/prepare-dbt-upgrade).
+For more on how to prepare your project for dbt v2 and what to do when you hit compatibility errors, see the [dbt v2 readiness checklist](/docs/dbt/dbt-readiness) and the [Upgrade to dbt v2 guides](/guides/prepare-v2-upgrade).
 
 ### Writing effective prompts
 

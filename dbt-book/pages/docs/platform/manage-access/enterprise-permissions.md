@@ -3,7 +3,7 @@ type: Web Page
 title: Enterprise permissions | dbt Developer Hub
 description: Permission sets for Enterprise plans.
 resource: https://docs.getdbt.com/docs/platform/manage-access/enterprise-permissions
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Enterprise permissions
@@ -119,7 +119,7 @@ Key:
 
 #### Project access for project permissions
 
-| Project-level permission | Admin | Analyst | Analyst read <sup>***</sup> | Cost Insights Admin | Cost Insights Viewer | Database admin | Developer | Fusion admin | Git Admin | Job admin | Job creator | Job runner | Job viewer | Metadata (Discovery API only) | Semantic Layer | Stakeholder/Read-Only | Team admin | 
+| Project-level permission | Admin | Analyst | Analyst read <sup>***</sup> | Cost Insights Admin | Cost Insights Viewer | Database admin | Developer | v2 Migration Admin | Git Admin | Job admin | Job creator | Job runner | Job viewer | Metadata (Discovery API only) | Semantic Layer | Stakeholder/Read-Only | Team admin | 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Environment credentials | W | R | R | - | - | W | R | - | R | W | R | - | - | - | - | R | R | 
 | Custom env. variables | W | W <sup>**</sup> | R | - | - | W | W <sup>**</sup> | - | W | W | R | - | R | - | - | R | W | 
@@ -127,7 +127,7 @@ Key:
 | Data platform configs | W | W | R | - | - | W | W | - | R | W | R | - | - | - | - | R | R | 
 | Develop (IDE or CLI) | W | W | - | - | - | - | W | - | - | - | - | - | - | - | - | - | - | 
 | Environments | W | R | R | - | - | R | R | - | R | W | R | - | R | - | - | R | R | 
-| Fusion upgrade | - | - | - | - | - | - | - | W | - | - | - | - | - | - | - | - | - | 
+| dbt v2 upgrade | - | - | - | - | - | - | - | W | - | - | - | - | - | - | - | - | - | 
 | Jobs | W | R <sup>*</sup> | - | R | R | R <sup>*</sup> | R <sup>*</sup> | - | R <sup>*</sup> | W | W | R | R | - | - | R | R <sup>*</sup> | 
 | Metadata GraphQL API access | R | R | R | R | R | R | R | - | R | R | R | - | R | R | - | R | R | 
 | Permissions | W | - | - | - | - | R | R | - | R | - | - | - | - | - | - | - | R | 

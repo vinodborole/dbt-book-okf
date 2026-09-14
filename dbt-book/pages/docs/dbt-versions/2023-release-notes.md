@@ -3,7 +3,7 @@ type: Web Page
 title: 2023 dbt platform release notes | dbt Developer Hub
 description: dbt platform release notes for 2023
 resource: https://docs.getdbt.com/docs/dbt-versions/2023-release-notes
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # 2023 dbt platform release notes
@@ -116,7 +116,7 @@ For users on dbt version 1.5 and lower using dbt Metrics without Snowflake proxy
   - Coming soon — Schedule exports (a way to build tables in your data platform) as part of your dbt Cloud job. Use the APIs to call an export, then access them in your preferred BI tool.
  The dbt Semantic Layer is available to [dbt Cloud Team or Enterprise](https://www.getdbt.com/) multi-tenant plans on dbt v1.6 or higher.
   - Team and Enterprise customers can use 1,000 Queried Metrics per month for no additional cost on a limited trial basis, subject to reasonable use limitations. Refer to [Billing](/docs/platform/billing/how-pricing-works#what-counts-as-a-queried-metric) for more information.
-  - dbt Developer plans and dbt Core users can define metrics but won't be able to query them with integrated tools.
+  - dbt Developer plans and dbt v1 users can define metrics but won't be able to query them with integrated tools.
 - Brand new 
 
 ## September 2023
@@ -155,7 +155,7 @@ If you had set up a CI job before October 2, 2023, the job might've been misclas
   - We now have two new best practice guides: [How we build our metrics](/best-practices/how-we-build-our-metrics/semantic-layer-1-intro) and[Set up Continuous Integration](/guides/set-up-ci) .
 - Added a 
 - 
-## Removing prerelease versionsPreviously, when dbt Labs released a new [version](/docs/dbt-versions#how-dbt-core-uses-semantic-versioning) in dbt Cloud, the older patch*prerelease* version and the*latest* version remained as options in the dropdown menu available in the**Environment settings** . Now, when the*latest* version is released, the*prerelease* version will be removed and all customers remaining on it will be migrated seamlessly. There will be no interruptions to service when this migration occurs.To see which version you are currently using and to upgrade, select **Deploy** in the top navigation bar and select**Environments** . Choose the preferred environment and click**Settings** . Click**Edit** to make a change to the current dbt version. dbt Labs recommends always using the latest version whenever possible to take advantage of new features and functionality.
+## Removing prerelease versionsPreviously, when dbt Labs released a new [version](/docs/dbt-versions#how-dbt-v1-uses-semantic-versioning) in dbt Cloud, the older patch*prerelease* version and the*latest* version remained as options in the dropdown menu available in the**Environment settings** . Now, when the*latest* version is released, the*prerelease* version will be removed and all customers remaining on it will be migrated seamlessly. There will be no interruptions to service when this migration occurs.To see which version you are currently using and to upgrade, select **Deploy** in the top navigation bar and select**Environments** . Choose the preferred environment and click**Settings** . Click**Edit** to make a change to the current dbt version. dbt Labs recommends always using the latest version whenever possible to take advantage of new features and functionality.
 
 ## August 2023
 

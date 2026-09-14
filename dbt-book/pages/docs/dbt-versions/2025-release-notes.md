@@ -3,7 +3,7 @@ type: Web Page
 title: 2025 dbt platform release notes | dbt Developer Hub
 description: 2025 dbt platform release notes
 resource: https://docs.getdbt.com/docs/dbt-versions/2025-release-notes
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # 2025 dbt platform release notes
@@ -25,7 +25,7 @@ Release notes are grouped by month for both multi-tenant and virtual private clo
 - **New and enhancements:** The dbt[Studio IDE user interface](/docs/platform/studio-ide/ide-user-interface) has been enhanced to bring more powerful development features to your fingertips:
   - A newly designed toolbar that groups all of your action and project insight tabs for easy access.
   - A dedicated inline **Commands** tab for history and logs.
-  - When you upgrade your development environment to the dbt Fusion engine, the environment includes a new **Problems** tab that gives you live error detection on issues that could block your project from running successfully.
+  - When you upgrade your development environment to dbt v2, the environment includes a new **Problems** tab that gives you live error detection on issues that could block your project from running successfully.
 
 ## November 2025
 
@@ -52,10 +52,10 @@ Release notes are grouped by month for both multi-tenant and virtual private clo
 The following features are new or enhanced as part of [dbt's Coalesce analytics engineering conference](https://coalesce.getdbt.com/event/21662b38-2c17-4c10-9dd7-964fd652ab44/summary) from October 13-16, 2025:
 
 - **New** : The[dbt MCP server](/docs/dbt-ai/about-mcp) is now generally available (GA). For more information on the dbt MCP server and dbt Agents, refer to the[Announcing dbt Agents and the remote dbt MCP Server: Trusted AI for analytics](https://www.getdbt.com/blog/dbt-agents-remote-dbt-mcp-server-trusted-ai-for-analytics) blog post.
-- **Private preview** : The[dbt platform (powered by Fusion)](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-fusion-engine) is now in private preview. If you have any questions, please reach out to your account manager.
+- **Private preview** : The[dbt platform (powered by Fusion)](/docs/dbt-versions/upgrade-dbt-platform-version#dbt-v2) is now in private preview. If you have any questions, please reach out to your account manager.
   - [About data platform connections](/docs/platform/connect-data-platform/about-connections) lists all available dbt platform connections on Fusion and the supported authentication methods per connection.
 - **New** : Fusion‑specific configuration is now available for BigQuery, Databricks, Redshift, and Snowflake. For more information, see[Connect Fusion to your data platform](/docs/local/profiles.yml) .
-- **Alpha** : The`dbt-salesforce` adapter is available via the dbt Fusion engine CLI. Note that this connection is in the Alpha product stage and is not production-ready. For more information, see[Salesforce Data Cloud setup](/docs/local/connect-data-platform/salesforce-data-cloud-setup) .
+- **Alpha** : The`dbt-salesforce` adapter is available via dbt v2 CLI. Note that this connection is in the Alpha product stage and is not production-ready. For more information, see[Salesforce Data Cloud setup](/docs/local/connect-data-platform/salesforce-data-cloud-setup) .
 - **Private preview** :[State-aware orchestration](/docs/deploy/state-aware-about) is now in private preview!
   - **New** : You can now[enable state-aware orchestration](/docs/deploy/state-aware-setup) by selecting**Enable Fusion cost optimization features** in your job settings. Previously, you had to disable**Force node selection** to enable state-aware orchestration.
   - **Private beta** : The[Efficient Testing feature](/docs/deploy/state-aware-about#efficient-testing-in-state-aware-orchestration) is now available in private beta. This feature reduces warehouse costs by avoiding redundant data tests and combining multiple tests in a single query.
@@ -68,7 +68,7 @@ The following features are new or enhanced as part of [dbt's Coalesce analytics 
 - **New** :[dbt Insights](/docs/explore/dbt-insights) is now generally available (GA)!
   - **Private beta** : The[Analyst agent](/docs/explore/navigate-dbt-insights#dbt-copilot) is now available in dbt Insights. The Analyst agent is a conversational AI feature where you can ask natural language prompts and receive analysis in real-time. For more information, see[Analyze data with the Analyst agent](/docs/dbt-ai/analyst-agent) .
   - **Beta** : The[Semantic Layer querying](/docs/explore/navigate-dbt-insights#semantic-layer-querying) within dbt Insights is now available in beta. With this feature, you can build SQL queries against the Semantic Layer without writing SQL code. It guides you in creating queries based on available metrics, dimensions, and entities.
-  - **Enhancement** : In[dbt Insights](/docs/explore/dbt-insights) , projects upgraded to the[dbt Fusion engine](/docs/introduction) get[Language Server Protocol (LSP) features](/docs/explore/navigate-dbt-insights#lsp-features) and their compilation running on Fusion.
+  - **Enhancement** : In[dbt Insights](/docs/explore/dbt-insights) , projects upgraded to the[dbt v2](/docs/introduction) get[Language Server Protocol (LSP) features](/docs/explore/navigate-dbt-insights#lsp-features) and their compilation running on dbt v2.
 - **New** :[MetricFlow](/docs/build/about-metricflow) is now developed and maintained as part of the[Open Semantic Interchange (OSI)](https://www.snowflake.com/en/blog/open-semantic-interchange-ai-standard/) initiative, and is distributed under the[Apache 2.0 license](https://github.com/dbt-labs/metricflow/blob/main/LICENSE) . For more information, see the blog post about[Open sourcing MetricFlow](https://www.getdbt.com/blog/open-source-metricflow-governed-metrics) .
 
 ### Pre-Coalesce
@@ -77,7 +77,7 @@ The following features are new or enhanced as part of [dbt's Coalesce analytics 
 **Behavior change** : dbt platform[access URLs](/docs/platform/about-platform/access-regions-ip-addresses) for accounts in the US multi-tenant (US MT) region are transitioning from`cloud.getdbt.com` to dedicated domains on`dbt.com` (for example,`us1.dbt.com` ). Users will be automatically redirected, which means no action is required. EMEA and APAC MT accounts are not impacted by this change and will be updated by the end of November 2025.Organizations that use network allow-listing should add `YOUR_ACCESS_URL.dbt.com` to their allow list (for example, if your access URL is`ab123.us1.dbt.com` , add the entire domain`ab123.us1.dbt.com` to your allow list).All OAuth, Git, and public API integrations will continue to work with the previous domain. View the updated access URL in dbt platform's **Account settings** page.For questions, contact [support@getdbt.com](mailto:support@getdbt.com) .
 - 
 **Enhancement** :
-  - **Fusion MCP tools** — Added Fusion tools that support`compile_sql` and`get_column_lineage` (Fusion-exclusive) for both[Remote](/docs/dbt-ai/mcp-available-tools#fusion-tools-remote) and[Local](/docs/dbt-ai/mcp-available-tools#fusion-tools-local) usage. Remote Fusion tools defer to your prod environment by default (set with`x-dbt-prod-environment-id` ); you can disable deferral with`x-dbt-fusion-disable-defer=true` . Refer to[set up remote MCP](/docs/dbt-ai/setup-remote-mcp) for more info.
+  - **dbt v2 MCP tools** — Added dbt v2 tools that support`compile_sql` and`get_column_lineage` (Fusion-exclusive) for both[Remote](/docs/dbt-ai/mcp-available-tools#fusion-tools-remote) and[Local](/docs/dbt-ai/mcp-available-tools#fusion-tools-local) usage. Remote dbt v2 tools defer to your prod environment by default (set with`x-dbt-prod-environment-id` ); you can disable deferral with`x-dbt-fusion-disable-defer=true` . Refer to[set up remote MCP](/docs/dbt-ai/setup-remote-mcp) for more info.
   - **Self-hosted MCP server OAuth** — You can now authenticate the self-hosted dbt MCP server to the dbt platform with OAuth (supported docs for[Claude](/docs/dbt-ai/integrate-mcp-claude) ,[Cursor](/docs/dbt-ai/integrate-mcp-cursor) , and[VS Code](/docs/dbt-ai/integrate-mcp-vscode) ), reducing local secret management and standardizing setup. Refer to[dbt platform authentication](/docs/dbt-ai/setup-local-mcp#dbt-platform-authentication) for more information.
 - 
 **Behavior change** : The CodeGenCodeLens feature for creating models from your sources with a click of a button has been temporarily removed from the Studio IDE due to compatibility issues. We plan to reintroduce this feature in the near future for both the IDE and the VS Code extension.
@@ -154,7 +154,7 @@ The following features are new or enhanced as part of our [dbt Launch Showcase](
 
 ## March 2025
 
-- **Behavior change** : As of March 31st, 2025, dbt Core versions 1.0, 1.1, and 1.2 have been deprecated from dbt. They are no longer available to select as versions for dbt projects. Workloads currently on these versions will be automatically upgraded to v1.3, which may cause new failures.
+- **Behavior change** : As of March 31st, 2025, dbt v1 versions 1.0, 1.1, and 1.2 have been deprecated from dbt. They are no longer available to select as versions for dbt projects. Workloads currently on these versions will be automatically upgraded to v1.3, which may cause new failures.
 - **Enhancement** :[Semantic Layer](/docs/use-dbt-semantic-layer/dbt-sl) users on single-tenant configurations no longer need to contact their account representative to enable this feature. Setup is now self-service and available across all tenant configurations.
 - **New** : The Semantic Layer now supports Postgres as a data platform. For more details on how to set up the Semantic Layer for Postgres, see[Set up the Semantic Layer](/docs/use-dbt-semantic-layer/setup-sl) .
 - **New** : New[environment variable default](/docs/build/environment-variables#dbt-cloud-context)`DBT_CLOUD_INVOCATION_CONTEXT` .

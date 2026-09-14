@@ -4,7 +4,7 @@ title: dbt environments | dbt Developer Hub
 description: Learn about dbt's development environment to execute your project in
   the IDE
 resource: https://docs.getdbt.com/docs/dbt-platform-environments
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # dbt environments
@@ -41,7 +41,7 @@ Each dbt project can only have a single development environment, but can have an
 | **Determines settings for** | Studio IDE or dbt platform CLI | dbt Job runs | dbt Job runs | dbt Job runs | 
 | **How many can I have in my project?** | 1 | Any number | 1 | 1 | 
 
-For users familiar with development on dbt Core, each environment is roughly analogous to an entry in your `profiles.yml` file, with some additional information about your repository to ensure the proper version of code is executed. More info on dbt core environments [here](/docs/local/dbt-environments).
+For users familiar with development on dbt v1, each environment is roughly analogous to an entry in your `profiles.yml` file, with some additional information about your repository to ensure the proper version of code is executed. More info on v1 environments [here](/docs/local/dbt-environments).
 
 ## Common environment settings
 
@@ -52,7 +52,7 @@ Both development and deployment environments have a section called **General Set
 | Environment name | Production | The environment name | Any string! | 
 | Environment type | Deployment | The type of environment | Deployment, Development | 
 | Set deployment type | PROD | Designates the deployment environment type. | Production, Staging, General | 
-| dbt version | Latest | dbt automatically upgrades the dbt version running in this environment, based on the [release track](/docs/dbt-versions/dbt-release-tracks) you select. | Latest, Compatible, Extended | 
+| dbt version | **v1 Latest** | dbt automatically upgrades the dbt version running in this environment, based on the [release track](/docs/dbt-versions/dbt-release-tracks) you select. | **v2 Stable** ,**v2 Nightly** ,**v2 Extended** ,**v1 Latest** ,**v1 Compatible** ,**v1 Extended** | 
 | Only run on a custom branch | ☑️ | Determines whether to use a branch other than the repository’s default | See below | 
 | Custom branch | dev | Custom Branch name | See below | 
 
@@ -142,7 +142,7 @@ To change an environment's settings (such as its name, credentials, or dbt versi
 1. Navigate to **Orchestration** >**Environments** .
 2. Click the **environment name** you want to change.
 3. Click **Settings** and then**Edit** .
-4. Update the fields you want to change. For example, you can edit the environment name, dbt version (for eligible account tiers and supported adapters, **Fusion Stable** is the default for new deployment environments).
+4. Update the fields you want to change. For example, you can edit the environment name, dbt version (for eligible account tiers and supported adapters, **v2 Stable** is the default for new deployment environments).
 5. Click **Save** to apply your changes.
 
 For details on available settings, see [Common environment settings](/docs/dbt-platform-environments#common-environment-settings) in the environment info above.

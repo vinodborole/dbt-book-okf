@@ -4,12 +4,12 @@ title: Install dbt | dbt Developer Hub
 description: Learn how to install the dbt CLI and other tools in your Windows, macOS,
   or Linux environment
 resource: https://docs.getdbt.com/docs/local/install-dbt
-timestamp: '2026-08-31T12:02:36.702022+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Install dbt
 
-Get dbt running on your machine in a few minutes. Installing dbt gives you Fusion by default: the current, free-to-use experience for v2. Choose your preferred installation method:
+Get dbt running on your machine in a few minutes. Installing dbt gives you dbt v2 by default: the current, free-to-use experience for v2. Choose your preferred installation method:
 
 ## Install dbt [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
@@ -56,7 +56,7 @@ Verify your installation: ```
 dbt --version
 ```
 - 
-With dbt v2, you can start using the Fusion experience right away. For the best v2 editor experience, install the dbt VS Code extension to use features like autocomplete, inline errors, and lineage. For full LSP features and other richer Fusion capabilities, run `dbt login` to sign in with a free dbt platform account:```
+With dbt v2, you can start using it right away. For the best v2 editor experience, install the dbt VS Code extension to use features like autocomplete, inline errors, and lineage. For full LSP features and other richer dbt v2 capabilities, run `dbt login` to sign in with a free dbt platform account:```
 dbt login
 ```
 
@@ -69,7 +69,7 @@ If you or your org has a strict requirement to use the open-source runtime, inst
 Common issues and resolutions:
 
 - **dbt command not found:** Add the installation location to your`$PATH` .
-- **Version conflicts:** Check that no other dbt Core or dbt platform CLI versions are installed or active on your machine.
+- **Version conflicts:** Check that no other self-hosted dbt or dbt platform CLI versions are installed or active on your machine.
 - **Installation permissions:** Make sure your user account can install software locally.
 
 ## FAQs

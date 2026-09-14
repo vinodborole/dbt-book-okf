@@ -4,7 +4,7 @@ title: Jinja and macros | dbt Developer Hub
 description: Enhance your SQL with Jinja and macros when developing in dbt to create
   reusable, modular logic.
 resource: https://docs.getdbt.com/docs/build/jinja-macros
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Jinja and macros
@@ -75,7 +75,7 @@ You can recognize Jinja based on the delimiters the language uses, which we refe
 When used in a dbt model, your Jinja needs to compile to a valid query. To check what SQL your Jinja compiles to:
 
 - **Using dbt:** Click the compile button to see the compiled SQL in the Compiled SQL pane
-- **Using dbt Core:** Run`dbt compile` from the command line. Then open the compiled SQL file in the`target/compiled/{project name}/` directory. Use a split screen in your code editor to keep both files open at once.
+- **Using dbt v1:** Run`dbt compile` from the command line. Then open the compiled SQL file in the`target/compiled/{project name}/` directory. Use a split screen in your code editor to keep both files open at once.
 
 ### Macros
 

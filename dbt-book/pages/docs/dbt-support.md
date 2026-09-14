@@ -3,7 +3,7 @@ type: Web Page
 title: dbt support | dbt Developer Hub
 description: 'Support for dbt is available to all users through the following channels:'
 resource: https://docs.getdbt.com/docs/dbt-support
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # dbt support
@@ -14,7 +14,7 @@ Support for dbt is available to all users through the following channels:
 - [The Community Forum](https://discourse.getdbt.com/) .
 - [dbt Community slack](https://www.getdbt.com/community/join-the-community/) .
 
-## dbt Core support
+## dbt support
 
 If you're developing on the command line (CLI) and have questions or need some help — reach out to the helpful dbt community through [the Community Forum](https://discourse.getdbt.com/) or [dbt Community slack](https://www.getdbt.com/community/join-the-community/).
 
@@ -100,7 +100,7 @@ Support tickets are assigned a severity level based on the impact of the issue o
 
 ## Leave feedback
 
-Leave feedback or submit a feature request for dbt or dbt Core.
+Leave feedback or submit a feature request for dbt or dbt v1.
 
 #### Share feedback or feature request for the dbt platform
 
@@ -110,7 +110,7 @@ Leave feedback or submit a feature request for dbt or dbt Core.
 4. Confirm if you'd like dbt Labs to contact you about the feedback (optional).
 5. Click **Send Feedback** .
 
-#### Share feedback or feature request for dbt Core
+#### Share feedback or feature request for dbt
 
 ## External help
 

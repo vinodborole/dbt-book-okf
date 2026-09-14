@@ -4,7 +4,7 @@ title: About the Studio IDE | dbt Developer Hub
 description: Develop, test, run, and build in the Studio IDE. You can compile dbt
   code into SQL and run it against your database directly
 resource: https://docs.getdbt.com/docs/platform/studio-ide/develop-in-studio
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # About the Studio IDE
@@ -65,7 +65,7 @@ The Studio IDE comes with **CodeGenCodeLens**, a powerful feature that simplifie
 
 ### dbt YAML validation
 
-The Studio IDE uses JSON Schema from the open source [dbt-jsonschema](https://github.com/dbt-labs/dbt-jsonschema) project to power YAML completion, structure checks, and inline diagnostics. These schemas are aligned with the dbt Fusion engine specification and apply across [dbt platform release tracks](/docs/dbt-versions/dbt-release-tracks), even when your development environment is running dbt Core.
+The Studio IDE uses JSON Schema from the open source [dbt-jsonschema](https://github.com/dbt-labs/dbt-jsonschema) project to power YAML completion, structure checks, and inline diagnostics. These schemas are aligned with the dbt v2 specification and apply across [dbt platform release tracks](/docs/dbt-versions/dbt-release-tracks), even when your development environment is running dbt v1.
 
 If a warning looks wrong but dbt commands succeed, trust your project commands and report the discrepancy so the schema can be improved. For background on the latest Semantic Layer YAML shape, see [Migrate to the latest YAML spec](/docs/build/latest-metrics-spec).
 
@@ -76,7 +76,7 @@ If a warning looks wrong but dbt commands succeed, trust your project commands a
 With dbt Wizard, you can:
 
 - **Build and refactor models:** Describe what you want to create or change, then review the proposed diff before any files are updated.
-- **Validate changes as you work:** Compile changes with dbt Fusion engine and run them against your warehouse to catch issues early.
+- **Validate changes as you work:** Compile changes with dbt v2 and run them against your warehouse to catch issues early.
 - **Understand downstream impact:** See affected models, tests, and metrics*before* making changes.
 - **Generate YAML resources:** Create documentation, tests, semantic models, and metrics from the Studio IDE console.
 

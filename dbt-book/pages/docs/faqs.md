@@ -7,14 +7,14 @@ description: Our Frequently Asked Questions (FAQs) section is a space where you 
   emailing support@getdbt.com or clicking on the chat widget, and we’ll do our best
   to help out.
 resource: https://docs.getdbt.com/docs/faqs
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 ## 🗃️ Accounts
 
 13 items
 
-## 🗃️ dbt Core
+## 🗃️ dbt v1
 
 3 items
 

@@ -4,7 +4,7 @@ title: About documentation | dbt Developer Hub
 description: Learn how good documentation for your dbt models helps stakeholders discover
   and understand your datasets.
 resource: https://docs.getdbt.com/docs/build/documentation
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # About documentation
@@ -68,7 +68,7 @@ models:
 
 ## Generating documentation
 
-(Applies to dbt v2.0 and later) Using the dbt Fusion engine, dbt Docs v2 replaces the v1 static site with a modern, performant catalog. `dbt docs generate` compiles your project, produces the v2 Parquet artifacts, and writes a static site that the browser queries directly with DuckDB-WASM (WebAssembly), so you don't need a server to view it. To generate and serve documentation:
+(Applies to dbt v2.0 and later) Using dbt v2, dbt Docs v2 replaces the v1 static site with a modern, performant catalog. `dbt docs generate` compiles your project, produces the v2 Parquet artifacts, and writes a static site that the browser queries directly with DuckDB-WASM (WebAssembly), so you don't need a server to view it. To generate and serve documentation:
 
 1. Run `dbt docs generate` to compile your project, write the index, and export the documentation site in a single command.
 2. Run `dbt docs serve` to preview the site locally.
@@ -77,8 +77,8 @@ Refer to [dbt docs commands](/reference/commands/cmd-docs) for full usage detail
 
 dbt provides three complementary ways to [view documentation](/docs/build/view-documentation) after descriptions are generated:
 
-- [**dbt Docs (Legacy)**](/docs/build/view-documentation#dbt-docs) : A static documentation site with model lineage, metadata, and documentation that can be hosted on your web server (like S3 or Netlify). Available for dbt Core v1.x or dbt Developer plans.
-- [**dbt Docs v2**](/docs/build/view-documentation#dbt-docs-v2)[Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles) : A modern, performant open-source catalog with a redesigned UI, Semantic Layer metadata, and column-level lineage, served as a static site you can host anywhere. Available with the dbt Fusion engine and dbt Core 2.0.
+- [**dbt Docs (Legacy)**](/docs/build/view-documentation#dbt-docs) : A static documentation site with model lineage, metadata, and documentation that can be hosted on your web server (like S3 or Netlify). Available for dbt v1 or dbt Developer plans.
+- [**dbt Docs v2**](/docs/build/view-documentation#dbt-docs-v2) : A modern, performant open-source catalog with a redesigned UI, Semantic Layer metadata, and column-level lineage, served as a static site you can host anywhere. Available with dbt v2.
 - [**Catalog**](/docs/explore/explore-projects) : Builds upon dbt Docs to provide a dynamic, real-time interface with enhanced metadata, customizable views, deeper project insights, and collaboration tools. Available on dbt[Starter, Enterprise, or Enterprise+ plans](https://www.getdbt.com/pricing) .
 
 Refer to [View documentation](/docs/build/view-documentation) to get the most out of your dbt project's documentation.

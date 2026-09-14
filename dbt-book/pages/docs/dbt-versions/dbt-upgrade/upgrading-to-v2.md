@@ -3,26 +3,26 @@ type: Web Page
 title: Upgrading to v2 | dbt Developer Hub
 description: New features and changes in v2
 resource: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Upgrading to v2 [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
-v2 is the current era of dbt, delivered through Fusion. When you install dbt, you get Fusion by default. This guide walks you through upgrading a v1 project to v2.
+v2 is the current era of dbt, delivered through dbt v2. When you install dbt, you get dbt v2 by default. This guide walks you through upgrading a v1 project to v2.
 
 v2 is faster and stricter, but your existing project language and DAG semantics carry over, so once you upgrade, your project works as before — just faster.
 
-The dbt Fusion engine is currently available for installation in:
+dbt v2 is currently available for installation in:
 
 Join the conversation in our Community Slack channel [`#dbt-fusion-engine`](https://getdbt.slack.com/archives/C088YCAB6GH).
 
-Read the [Fusion Diaries](https://github.com/dbt-labs/dbt-core/discussions/categories/announcements?discussions_q=is:open+diaries+category:Announcements) for the latest updates.
-
 ## More information about dbt v2
+
+## Resources
 
 ## Install dbt
 
-Upgrading to v2 is an install step. Install dbt using `pip` to get Fusion for v2:
+Upgrading to v2 is an install step. Install dbt using `pip` to get dbt v2 for v2:
 
 ```
 python -m pip install --pre dbt
@@ -37,16 +37,16 @@ This new major version is an opportunity to *strengthen the framework* by removi
 
 That work is documented below — it should be simple, straightforward, and in many cases, auto-fixable with the [`dbt-autofix`](https://github.com/dbt-labs/dbt-autofix) helper or the [agent skill](https://github.com/dbt-labs/dbt-agent-skills/tree/main/skills/dbt-migration/skills/migrating-dbt-core-to-fusion).
 
-If you're on dbt Core v1.12, you can test the rust parser compatibility before fully migrating by using the opt-in [`--use-v2-parser`](/reference/global-configs/parsing#opt-in-v2-parser) flag. This delegates parsing to the v2 parser without changing any other behavior, making it a low-risk way to catch compatibility issues early.
+If you're on dbt v1.12, you can test the rust parser compatibility before fully migrating by using the opt-in [`--use-v2-parser`](/reference/global-configs/parsing#opt-in-v2-parser) flag. This delegates parsing to the v2 parser without changing any other behavior, making it a low-risk way to catch compatibility issues early.
 
 #### Upgrade considerations
 
 Keep in mind the following considerations during the upgrade process:
 
 - 
-**Manifest compatibility** — Fusion produces a`v12`[manifest](/reference/artifacts/manifest-json) that's compatible with dbt Core. The only differences are optional Fusion-specific fields that only Fusion writes, which dbt Core safely ignores.As a result, you can run Fusion and dbt Core side by side. State-dependent features such as `state:modified` ,`--defer` , and cross-environment`dbt docs generate` work across mixed Fusion and dbt Core environments, so you can migrate to Fusion incrementally without breaking existing dbt Core jobs.
+**Manifest compatibility** — dbt v2 produces a`v12`[manifest](/reference/artifacts/manifest-json) that's compatible with dbt v1. The only differences are optional dbt v2-specific fields that only dbt v2 writes, which dbt v1 safely ignores.As a result, you can run dbt v2 and dbt v1 side by side. State-dependent features such as `state:modified` ,`--defer` , and cross-environment`dbt docs generate` work across mixed dbt v2 and dbt v1 environments, so you can migrate to dbt v2 incrementally without breaking existing dbt v1 jobs.
 
-[dbt State](/docs/deploy/dbt-state-about) works with all engines and environments: dbt Core, the dbt platform, and dbt Fusion engine.
+[dbt State](/docs/deploy/dbt-state-about) works with all engines and environments: dbt v1, the dbt platform, and dbt v2.
 
 If you were using state-aware orchestration prior to June 1, 2026, you can continue using it. Once you start your free dbt State trial, it will be extended beyond the standard 30-day period. If the extension isn't applied to your account, contact your account team. To get started, refer to [Migrate from state-aware orchestration](/docs/deploy/dbt-state-migration).
 
@@ -60,7 +60,7 @@ The following adapters are supported in v2:
 
 v2 will not support any deprecated functionality (see the [Changes overview](/reference/changes-overview) for details):
 
-- All [deprecation warnings](/reference/deprecations) must be resolved before upgrading to the new engine. This includes historic deprecations and[new ones as of dbt Core v1.10](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.10#deprecation-warnings) .
+- All [deprecation warnings](/reference/deprecations) must be resolved before upgrading to the new engine. This includes historic deprecations and[new ones as of dbt v1.10](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.10#deprecation-warnings) .
 - Some [behavior change flags](/reference/global-configs/behavior-changes#behavior-change-flags) will be removed (generally enabled). You can no longer opt out of them using`flags:` in your`dbt_project.yml` .
 
 ### Ecosystem packages
@@ -85,6 +85,12 @@ To hydrate catalog metadata (`catalog.json`) for Catalog without building the si
 
 For full usage, refer to [About dbt docs commands](/reference/commands/cmd-docs).
 
+### Local execution of unit tests [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+
+v2 introduces the [`compute`](/reference/resource-configs/compute) config for unit tests. Set your unit tests with `compute: local` and dbt runs the test with DuckDB instead of sending it to your data platform, which takes the warehouse round trip out of your development loop.
+
+This config is experimental and requires opt-in: set `DBT_ENGINE_EXPERIMENTAL_LOCAL_UNIT_TESTS=true` in the environment where dbt runs before you use `compute: local`. For details, refer to [Run unit tests locally](/docs/build/unit-tests#run-unit-tests-locally).
+
 ### Changed functionality
 
 When developing v2, there were opportunities to improve the dbt framework — failing earlier (when possible), fixing bugs, optimizing run order, and deprecating flags that are no longer relevant. The result is a handful of specific and nuanced changes to existing behavior.
@@ -93,7 +99,7 @@ When upgrading to v2, you should expect the following changes in functionality:
 
 #### Parse time printing of relations will print out the full qualified name, instead of an empty string
 
-In dbt Core v1.x, when printing the result of `get_relation()`, the parse time output for that Jinja would print `None` (the undefined object coerces to the string "None").
+In dbt v1, when printing the result of `get_relation()`, the parse time output for that Jinja would print `None` (the undefined object coerces to the string "None").
 
 In v2, to help with intelligent batching of `get_relation()` calls (and significantly speed up `dbt compile`), dbt needs to construct a relation object with the fully qualified name resolved at parse time for the `get_relation()` adapter call.
 
@@ -115,7 +121,7 @@ identifier='a'
 ) %}
 {{ print('relation_via_api: ' ~ relation_via_api) }}
 ```
-The output after `dbt parse` in dbt Core v1.x:
+The output after `dbt parse` in dbt v1:
 
 ```
 relation: None
@@ -171,15 +177,15 @@ Some historic CLI flags from v1 will no longer do anything in v2. If you pass th
 The following deprecated flags require updates in your job definitions or scripts:
 
 - 
-**`--models` / `--model` / `-m`:** Use`--select` /`-s` instead (renamed in dbt Core v0.21). dbt raises an error in v2 if you use the old flags. Do not pass`--models` as the value to`-s` (for example,`dbt run -s --models` ); v1 treated that as a model name, but v2 requires a valid selector.
+**`--models` / `--model` / `-m`:** Use`--select` /`-s` instead (renamed in dbt v0.21). dbt raises an error in v2 if you use the old flags. Do not pass`--models` as the value to`-s` (for example,`dbt run -s --models` ); v1 treated that as a model name, but v2 requires a valid selector.
 - 
 **`--resource-type` / `--exclude-resource-type`:** Use`--resource-types` /`--exclude-resource-types` . For more information, see[Resource type flags](/reference/global-configs/resource-type) .
 
-Fusion job runs no longer support the `--partial-parse` and `--no-partial-parse` CLI flags. If you pass them (for example, from a dbt Core command or script), dbt logs deprecation warning `dbt1700`. Remove these flags from your Fusion job commands. For more information, refer to [Deprecated flags](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#deprecated-flags) in the guide to upgrading to the dbt Fusion engine.
+dbt v2 job runs no longer support the `--partial-parse` and `--no-partial-parse` CLI flags. If you pass them (for example, from a dbt v1 command or script), dbt logs deprecation warning `dbt1700`. Remove these flags from your dbt v2 job commands. For more information, refer to [Deprecated flags](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2#deprecated-flags) in the guide to upgrading to dbt v2.
 
 #### Conflicting package versions when a local package depends on a hub package which the root package also wants will error
 
-If a local package depends on a hub package that the root package also wants, `dbt deps` doesn't resolve conflicting versions in dbt Core v1; it will install whatever the root project requests.
+If a local package depends on a hub package that the root package also wants, `dbt deps` doesn't resolve conflicting versions in dbt v1; it will install whatever the root project requests.
 
 v2 will present an error:
 
@@ -245,7 +251,7 @@ To resolve this error, rename any duplicate docs blocks.
 
 #### `dbt clean` will not delete any files in configured resource paths or files outside the project directory
 
-In dbt Core v1.x, `dbt clean` deletes:
+In dbt v1, `dbt clean` deletes:
 
 - Any files outside the project directory if `clean-targets` is configured with an absolute path or relative path containing`../` , though there is an opt-in config to disable this (`--clean-project-files-only` /`--no-clean-project-files-only` ).
 - Any files in the `asset-paths` or`doc-paths` (even though other resource paths, like`model-paths` and`seed-paths` , are restricted).
@@ -254,34 +260,34 @@ In v2, `dbt clean` will not delete any files in configured resource paths or fil
 
 #### All unit tests are run first in `dbt build`
 
-In dbt Core v1.x, the direct parents of the model being unit tested needed to exist in the warehouse to retrieve the needed column name and type information. `dbt build` runs the unit tests (and their dependent models) *in lineage order*.
+In dbt v1, the direct parents of the model being unit tested needed to exist in the warehouse to retrieve the needed column name and type information. `dbt build` runs the unit tests (and their dependent models) *in lineage order*.
 
 In v2, `dbt build` runs *all* of the unit tests *first*, and then builds the rest of the DAG, due to built-in column name and type awareness.
 
 #### Configuring `--threads`
 
-dbt Core v1 runs with `--threads 1` by default. You can increase this number to run more nodes in parallel on the remote data platform, up to the max parallelism enabled by the DAG.
+dbt v1 runs with `--threads 1` by default. You can increase this number to run more nodes in parallel on the remote data platform, up to the max parallelism enabled by the DAG.
 
 v2 handles threading differently depending on your data platform:
 
 | Adapter | Behavior | 
 |---|---|
-| **Snowflake** | Fusion automatically manages connection parallelism based on platform limits and backpressure. The `threads` setting acts as a maximum connection cap if set, but Fusion is designed to work optimally without it configured. If you're experiencing timeout or rate limit issues, setting`threads` to a lower value can help. | 
-| **Databricks** | Fusion automatically manages connection parallelism based on platform limits and backpressure. The `threads` setting acts as a maximum connection cap if set, but Fusion is designed to work optimally without it configured. If you're experiencing timeout or rate limit issues, setting`threads` to a lower value can help. | 
-| **BigQuery** | Fusion respects user-set threads to manage API rate limits. Setting `--threads 0` (or omitting the setting) allows Fusion to dynamically optimize parallelism. | 
-| **Redshift** | Fusion respects user-set threads to manage concurrency limits. Setting `--threads 0` (or omitting the setting) allows Fusion to dynamically optimize parallelism. | 
+| **Snowflake** | dbt v2 automatically manages connection parallelism based on platform limits and backpressure. The `threads` setting acts as a maximum connection cap if set, but dbt v2 is designed to work optimally without it configured. If you're experiencing timeout or rate limit issues, setting`threads` to a lower value can help. | 
+| **Databricks** | dbt v2 automatically manages connection parallelism based on platform limits and backpressure. The `threads` setting acts as a maximum connection cap if set, but dbt v2 is designed to work optimally without it configured. If you're experiencing timeout or rate limit issues, setting`threads` to a lower value can help. | 
+| **BigQuery** | dbt v2 respects user-set threads to manage API rate limits. Setting `--threads 0` (or omitting the setting) allows dbt v2 to dynamically optimize parallelism. | 
+| **Redshift** | dbt v2 respects user-set threads to manage concurrency limits. Setting `--threads 0` (or omitting the setting) allows dbt v2 to dynamically optimize parallelism. | 
 
-For more information, refer to [Using threads](/docs/running-a-dbt-project/using-threads#fusion-engine-thread-optimization).
+For more information, refer to [Using threads](/docs/running-a-dbt-project/using-threads#dbt-v2-thread-optimization).
 
 #### Continue to compile unrelated nodes after hitting a compile error
 
-As soon as dbt Core v1 `compile` encounters an error compiling one of your models, dbt stops and doesn't compile anything else.
+As soon as v1's `compile` encounters an error compiling one of your models, dbt stops and doesn't compile anything else.
 
 When v2's `compile` encounters an error, it will skip nodes downstream of the one that failed to compile, but it will keep compiling the rest of the DAG (in parallel, up to the number of configured / optimal threads).
 
 #### Seeds with extra commas don't result in extra columns
 
-In dbt Core v1.x, if you have an additional comma on your seed, dbt creates a seed with an additional empty column.
+In dbt v1, if you have an additional comma on your seed, dbt creates a seed with an additional empty column.
 
 For example, the following seed file (with an extra comma):
 
@@ -355,6 +361,35 @@ models:
 ```
 This move is only necessary for fragments defined outside of the main YAML structure. For more information about this new key, see [anchors](/reference/resource-properties/anchors).
 
+#### Self-referential (recursive) YAML anchors are not supported
+
+In v1, dbt could parse a YAML anchor that merges into an element of the same sequence it's defined on, creating a self-referential (cyclic) anchor. For example, anchoring a full `tables:` sequence and then merging that anchor into one of the sequence's own elements:
+
+```
+sources:
+  - name: catalogue
+    tables: &tables
+      - name: anchor_item
+        description: The first table in the sequence.
+      - <<: *tables
+        name: merged_item
+```
+This parsed successfully in v1 only because PyYAML (the YAML library dbt v1 depends on) incidentally allows self-referential anchors, a side effect of Python's own support for cyclic data structures, not an intentional YAML feature. No other major YAML implementation allows this pattern.
+
+In v2, parsing this pattern hits a recursion limit and raises an error, so the entire properties file fails to parse. This is a deliberate limitation, not a bug. v2 does not plan to support self-referential anchors.
+
+To resolve this, remove the self-reference. Anchor only the parts of the document that don't merge back into themselves, for example, anchor a single table mapping instead of the whole sequence:
+
+```
+sources:
+  - name: catalogue
+    tables:
+      - &anchor_item_alias
+        name: anchor_item
+        description: The first table in the sequence.
+      - <<: *anchor_item_alias
+        name: merged_item
+```
 #### Algebraic operations in Jinja macros
 
 In v1, you can set algebraic functions in the return function of a Jinja macro:
@@ -422,7 +457,7 @@ from {{ ref('my_table') }}
 ```
 ### Package support
 
-To determine if a package is compatible with dbt v2, visit the [dbt package hub](https://hub.getdbt.com/) and look for the Fusion-compatible badge, or review the package's [`require-dbt-version` configuration](/reference/project-configs/require-dbt-version#pin-to-a-range).
+To determine if a package is compatible with dbt v2, visit the [dbt package hub](https://hub.getdbt.com/) and look for the dbt v2-compatible badge, or review the package's [`require-dbt-version` configuration](/reference/project-configs/require-dbt-version#pin-to-a-range).
 
 - 
 Packages with a `require-dbt-version` that equals or contains`2.0.0` are compatible with dbt v2. For example,`require-dbt-version: ">=1.10.0,<3.0.0"` .Even if a package doesn't reflect compatibility in the package hub, it may still work with v2. Work with package maintainers to track updates, and [thoroughly test packages](https://docs.getdbt.com/guides/dbt-package-compat?step=5) that aren't clearly compatible before deploying.
@@ -451,7 +486,7 @@ This means that even if you see a v2 warning for a package that `dbt-autofix` id
 
 The message discrepancy is temporary while we implement and roll out `dbt-autofix`'s enhanced compatibility detection to v2 warnings.
 
-Here's an example of a dbt v2 warning in the Studio IDE that says a package isn't compatible with v2 but `dbt-autofix` indicates it is compatible:
+Here's an example of a v2 warning in the Studio IDE that says a package isn't compatible with v2 but `dbt-autofix` indicates it is compatible:
 
 ```
 dbt1065: Package 'dbt_utils' requires dbt version [>=1.30,<2.0.0], but current version is 2.0.0-preview.72. This package may not be compatible with your dbt version. dbt(1065) [Ln 1, Col 1]
@@ -462,10 +497,10 @@ v2 is available in two distributions. For more information, refer to [dbt licens
 
 | Distribution | Package | Use it when | 
 |---|---|---|
-| Fusion | `dbt` | You want the recommended v2 experience, with Fusion installed by default. | 
-| dbt Core 2.0 | `dbt-core` | Your organization has a strict requirement to use the Apache 2.0 [open-source runtime](/docs/local/install-dbt-v2) . | 
+| dbt v2 | `dbt` | The recommended v2 experience. | 
+| dbt OSS | `dbt-core` | Your organization has a strict requirement to use the Apache 2.0 [open-source runtime](/docs/local/install-dbt-v2) . | 
 
-If you have a older project that isn’t ready to move to v2, continue using `dbt-core` v1.x for compatibility. For new or upgraded projects, we recommend v2.
+If you have a older project that isn’t ready to move to v2, continue using v1.x for compatibility. For new or upgraded projects, we recommend v2.
 
 ## Was this page helpful?
 

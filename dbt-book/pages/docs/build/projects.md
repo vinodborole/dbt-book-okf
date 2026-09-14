@@ -8,7 +8,7 @@ description: A dbt project informs dbt about the context of your project and how
   can organize your project in any way that meets the needs of your organization and
   data pipeline.
 resource: https://docs.getdbt.com/docs/build/projects
-timestamp: '2026-08-17T06:30:52.316868+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # About dbt projects
@@ -50,7 +50,7 @@ Edit `dbt_project.yml` to set up common project configurations such as:
 |---|---|
 | [name](/reference/project-configs/name) | Your project’s name in [snake case](https://en.wikipedia.org/wiki/Snake_case) | 
 | [version](/reference/project-configs/version) | Version of your project | 
-| [require-dbt-version](/reference/project-configs/require-dbt-version) | Restrict your project to only work with a range of [dbt Core versions](/docs/dbt-versions) | 
+| [require-dbt-version](/reference/project-configs/require-dbt-version) | Restrict your project to only work with a range of [dbt v1 versions](/docs/dbt-versions) | 
 | [profile](/reference/project-configs/profile) | The profile dbt uses to connect to your data platform | 
 | [model-paths](/reference/project-configs/model-paths) | Directories to where your model and source files live | 
 | [seed-paths](/reference/project-configs/seed-paths) | Directories to where your seed files live | 

@@ -3,7 +3,7 @@ type: Web Page
 title: Available tools | dbt Developer Hub
 description: Complete list of tools available in the dbt MCP server.
 resource: https://docs.getdbt.com/docs/dbt-ai/mcp-available-tools
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Available tools
@@ -22,7 +22,7 @@ The following sections list every tool by category, along with which server type
 | [Metadata Discovery](#discovery) | ✅ | ✅ | 
 | [Administrative API](#admin-api) | ✅ | ✅ | 
 | [Codegen Tools](#dbt-codegen) | ✅ | ❌ | 
-| [Fusion Tools](#dbt-lsp) | ✅ | ✅ | 
+| [dbt v2 Tools](#dbt-lsp) | ✅ | ✅ | 
 | [Product Docs Tools](#product-docs) | ✅ | ✅ | 
 | [MCP Server Metadata Tools](#mcp-server-metadata) | ✅ | ✅ | 
 

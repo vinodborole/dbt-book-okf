@@ -4,14 +4,14 @@ title: Deployment environments | dbt Developer Hub
 description: Learn about dbt's deployment environment to seamlessly schedule jobs
   or enable CI.
 resource: https://docs.getdbt.com/docs/deploy/deploy-environments
-timestamp: '2026-08-24T06:33:53.608046+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Deployment environments
 
 Deployment environments in dbt are crucial for deploying dbt jobs in production and using features or integrations that depend on dbt metadata or results. To execute dbt, environments determine the settings used during job runs, including:
 
-- The version of dbt Core that will be used to run your project
+- The version of dbt that will be used to run your project
 - The warehouse connection information (including the target database/schema settings)
 - The [connection profile](/docs/platform/about-profiles) (the credentials dbt uses to connect)
 - The version of your code to execute
@@ -91,11 +91,10 @@ We recommend that the data warehouse credentials be for a dedicated user or serv
 
 A deployment environment needs two settings to run jobs:
 
-| Setting | Scope | Controls |
-
-| --- | --- | --- |
-| **Deployment connection** | Environment-level | Where dbt builds objects in your warehouse (database, schema, and warehouse) |
-| **Connection profile** | Project-level (assigned to the environment) | How dbt authenticates, and the credentials it uses to connect |
+| Setting | Scope | Controls | 
+|---|---|---|
+| **Deployment connection** | Environment-level | Where dbt builds objects in your warehouse (database, schema, and warehouse) | 
+| **Connection profile** | Project-level (assigned to the environment) | How dbt authenticates, and the credentials it uses to connect | 
 
 You need to complete both settings as a deployment connection on its own isn't enough for jobs to run. You also need a [connection profile](#connection-profiles) assigned to the environment.
 

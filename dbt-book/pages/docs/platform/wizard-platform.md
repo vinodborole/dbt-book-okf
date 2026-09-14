@@ -4,7 +4,7 @@ title: About dbt Wizard in the dbt platform | dbt Developer Hub
 description: dbt Wizard in the dbt platform helps teams investigate, change, validate,
   and ship trusted dbt work with warehouse-aware AI.
 resource: https://docs.getdbt.com/docs/platform/wizard-platform
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # About dbt Wizard in the dbt platform [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
@@ -108,6 +108,7 @@ dbt platform also has AI features that work separately from dbt Wizard:
 
 - [dbt Wizard home tab](/docs/platform/wizard-home)
 - [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide)
+- [How dbt Wizard works](/docs/dbt-ai/wizard-how-it-works#in-the-dbt-platform) — architecture and data flow in the dbt platform
 - [Manage AI features in dbt platform](/docs/platform/manage-dbt-ai) — admin setup for AI access and providers
 - [Configure BYOK in dbt platform](/docs/platform/wizard-byok-platform)
 - [Models and pricing](/docs/dbt-ai/pricing-billing/overview)

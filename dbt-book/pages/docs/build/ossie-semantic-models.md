@@ -4,18 +4,18 @@ title: Apache Ossie semantic layer documents | dbt Developer Hub
 description: Use Apache Ossie JSON documents to define semantic models and metrics
   in your dbt project.
 resource: https://docs.getdbt.com/docs/build/ossie-semantic-models
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # Apache Ossie semantic layer documents
 
-[dbt "Latest" release track](/docs/dbt-versions/dbt-release-tracks).
+[dbt "v1 Latest" release track](/docs/dbt-versions/dbt-release-tracks).
 
-dbt Core v1.12 and higher supports the [Apache Ossie](https://github.com/apache/ossie) standard for defining semantic models and metrics. You can place Ossie-format `.json` files in an `osi/` directory at the root of your project, or configure [`osi-paths`](/reference/project-configs/osi-paths) in `dbt_project.yml` to use one or more custom directories relative to your project root. dbt parses them into the manifest alongside any native dbt semantic models. Ossie-sourced definitions and native dbt semantic models can coexist in the same project.
+dbt v1.12 and higher supports the [Apache Ossie](https://github.com/apache/ossie) standard for defining semantic models and metrics. You can place Ossie-format `.json` files in an `osi/` directory at the root of your project, or configure [`osi-paths`](/reference/project-configs/osi-paths) in `dbt_project.yml` to use one or more custom directories relative to your project root. dbt parses them into the manifest alongside any native dbt semantic models. Ossie-sourced definitions and native dbt semantic models can coexist in the same project.
 
 ## Prerequisites
 
-- You must be on dbt Core v1.12 or higher.
+- You must be on dbt v1.12 or higher.
 - Ossie documents must use version `0.1.0` or`0.1.1` . Any other version string raises a parse error.
 
 ## Defining semantic models using Ossie documents

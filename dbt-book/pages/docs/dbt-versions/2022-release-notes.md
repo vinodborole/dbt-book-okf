@@ -3,7 +3,7 @@ type: Web Page
 title: 2022 dbt platform release notes | dbt Developer Hub
 description: dbt platform release notes for 2022
 resource: https://docs.getdbt.com/docs/dbt-versions/2022-release-notes
-timestamp: '2026-08-03T08:59:59.887670+00:00'
+timestamp: '2026-09-14T11:09:00.655444+00:00'
 ---
 
 # 2022 dbt platform release notes
@@ -194,7 +194,7 @@ Love the DAG in the Studio IDE as much as we do? Now when you click on a node in
 
 #### Performance improvements and enhancements
 
-- Updated recommended dbt commands in the Studio IDE to include dbt Core v1.0 commands, such as "build" and the "--select" argument.
+- Updated recommended dbt commands in the Studio IDE to include dbt v1 commands, such as "build" and the "--select" argument.
 
 ### Service tokens and bug fixes
 

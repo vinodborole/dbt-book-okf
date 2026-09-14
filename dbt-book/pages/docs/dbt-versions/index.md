@@ -7,7 +7,7 @@
 - [2024 dbt platform release notes | dbt Developer Hub](/pages/docs/dbt-versions/2024-release-notes.md)
 - [2025 dbt platform release notes | dbt Developer Hub](/pages/docs/dbt-versions/2025-release-notes.md)
 - [Available dbt versions | dbt Developer Hub](/pages/docs/dbt-versions/about-versions.md)
-- [dbt platform compatible track - changelog | dbt Developer Hub](/pages/docs/dbt-versions/compatible-track-changelog.md)
+- [dbt platform v1 Compatible track - changelog | dbt Developer Hub](/pages/docs/dbt-versions/compatible-track-changelog.md)
 - [Release tracks in dbt platform | dbt Developer Hub](/pages/docs/dbt-versions/dbt-release-tracks-q-92ffbeeb.md)
 - [Release tracks in dbt platform | dbt Developer Hub](/pages/docs/dbt-versions/dbt-release-tracks.md)
 - [Version upgrade guides | dbt Developer Hub](/pages/docs/dbt-versions/dbt-upgrade.md)
