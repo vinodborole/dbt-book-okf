@@ -4,10 +4,10 @@ title: Monitoring dbt State activity in dbt platform | dbt Developer Hub
 description: Learn how to monitor dbt State activity in dbt platform for better visibility
   into model builds and cost savings.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-interface
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
-# Monitor dbt State activity [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+# Monitor dbt State activity
 
 Learn how to monitor dbt State activity in dbt platform for better visibility into model builds and cost savings.
 

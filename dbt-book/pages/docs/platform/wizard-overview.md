@@ -2,9 +2,9 @@
 type: Web Page
 title: Overview of dbt Wizard | dbt Developer Hub
 description: dbt Wizard is an AI agent purpose-built for governed data development
-  in dbt — available in the dbt platform and from your terminal.
+  in dbt — available in dbt platform, Wizard Desktop, and from your terminal.
 resource: https://docs.getdbt.com/docs/platform/wizard-overview
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
 # About dbt Wizard
@@ -28,17 +28,18 @@ Refer to [Trial and billing](/docs/dbt-ai/pricing-billing/trial-and-billing) for
 
 ## Use dbt Wizard
 
-dbt Wizard is for anyone doing dbt development. You can use it in the platform with managed or bring-your-own-key (BYOK) credentials, or in the terminal with your own key, with or without a dbt platform account. dbt Wizard is data warehouse agnostic and works on any [dbt version](/docs/introduction#dbt-versions).
+dbt Wizard is for anyone developing with or exploring dbt. You can use it in dbt platform, locally in your terminal or IDE, or through the [Wizard Desktop](/docs/dbt-ai/wizard-desktop) native app, where rich data visualizations, data diffs, and lineage render alongside the chat. dbt Wizard works with any data warehouse and [dbt version](/docs/introduction#dbt-versions).
 
-It's also for people who don't build data at all. In the dbt platform, [Explore mode](/docs/dbt-ai/wizard-ide#agent-modes) lets [read-only users](/docs/platform/wizard-read-only-users) ask questions of production data in plain language, with no developer license and nothing to set up.
+dbt Wizard is also for people who don’t develop data models. In dbt platform, [Explore mode](/docs/dbt-ai/wizard-ide#agent-modes) lets [read-only users](/docs/platform/wizard-read-only-users) ask questions about production data in plain language with no developer license or setup.
 
 The following table shows where dbt Wizard is available, the AI keys each surface uses, and how usage is billed:
 
 | Where | Status | AI access options | 
 |---|---|---|
 | [dbt platform: Studio IDE](/docs/dbt-ai/wizard-ide)  | Public preview | dbt managed or BYOK | 
-| [dbt platform: dbt Wizard home tab](/docs/platform/wizard-home) | Public preview | dbt managed or BYOK | 
-| [Locally: Terminal (CLI)](/docs/dbt-ai/wizard-cli) | Public beta | dbt managed, BYOK, or OpenAI subscription | 
+| [dbt platform: Wizard home tab](/docs/platform/wizard-home) | Public preview | dbt managed or BYOK | 
+| [Locally: Wizard terminal (CLI)](/docs/dbt-ai/wizard-cli) | Public beta | dbt managed, BYOK, or OpenAI subscription | 
+| [Locally: Wizard Desktop](/docs/dbt-ai/wizard-desktop) | Private beta | dbt managed or BYOK | 
 
 ## Supported providers
 
@@ -75,14 +76,14 @@ For pricing and how billing works, refer to [Models and pricing](/docs/dbt-ai/pr
 
 ## Get started
 
-You can get started with Wizard wherever you work, whether it's the terminal or the dbt platform:
+You can get started with Wizard wherever you work, whether it's the terminal or dbt platform:
 
 (Be warned, the wizard has been known to
 
 .)
 ### Wizard in the CLI [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
-A terminal-based agent for governed data development in dbt, whether your team uses the dbt platform or self-hosts. Bring your own key to experience the full agentic analytics engineering loop.
+A terminal-based agent for governed data development in dbt, whether your team uses dbt platform or self-hosts. Bring your own key to experience the full agentic analytics engineering loop.
 
 Run the install script for your operating system:
 
@@ -102,6 +103,14 @@ For first-run setup and billing, refer to [Use dbt Wizard locally](/docs/dbt-ai/
 
 If you've never used the terminal before, check out the [terminal guide](/guides/terminal-guide) for for some helpful tips to help you get started!
 
+### Wizard Desktop [Private beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+
+Wizard Desktop is Wizard as a native app. Wizard Desktop runs the same engine as the dbt Wizard CLI, but you get the full view: charts, tables, diffs, and lineage render right in the app, so you can see the work, steer it, and keep several chats moving at once, each on its own branch.
+
+Wizard Desktop is in private beta. [Sign up to get an invite](https://www.getdbt.com/wizard-desktop-waitlist), and dbt Labs emails you the download page to get started!
+
+To learn more, refer to [Get started with Wizard Desktop](/docs/dbt-ai/wizard-desktop).
+
 ### Wizard in dbt platform [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
 
 Leverage agentic capabilities in the home app or [Studio IDE](/docs/dbt-ai/wizard-ide) for governed data development in dbt.
@@ -110,7 +119,7 @@ AI features are on by default, so most accounts can jump straight in. If your ac
 
 To get started:
 
-1. Sign in to the [dbt platform](https://www.getdbt.com/signup) , or create a free account if you don't have one yet.
+1. Sign in to [dbt platform](https://www.getdbt.com/signup) , or create a free account if you don't have one yet.
 2. Open dbt Wizard from the **home tab** in the left sidebar, or from[Studio IDE](/docs/dbt-ai/wizard-ide) to work alongside the file editor.
 3. Start with your usage credits or a 30-day trial. Enterprise and Enterprise+ accounts get monthly usage credits; all other plans can start a trial. Refer to [Trial and billing](/docs/dbt-ai/pricing-billing/trial-and-billing) .
 4. Try a prompt, such as:
@@ -124,7 +133,7 @@ Refer to [Use cases and examples](/docs/dbt-ai/wizard-use-cases) for more prompt
 
 - [dbt Wizard in Studio IDE](/docs/dbt-ai/wizard-ide) — generate docs, tests, semantic models, SQL, and delegate end-to-end model work
 - [Invite read-only users to dbt Wizard](/docs/platform/wizard-read-only-users) — let business users ask questions of production data in Explore mode, without development access
-- [Use skills in the dbt platform](/docs/dbt-ai/wizard-platform-skills) — give dbt Wizard reusable instructions for your project
+- [Use skills in dbt platform](/docs/dbt-ai/wizard-platform-skills) — give dbt Wizard reusable instructions for your project
 - [Use MCP servers with dbt Wizard CLI](/docs/dbt-ai/wizard-mcp) — connect the dbt Wizard CLI to more tools and context
 - [Migrate to dbt Wizard](/docs/dbt-ai/wizard-migrate) — switch from Claude Code, Cursor, or another AI agent to dbt Wizard
 - [Privacy and data FAQs](/docs/dbt-ai/dbt-ai-faqs#privacy-and-data) — understand how dbt Wizard handles privacy and data

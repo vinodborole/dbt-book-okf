@@ -3,7 +3,7 @@ type: Web Page
 title: Install dbt OSS | dbt Developer Hub
 description: Install dbt OSS, the open-source foundation behind dbt v2.
 resource: https://docs.getdbt.com/docs/local/install-dbt-v2
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
 # Install dbt OSS
@@ -12,22 +12,16 @@ The open-source v2 foundation is licensed under Apache 2.0. Most users don't nee
 
 ## Install
 
-Install the dbt OSS prerelease with `pip`:
+Install the dbt OSS with `pip`:
 
 ```
-python -m pip install --pre dbt-core
+python -m pip install dbt-oss
 ```
 Confirm the installed version begins with `2.`:
 
 ```
 dbt --version
 ```
-During beta, you must target either the pre-release version or an explicit pin. After install, immediately update to the most recent version:
-
-Explicit pin:
-
-`python -m pip install dbt-core==2.0.0rc2`
-
 For adapter install details, refer to the [`dbt` repository](https://github.com/dbt-labs/dbt).
 
 ## What's included

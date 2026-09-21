@@ -3,15 +3,15 @@ type: Web Page
 title: Install dbt | dbt Developer Hub
 description: Learn how to install the dbt CLI and other tools in your Windows, macOS,
   or Linux environment
-resource: https://docs.getdbt.com/docs/local/install-dbt?version=1
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+resource: https://docs.getdbt.com/docs/local/install-dbt?version=2
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
 # Install dbt
 
 Get dbt running on your machine in a few minutes. Installing dbt gives you dbt v2 by default: the current, free-to-use experience for v2. Choose your preferred installation method:
 
-## Install dbt [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+## Install dbt
 
 - pip
 - Homebrew (macOS)
@@ -20,9 +20,9 @@ Get dbt running on your machine in a few minutes. Installing dbt gives you dbt v
 - Windows (PowerShell)
 
 ```
-python -m pip install --pre dbt
+python -m pip install dbt
 ```
-To upgrade later, run `python -m pip install --upgrade --pre dbt`.
+To upgrade later, run `python -m pip install --upgrade dbt`.
 
 ```
 brew tap dbt-labs/dbt
@@ -89,4 +89,4 @@ This site is protected by reCAPTCHA and the Google [Privacy Policy](https://poli
 
 # Citations
 
-1. Source page: https://docs.getdbt.com/docs/local/install-dbt?version=1
+1. Source page: https://docs.getdbt.com/docs/local/install-dbt?version=2

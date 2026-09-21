@@ -4,10 +4,10 @@ title: Version compatibility | dbt Developer Hub
 description: Understand how dbt v2, language server, and VS Code extension versions
   map together, and how to verify compatible binaries.
 resource: https://docs.getdbt.com/docs/dbt-versions/dbt-version-compatibility
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
-# Version compatibility [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+# Version compatibility
 
 dbt v2, its language server (LSP), and the dbt VS Code extension work together to power local development. This page explains how their versions relate, which combinations are compatible, and how to verify you have matching binaries.
 
@@ -19,7 +19,7 @@ The dbt VS Code extension keeps its own release version because it follows the V
 
 | Component | Example versioning | 
 |---|---|
-| dbt v2 binary (CLI + LSP) | `2.0.0-preview.N` | 
+| dbt v2 binary (CLI + LSP) | `2.0.0` | 
 | dbt VS Code extension | The extension version (for example, `0.36.0` ), with compatible dbt v2 version range | 
 
 ## Compatibility matrix

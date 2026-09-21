@@ -3,7 +3,7 @@ type: Web Page
 title: Feature availability | dbt Developer Hub
 description: Learn where dbt is available and what you get with v2.
 resource: https://docs.getdbt.com/docs/dbt/dbt-availability
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
 # Feature availability
@@ -33,7 +33,7 @@ Creating an account also unlocks additional free-tier access to dbt services.
 | Precise column-level lineage | - | ✅ | 
 | dbt docs v2 (full), including column-level lineage | - | ✅ | 
 
-For the best dbt experience, use the dbt VS Code extension. You can get started for free, and when you create a free dbt platform account, you’ll unlock additional access to advanced dbt features in your editor and beyond, including those shown in the table above.
+For the best dbt experience, use the dbt VS Code extension. You can get started for free, and a free dbt platform account connects your editor to your account for dbt platform capabilities like the **Catalog** tab.
 
 To learn more about VS Code-specific capabilities, refer to [dbt VS Code extension features](/docs/dbt-extension-features).
 

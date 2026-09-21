@@ -4,7 +4,7 @@ title: About documentation | dbt Developer Hub
 description: Learn how good documentation for your dbt models helps stakeholders discover
   and understand your datasets.
 resource: https://docs.getdbt.com/docs/build/documentation
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
 # About documentation
@@ -78,7 +78,7 @@ Refer to [dbt docs commands](/reference/commands/cmd-docs) for full usage detail
 dbt provides three complementary ways to [view documentation](/docs/build/view-documentation) after descriptions are generated:
 
 - [**dbt Docs (Legacy)**](/docs/build/view-documentation#dbt-docs) : A static documentation site with model lineage, metadata, and documentation that can be hosted on your web server (like S3 or Netlify). Available for dbt v1 or dbt Developer plans.
-- [**dbt Docs v2**](/docs/build/view-documentation#dbt-docs-v2) : A modern, performant open-source catalog with a redesigned UI, Semantic Layer metadata, and column-level lineage, served as a static site you can host anywhere. Available with dbt v2.
+- [**dbt Docs v2**](/docs/build/view-documentation#dbt-docs-v2) : A modern, performant open-source catalog with a redesigned UI, Semantic Layer metadata, and[column-level lineage](/docs/explore/column-level-lineage) , served as a static site you can host anywhere. Available with dbt v2.
 - [**Catalog**](/docs/explore/explore-projects) : Builds upon dbt Docs to provide a dynamic, real-time interface with enhanced metadata, customizable views, deeper project insights, and collaboration tools. Available on dbt[Starter, Enterprise, or Enterprise+ plans](https://www.getdbt.com/pricing) .
 
 Refer to [View documentation](/docs/build/view-documentation) to get the most out of your dbt project's documentation.

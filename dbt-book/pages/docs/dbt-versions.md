@@ -4,7 +4,7 @@ title: About dbt versions | dbt Developer Hub
 description: Learn about semantic versioning for dbt engines, and how long those versions
   are supported.
 resource: https://docs.getdbt.com/docs/dbt-versions
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
 # About dbt versions
@@ -19,6 +19,12 @@ If you're using the dbt platform (including the dbt platform CLI), you don't nee
 
 dbt v2 uses semantic versioning starting with version 2.0. To install or update dbt v2, see [Install dbt](/docs/local/install-dbt?version=2).
 
+### Latest release
+
+| dbt v2 | Initial release | Support level and end date | 
+|---|---|---|
+| [**v2.0**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) | Sept 14, 2026 | **Active support — Sept 13, 2027** | 
+
 ### Semantic versioning
 
 dbt v2 follows [semantic versioning](https://semver.org/):
@@ -29,7 +35,7 @@ dbt v2 follows [semantic versioning](https://semver.org/):
 
 ### Release channels
 
-dbt v2 is distributed through release channels during the preview period:
+dbt v2 is distributed through release channels:
 
 | Channel | Description | Stability | 
 |---|---|---|
@@ -47,7 +53,7 @@ Run `dbt --version` to check your installed version:
 
 ```
 $ dbt --version
-dbt Fusion 2.0.0-preview.126
+dbt v2 2.0.0
 ```
 ### Further reading
 
@@ -68,7 +74,6 @@ The dbt v1 engine uses semantic versioning for the 1.x release series. To instal
 
 | dbt v1 | Initial release | Support level and end date | 
 |---|---|---|
-| [**v2.0**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) | Currently in [beta](/docs/dbt-versions/product-lifecycles) | TBD | 
 | [**v1.12**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.12) | Jul 16, 2026 | **Active support — July 15, 2027** | 
 | [**v1.11**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.11) | Dec 19, 2025 | **Critical support — Dec 18, 2026** | 
 | [**v1.10**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.10) | Jun 16, 2025 | Deprecated ⛔️ | 

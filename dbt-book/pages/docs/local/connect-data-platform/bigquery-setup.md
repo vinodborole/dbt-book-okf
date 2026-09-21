@@ -3,10 +3,10 @@ type: Web Page
 title: BigQuery | dbt Developer Hub
 description: Read this guide to learn about the BigQuery warehouse setup in dbt.
 resource: https://docs.getdbt.com/docs/local/connect-data-platform/bigquery-setup
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
-# Connect BigQuery to dbt v2 [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+# Connect BigQuery to dbt v2
 
 You can configure the BigQuery adapter by running `dbt init` in your CLI or manually providing the `profiles.yml` file with the fields configured for your authentication type.
 

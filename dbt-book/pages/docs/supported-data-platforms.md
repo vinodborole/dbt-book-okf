@@ -3,7 +3,7 @@ type: Web Page
 title: Supported data platforms | dbt Developer Hub
 description: Connect dbt to any data platform in dbt, using a dedicated adapter plugin
 resource: https://docs.getdbt.com/docs/supported-data-platforms
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
 # Supported data platforms
@@ -16,12 +16,13 @@ dbt v2 is available across adapters (data warehouse connectors). Track status by
 
 | Adapter | Lifecycle | 
 |---|---|
-| Snowflake | Preview | 
-| BigQuery | Preview | 
-| Databricks | Preview | 
-| Redshift | Preview | 
+| Snowflake | Generally available | 
+| BigQuery | Generally available | 
+| Databricks | Generally available | 
+| Redshift | Generally available | 
 | Apache Spark (CLI only) | Beta | 
-| DuckDB (CLI only) | Beta | 
+| DuckDB (CLI only) | Generally available | 
+| ClickHouse | Private beta | 
 
 *Note that adapter lifecycle may differ between the dbt platform and local development. An adapter can reach GA in the dbt platform before it reaches GA for local use.*
 

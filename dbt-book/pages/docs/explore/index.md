@@ -1,5 +1,3 @@
 # /pages/docs/explore — directory listing
 
-- [Cost Insights in the dbt platform | dbt Developer Hub](/pages/docs/explore/cost-insights.md)
 - [Explore your data | dbt Developer Hub](/pages/docs/explore/explore-your-data.md)
-- [Set up Cost Insights | dbt Developer Hub](/pages/docs/explore/set-up-cost-insights.md)

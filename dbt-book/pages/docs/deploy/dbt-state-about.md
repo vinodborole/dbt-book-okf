@@ -4,10 +4,10 @@ title: About dbt State | dbt Developer Hub
 description: Learn about dbt State, its benefits, and key concepts for running only
   what has changed in your dbt project.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-about
-timestamp: '2026-09-07T10:56:44.013464+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
-# About dbt State [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+# About dbt State
 
 dbt State makes dbt smarter about what to build. Instead of rebuilding every node on every run, dbt reuses nodes by cloning from another location or skipping a rebuild when the logic and data haven't changed.
 
@@ -47,6 +47,10 @@ Without dbt State, every selected node rebuilds on every run regardless of wheth
 To see which decision dbt State made for each node after a run and why, you can run the (Applies to dbt v2.0 and later) [`dbt state explain`](/reference/commands/state-explain) command. If you use the dbt platform, the same information is available without running a command — go to the [**Explain** tab](/docs/deploy/dbt-state-interface#explain-tab) on the job run details page to see the full decision breakdown for each node.
 
 For the full list of available configs, see [dbt State configs](/reference/resource-configs/dbt-state-configs).
+
+### Use dbt State with state:* selectors [Beta](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+
+In self-managed deployments, you can also use dbt State with `state:*` selectors. Instead of comparing against a single `manifest.json`, these selectors use dbt State as the comparison source, with state tracked for each individual node. Refer to [dbt State-powered `state:*` selectors](/docs/deploy/dbt-state-deferral#dbt-state-powered-state-selectors) for more information.
 
 ## Signing up for dbt State
 

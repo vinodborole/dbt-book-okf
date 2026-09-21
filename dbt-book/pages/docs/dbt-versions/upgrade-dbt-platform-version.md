@@ -4,7 +4,7 @@ title: Upgrade versions in dbt platform | dbt Developer Hub
 description: In , both jobs and environments are configured to use a specific version
   of dbt. The version can be upgraded at any time.
 resource: https://docs.getdbt.com/docs/dbt-versions/upgrade-dbt-platform-version
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
 # Upgrade versions in dbt platform
@@ -49,7 +49,7 @@ An example of overriding the configured version to [**v1 Latest** release track]
 
 ## dbt v2
 
-dbt Labs has introduced the new [dbt v2](/docs/introduction), a ground-up rebuild of dbt. This is currently generally available for Snowflake projects and in preview for other supported adapters on the dbt platform. Eligible customers can update environments to dbt v2 using the same workflows as v1.x, but remember:
+dbt Labs has introduced the new [dbt v2](/docs/introduction), a ground-up rebuild of dbt. This is currently generally available for Snowflake, BigQuery, Redshift, and Databricks projects. It is in preview for other supported adapters on the dbt platform. Eligible customers can update environments to dbt v2 using the same workflows as v1.x, but remember:
 
 - 
 If you don't see the **v2 Stable** release track as an option, you should check with your dbt Labs account team about eligibility.
@@ -166,7 +166,6 @@ We'll continue to update the following release table so that users know when we 
 
 | dbt v1 | Initial release | Support level and end date | 
 |---|---|---|
-| [**v2.0**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v2) | Currently in [beta](/docs/dbt-versions/product-lifecycles) | TBD | 
 | [**v1.12**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.12) | Jul 16, 2026 | **Active support — July 15, 2027** | 
 | [**v1.11**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.11) | Dec 19, 2025 | **Critical support — Dec 18, 2026** | 
 | [**v1.10**](/docs/dbt-versions/dbt-upgrade/upgrading-to-v1.10) | Jun 16, 2025 | Deprecated ⛔️ | 

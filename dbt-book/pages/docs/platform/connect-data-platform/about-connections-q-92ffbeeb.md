@@ -1,0 +1,104 @@
+---
+type: Web Page
+title: About data platform connections | dbt Developer Hub
+description: Information about data platform connections
+resource: https://docs.getdbt.com/docs/platform/connect-data-platform/about-connections?version=2.0
+timestamp: '2026-09-21T11:19:27.783158+00:00'
+---
+
+# About data platform connections
+
+The dbt platform can connect with a variety of data platform providers.
+
+(Applies to dbt v2.0 and later)
+For most supported data platforms, we recommend the v2 experience, which supports the following data platforms:
+
+| Connection | Available on v2 | 
+|---|---|
+| [Snowflake](/docs/platform/connect-data-platform/connect-snowflake) | ✅ | 
+| [Amazon Redshift](/docs/platform/connect-data-platform/connect-redshift) | ✅ | 
+| [Databricks](/docs/platform/connect-data-platform/connect-databricks) | ✅ | 
+| [Google BigQuery](/docs/platform/connect-data-platform/connect-bigquery) | ✅ | 
+| [ClickHouse](/docs/platform/connect-data-platform/connect-clickhouse) | Private beta | 
+
+*Adapter lifecycle can differ between the dbt platform and local development — an adapter can reach GA in the dbt platform before it reaches GA for local use.*
+
+If your data platform isn’t listed yet, support for more data platforms will roll out over time. You can continue using v1 for that project in the meantime.
+
+## Connect your data platform in dbt
+
+To connect to your database in dbt:
+
+1. Click your account name at the bottom of the left-side menu and click **Account settings** .
+2. Select **Connections** from the top left, and from there, click**New connection** .
+
+These connection instructions provide the basic fields required for configuring a data platform connection in dbt. For more detailed guides, which include demo project data, read our [Quickstart guides](/guides).
+
+### Supported authentication methods
+
+The following tables show which authentication types are supported for each connection available on the dbt platform:
+
+(Applies to dbt v2.0 and later)
+| Integration | User credentials/token | Service account credentials | Warehouse OAuth for users | External OAuth for users | Service-to-service OAuth | Key/Pair | MFA | SSH | Private connectivity support** | 
+|---|---|---|---|---|---|---|---|---|---|
+| Snowflake | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | 
+| BigQuery | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ | 
+| Databricks | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | 
+| Redshift | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | 
+| ClickHouse | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | 
+
+** Private connectivity is only supported for certain cloud providers and deployment types. See [Private connectivity documentation](/docs/platform/secure/private-connectivity/private-connectivity) for details.
+
+## Connection management
+
+Warehouse connections are an account-level resource. You can find them under **Accounts settings** > **Connections**.
+
+Warehouse connections can be re-used across projects. If multiple projects all connect to the same warehouse, you should re-use the same connection to streamline your management operations. Connections are assigned to a project via an [environment](/docs/dbt-platform-environments).
+
+As shown in the image, a project with 2 environments can target between 1 and 2 different connections. If you want to separate your production environment from your non-production environment, assign multiple connections to a single project.
+
+### Migration from project-level connections to account-level connections
+
+Rolling out account-level connections will not require any interruption of service in your current usage (Studio IDE, CLI, jobs, and so on.).
+
+If your project did not previously have a development environment, you may be redirected to the project setup page. Your project is still intact. Choose a connection for your new development environment, and you can view all your environments again.
+
+However, to fully utilize the value of account-level connections, you may have to rethink how you assign and use connections across projects and environments.
+
+Please consider the following actions, as the steps you take will depend on the desired outcome.
+
+- The initial clean-up of your connection list
+  - Delete unused connections with 0 environments.
+  - Rename connections with a temporary, descriptive naming scheme to better understand where each is used
+
+- Get granular with your connections
+  - Define an intent for each connection, usually a combination of warehouse/database instance, intended use (dev, prod, etc), and administrative surface (which teams/projects will need to collaborate on the connection)
+  - Aim to minimize the need for local overrides (like extended attributes)
+  - Come to a consensus on a naming convention. We recommend you name connections after the server hostname and distinct intent/domain/configuration. It will be easier to reuse connections across projects this way
+
+- Deduplication (connection list + environment details — not touching extended attributes for now)
+  - Based of the granularity of your connection details, determine which connections should remain among groups of duplicates, and update every relevant environment to leverage that connection
+  - Delete unused connections with 0 environments as you go
+  - Deduplicate thoughtfully. If you want connections to be maintained by two different groups of users, you may want to preserve two identical connections to the same warehouse so each can evolve as each group sees fit without impacting the other group
+  - Do not update extended attributes at this stage
+
+- Normalization
+  - Understand how new connections should be created to avoid local overrides. If you currently use extended attributes to override the warehouse instance in your production environment - you should instead create a new connection for that instance, and wire your production environment to it, removing the need for the local overrides
+  - Create new connections, update relevant environments to target these connections, removing now unecessary local overrides (which may not be all of them!)
+  - Test the new wiring by triggering jobs or starting Studio IDE sessions
+
+## IP Restrictions
+
+dbt will always connect to your data platform from the IP addresses specified in the [Regions & IP addresses](/docs/platform/about-platform/access-regions-ip-addresses) page.
+
+Be sure to allow traffic from these IPs in your firewall, and include them in any database grants.
+
+Allowing these IP addresses only enables the connection to your data warehouse. However, you might want to send API requests from your restricted network to the dbt API. Using the dbt API requires allowing the `cloud.getdbt.com` subdomain. For more on the dbt architecture, see [Deployment architecture](/docs/platform/about-platform/architecture).
+
+## Was this page helpful?
+
+This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
+
+# Citations
+
+1. Source page: https://docs.getdbt.com/docs/platform/connect-data-platform/about-connections?version=2.0

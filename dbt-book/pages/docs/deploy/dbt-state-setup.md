@@ -4,10 +4,10 @@ title: Setting up dbt State | dbt Developer Hub
 description: Learn how to install and configure dbt State across dbt v1, dbt platform,
   and dbt v2.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-setup
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
-# Setting up dbt State [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+# Setting up dbt State
 
 This page walks you through setting up dbt State across dbt v1, dbt platform, and dbt v2.
 
@@ -29,7 +29,7 @@ Set up dbt State either in the dbt platform or self-hosted dbt by using the foll
 
 - dbt Account settings
 - dbt platform sign-up
-- v2
+- dbt v2
 - dbt v1.7-1.12
 
 #### Enabling dbt State on your account

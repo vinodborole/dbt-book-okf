@@ -1,3 +1,4 @@
 # /pages/docs/platform/connect-data-platform — directory listing
 
-- [Connect Salesforce Data 360 | dbt Developer Hub](/pages/docs/platform/connect-data-platform/connect-salesforce.md)
+- [About data platform connections | dbt Developer Hub](/pages/docs/platform/connect-data-platform/about-connections-q-92ffbeeb.md)
+- [Connect ClickHouse | dbt Developer Hub](/pages/docs/platform/connect-data-platform/connect-clickhouse-q-92ffbeeb.md)

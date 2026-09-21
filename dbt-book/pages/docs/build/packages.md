@@ -3,7 +3,7 @@ type: Web Page
 title: Packages | dbt Developer Hub
 description: dbt packages help modularize code and transform data efficiently.
 resource: https://docs.getdbt.com/docs/build/packages
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
 # Packages
@@ -21,6 +21,9 @@ In dbt, libraries like these are called *packages*. dbt's packages are so powerf
   - creating [custom schema tests](https://github.com/dbt-labs/dbt-utils#schema-tests)
   - writing [audit queries](https://hub.getdbt.com/dbt-labs/audit_helper/latest/)
 - building models and macros for a particular tool used in your data stack, for example:
+- shaping unstructured data so AI agents can retrieve, trust, and cite it, for example:
+  - chunking, embedding, and semantically searching call transcripts or support tickets with the [dbt_context_engineering](https://hub.getdbt.com/dbt-labs/dbt_context_engineering/latest/) package. Refer to the[dbt_context_engineering blog](https://docs.getdbt.com/blog/dbt-context-engineering) .
+- chunking, embedding, and semantically searching call transcripts or support tickets with the 
 
 dbt *packages* are in fact standalone dbt projects, with models, macros, and other resources that tackle a specific problem area. As a dbt user, by adding a package to your project, all of the package's resources will become part of your own project. This means:
 
@@ -366,8 +369,14 @@ The message discrepancy is temporary while we implement and roll out `dbt-autofi
 Here's an example of a v2 warning in the Studio IDE that says a package isn't compatible with v2 but `dbt-autofix` indicates it is compatible:
 
 ```
-dbt1065: Package 'dbt_utils' requires dbt version [>=1.30,<2.0.0], but current version is 2.0.0-preview.72. This package may not be compatible with your dbt version. dbt(1065) [Ln 1, Col 1]
+dbt1065: Package 'dbt_utils' requires dbt version [>=1.30,<2.0.0], but current version is 2.0.0. This package may not be compatible with your dbt version. dbt(1065) [Ln 1, Col 1]
 ```
+## Ship agent skills in a package
+
+A package can share more than models and macros — it can also ship [agent skills](/docs/dbt-ai/package-skills), which are reusable instructions that a coding agent reads from a `SKILL.md` file. An agent doesn't know that your staging models take a `stg_` prefix, so teams end up copying those conventions between repos, where they drift. Using a package makes agent skills a versioned dependency like everything else.
+
+Add a `skills` directory to the package, and every project that installs it gets those skills with `dbt deps`, as long as the installing project sets the `ai_provider` flag. Refer to [Installing agent skills from dbt packages](/docs/dbt-ai/package-skills) for the setup.
+
 ## Advanced package configuration
 
 ### Updating a package

@@ -3,10 +3,10 @@ type: Web Page
 title: dbt-releases | dbt Developer Hub
 description: Track current versions and release history for v2.
 resource: https://docs.getdbt.com/docs/dbt/dbt-releases
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
-# Self-hosted dbt releases [Preview](https://docs.getdbt.com/docs/dbt-versions/product-lifecycles)
+# Self-hosted dbt releases
 
 This page shows release information for local builds of dbt v2 only. v2 releases on the dbt platform adhere to the [release tracks](/docs/dbt-versions/dbt-release-tracks) categories, giving you control over release cadence and stability.
 
@@ -50,15 +50,19 @@ To install a specific channel or version, pass the `--version` flag:
 ```
 dbt system update --version canary    # Install the canary release
 dbt system update --version dev       # Install the dev release
-dbt system update --version 2.0.0-preview.126     # Install a specific version
+dbt system update --version 2.0.0     # Install a specific version
 ```
-### Current versions
-
 ### All releases
+
+**HannanNaeem**Sep 19, 2026, 01:16 PM
+
+**xuliangs**Sep 17, 2026, 10:36 PM
+
+**itsnamangoyal**Sep 14, 2026, 05:28 PM
 
 [v2.0.0-preview.218](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview218)GoodDevnightlyCanaryLatestST MondayST WednesdaystableST Thursdayst-monday-stablest-wednesday-stablest-thursday-stable
 
-**johnchappelledbt**Sep 9, 2026, 10:19 PM
+**mishamsk**Sep 14, 2026, 04:22 PM
 
 **github-merge-queue**Aug 26, 2026, 08:59 AM
 
@@ -313,6 +317,8 @@ dbt system update --version 2.0.0-preview.126     # Install a specific version
 [v2.0.0-preview.23](https://github.com/dbt-labs/dbt/blob/main/CHANGELOG-fusion.md#200-preview23)Known Bad
 
 **akbog**May 12, 2026, 08:21 PM
+
+**itsnamangoyal**Sep 14, 2026, 12:48 PM
 
 ## Was this page helpful?
 

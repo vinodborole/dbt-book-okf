@@ -4,7 +4,7 @@ title: Add data tests to your DAG | dbt Developer Hub
 description: Configure dbt data tests to assess the quality of your input data and
   ensure accuracy in resulting datasets.
 resource: https://docs.getdbt.com/docs/build/data-tests
-timestamp: '2026-09-14T11:09:00.655444+00:00'
+timestamp: '2026-09-21T11:19:27.783158+00:00'
 ---
 
 # Add data tests to your DAG
@@ -228,6 +228,10 @@ To run data tests while excluding unit tests, use the `test_type` selector — t
 dbt test --select "test_type:data"
 ```
 In dbt (v1.9+), you can also use `dbt test --resource-type test`. For more options, refer to [test selection examples](/reference/node-selection/test-selection-examples).
+
+## Batch your data tests
+
+In dbt v2, you can reduce the number of queries dbt issues for tests by enabling [batch tests](/reference/global-configs/batch-tests). Batching groups `unique` and `not_null` tests that are attached to the same model into one query per test type, and each test still reports its own pass or fail result.
 
 ## Storing data test failures
 
