@@ -4,7 +4,7 @@ title: Setting up dbt State | dbt Developer Hub
 description: Learn how to install and configure dbt State across dbt v1, dbt platform,
   and dbt v2.
 resource: https://docs.getdbt.com/docs/deploy/dbt-state-setup
-timestamp: '2026-09-21T11:19:27.783158+00:00'
+timestamp: '2026-09-28T12:14:54.796065+00:00'
 ---
 
 # Setting up dbt State
@@ -128,14 +128,14 @@ To see how dbt State optimizes your runs, refer to [dbt State usage examples](/d
 
 ## Configuring lag tolerance
 
-Lag tolerance allows you to set a tolerance level for older data at the project, environment, or model level. If not configured, `lag_tolerance` defaults to `45m`. We recommend starting with the following Jinja expression:
+Lag tolerance controls how long dbt State waits before rebuilding a node once its upstream data changes. A node rebuilds only when its last build is older than the tolerance window and its upstream data has changed. You can set it at the project, environment, or model level. If not configured, `lag_tolerance` defaults to `45m`. We recommend starting with the following Jinja expression:
 
 ```
 models:
   +state:
     lag_tolerance: "{{ '4h' if target.name == 'prod' else '7d' }}"
 ```
-In this example, models in the `prod` target rebuild only when upstream data is more than 4 hours old. In all other environments, models wait 7 days before rebuilding.
+In this example, models in the `prod` target rebuild once their last build is more than 4 hours old and their upstream data has changed. In all other environments, models rebuild once their last build is more than 7 days old and their upstream data has changed.
 
 For more details, refer to the [`lag_tolerance` config reference](/reference/resource-configs/lag-tolerance).
 

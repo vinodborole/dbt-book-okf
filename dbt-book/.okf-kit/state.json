@@ -2,7 +2,7 @@
   "generator": "okf-kit",
   "okf_version": "0.1",
   "root_url": "https://docs.getdbt.com/docs/introduction",
-  "updated_at": "2026-09-21T11:19:27.898805+00:00",
+  "updated_at": "2026-09-28T12:14:54.892453+00:00",
   "config": {
     "max_depth": 3,
     "max_pages": 90,
@@ -262,7 +262,7 @@
       "path": "pages/docs/dbt-versions/release-notes.md",
       "url": "https://docs.getdbt.com/docs/dbt-versions/release-notes",
       "title": "dbt release notes | dbt Developer Hub",
-      "hash": "e047632b056fb6ef70ceb8ce7cb692f1cde6182762f1628aac350b11f8e8f8b9"
+      "hash": "40d7d83fa7ca46745019144edc4e28d998593878a124c9aa9402d5fcaefc8e64"
     },
     {
       "path": "pages/docs/dbt-versions/release-notes/dbt-cloud-changelog-2019-2020.md",
@@ -292,7 +292,7 @@
       "path": "pages/docs/dbt/dbt-releases.md",
       "url": "https://docs.getdbt.com/docs/dbt/dbt-releases",
       "title": "dbt-releases | dbt Developer Hub",
-      "hash": "231826c3d54c07096b5c6397cf0eaa927459978cc50077b0f274be47bf4a0620"
+      "hash": "f2b1d5959b6f1fa9e56c3723658fe178768b20dc58d700d76a3fb814e15f319d"
     },
     {
       "path": "pages/docs/dbt/get-started-dbt-q-aa44a64e.md",
@@ -316,7 +316,7 @@
       "path": "pages/docs/deploy/dbt-state-about.md",
       "url": "https://docs.getdbt.com/docs/deploy/dbt-state-about",
       "title": "About dbt State | dbt Developer Hub",
-      "hash": "56b3b8327b15975f11262024b9c1e8a41d378c5f3b873bbd906a3be1edfa9abd"
+      "hash": "1833e6668700110dbcfb9a97b1c1ce91218853366f879acd0e678f2b7a2cb567"
     },
     {
       "path": "pages/docs/deploy/dbt-state-deferral.md",
@@ -334,7 +334,7 @@
       "path": "pages/docs/deploy/dbt-state-setup.md",
       "url": "https://docs.getdbt.com/docs/deploy/dbt-state-setup",
       "title": "Setting up dbt State | dbt Developer Hub",
-      "hash": "1327a53333f712a09444f6e2d9a8b2385c87a43a6854a1df71b0685d9c5e62bf"
+      "hash": "33ca2af7980e954794ba588bd0b31863a91f7427978183e1a726d79afbb4e311"
     },
     {
       "path": "pages/docs/deploy/deploy-environments.md",
@@ -549,10 +549,6 @@
     [
       "pages/docs/about-dbt-extension.md",
       "pages/docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md"
-    ],
-    [
-      "pages/docs/about-dbt-extension.md",
-      "pages/docs/dbt/supported-features.md"
     ],
     [
       "pages/docs/about-dbt-extension.md",
@@ -1212,10 +1208,6 @@
     ],
     [
       "pages/docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md",
-      "pages/docs/dbt/supported-features.md"
-    ],
-    [
-      "pages/docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md",
       "pages/docs/deploy/dbt-state-about.md"
     ],
     [
@@ -1756,10 +1748,6 @@
     ],
     [
       "pages/docs/local/install-dbt-q-aa44a64e.md",
-      "pages/docs/dbt/supported-features.md"
-    ],
-    [
-      "pages/docs/local/install-dbt-q-aa44a64e.md",
       "pages/docs/local/install-dbt-v2.md"
     ],
     [
@@ -1777,10 +1765,6 @@
     [
       "pages/docs/local/install-dbt-q-f1af4003.md",
       "pages/docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md"
-    ],
-    [
-      "pages/docs/local/install-dbt-q-f1af4003.md",
-      "pages/docs/dbt/supported-features.md"
     ],
     [
       "pages/docs/local/install-dbt-q-f1af4003.md",
@@ -1813,10 +1797,6 @@
     [
       "pages/docs/local/install-dbt.md",
       "pages/docs/dbt-versions/dbt-upgrade/upgrading-to-v2.md"
-    ],
-    [
-      "pages/docs/local/install-dbt.md",
-      "pages/docs/dbt/supported-features.md"
     ],
     [
       "pages/docs/local/install-dbt.md",
@@ -1916,10 +1896,10 @@
     ]
   ],
   "last_sync": {
-    "synced_at": "2026-09-21T11:19:27.809805+00:00",
-    "added": 17,
-    "changed": 24,
-    "removed": 18,
+    "synced_at": "2026-09-28T12:14:54.802032+00:00",
+    "added": 0,
+    "changed": 4,
+    "removed": 0,
     "pages": 88
   }
 }
